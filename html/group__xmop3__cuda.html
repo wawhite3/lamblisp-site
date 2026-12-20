@@ -298,6 +298,7 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_kernel_count</b> (<a cla
 <tr class="memitem:ga131ab672ebf3b546ac3526995120c1c1" id="r_ga131ab672ebf3b546ac3526995120c1c1"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga131ab672ebf3b546ac3526995120c1c1">mop3_cuda_zero_copy</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gaaddf484967fa4e3705e7e60c830181f5" id="r_gaaddf484967fa4e3705e7e60c830181f5"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gaaddf484967fa4e3705e7e60c830181f5">mop3_cuda_unroll</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:ga63e8773041c77ac131e08957e3236b0d" id="r_ga63e8773041c77ac131e08957e3236b0d"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga63e8773041c77ac131e08957e3236b0d">mop3_cuda_fma</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:gaf48de9949a9fdf341e905e06475723ed" id="r_gaf48de9949a9fdf341e905e06475723ed"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf48de9949a9fdf341e905e06475723ed">mop3_cuda_bounds_checks</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gad7711aabaf7ad0b8b7bd9bf5989ec55e" id="r_gad7711aabaf7ad0b8b7bd9bf5989ec55e"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gad7711aabaf7ad0b8b7bd9bf5989ec55e">mop3_cuda_matmul_min</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gacf58009a4c664d9ffb45538b1fd78de9" id="r_gacf58009a4c664d9ffb45538b1fd78de9"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gacf58009a4c664d9ffb45538b1fd78de9">mop3_cuda_matmul_mode</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:ga0b1867ac556db6b76627caf75e57cbe8" id="r_ga0b1867ac556db6b76627caf75e57cbe8"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0b1867ac556db6b76627caf75e57cbe8">mop3_cuda_matmul_gpu_count</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
@@ -3267,6 +3268,34 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_device_count</b> (<a cla
 </div><div class="memdoc">
 
 <p>(cuda-fma [on?]) -&gt; whether kernels compiled from now on fuse a float multiply and add; sets it first when given. </p>
+
+</div>
+</div>
+<a id="gaf48de9949a9fdf341e905e06475723ed" name="gaf48de9949a9fdf341e905e06475723ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf48de9949a9fdf341e905e06475723ed">&#9670;&#160;</a></span>mop3_cuda_bounds_checks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Sexpr_t mop3_cuda_bounds_checks </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classLamb.html">Lamb</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lamb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>sexpr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>env_exec</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(cuda-bounds-checks [on?]) -&gt; whether kernels compiled from now on check array indices; sets it first when given. </p>
 
 </div>
 </div>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"index.html#wifi-softap":[0,6,10,1],
 "index.html#wifi-station-adv":[0,6,10,0],
 "index.html#worked-examples":[0,7],
 "pages.html":[],
