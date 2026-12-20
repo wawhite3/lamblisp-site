@@ -656,28 +656,34 @@ CUDA Integration</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-stencil2d! out a w mode [c])</span>  </td><td class="markdownTableBodyNone">Weighted sum over each element's neighbourhood; <span class="tt">w</span> has odd extents and is held in constant memory; off the edge, <span class="tt">mode</span> <span class="tt">clamp</span> repeats the edge, <span class="tt">wrap</span> wraps around and <span class="tt">constant</span> reads <span class="tt">c</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-scan! out a op identity [exclusive?])</span>  </td><td class="markdownTableBodyNone">Prefix scan in index order with an associative <span class="tt">op</span>, inclusive unless <span class="tt">exclusive?</span>. <span class="tt">+ * min max</span> are compiled once; for other procedures the kernels of the last <span class="tt">cuda-scan-cache-size</span> (8) are kept, so pass the same procedure on each call rather than a fresh <span class="tt">lambda</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(cuda-stencil2d-proc t kh kw)</span>  </td><td class="markdownTableBodyNone">A stencil procedure, called like <span class="tt">cuda-stencil2d!</span>, for element type <span class="tt">t</span> (<span class="tt">float32</span> or <span class="tt">float64</span>) and weights of extents <span class="tt">kh</span> x <span class="tt">kw</span>. The extents are compiled into its kernel, which is compiled on the first call and kept by the procedure: keep the procedure in a variable. <span class="tt">cuda-stencil2d!</span> calls <span class="tt">cuda-stencil2d32-3x3!</span>, <span class="tt">cuda-stencil2d32-5x5!</span> (and the <span class="tt">64</span> ones) for those extents, and otherwise <span class="tt">cuda-stencil2d32!</span> or <span class="tt">cuda-stencil2d64!</span>, which take any odd extents at run time. A kernel compiled before <span class="tt">cuda-bounds-checks!</span> changed is compiled again on the next call.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-scan! out a op identity [exclusive?])</span>  </td><td class="markdownTableBodyNone">Prefix scan in index order with an associative <span class="tt">op</span>, inclusive unless <span class="tt">exclusive?</span>. <span class="tt">+ * min max</span> are compiled once; any other procedure is compiled on each call.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-scan-proc op t)</span>  </td><td class="markdownTableBodyNone">A scan procedure, called <span class="tt">(p out a identity [exclusive?])</span>, for <span class="tt">op</span> over arrays of element type <span class="tt">t</span>. It compiles <span class="tt">op</span> on its first call and keeps the kernels: keep the procedure in a variable to scan with your own <span class="tt">op</span> without compiling each time.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-map-proc f)</span>  </td><td class="markdownTableBodyNone">A procedure <span class="tt">(p out in ...)</span> that computes <span class="tt">out[i] = (f in[i] ...)</span> on the GPU. It compiles <span class="tt">f</span> on its first call and keeps the kernel, compiling again only when the element types change.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-sync!)</span> / <span class="tt">(cuda-pending?)</span>  </td><td class="markdownTableBodyNone">A launch whose arrays are all GPU arrays returns without waiting for its kernel; reading any GPU array's data afterwards waits first. <span class="tt">cuda-sync!</span> waits explicitly and raises an index error a queued kernel recorded; <span class="tt">cuda-pending?</span> says whether any may still be running.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-wait-mode! 'spin [us])</span> / <span class="tt">(cuda-wait-mode! 'sleep)</span> / <span class="tt">(cuda-wait-mode)</span>  </td><td class="markdownTableBodyNone">How the CPU waits for the GPU. <span class="tt">'sleep</span> (the default) waits in the driver and frees the CPU core. <span class="tt">'spin</span> polls the GPU for up to <span class="tt">us</span> microseconds (default 200) and then sleeps: a short wait returns sooner, at the cost of a busy core while polling. <span class="tt">(cuda-sync! 'spin)</span> or <span class="tt">(cuda-sync! 'sleep)</span> chooses for one wait.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-zero-copy! on?)</span> / <span class="tt">(cuda-zero-copy?)</span> / <span class="tt">(cuda-zero-copy-count)</span>  </td><td class="markdownTableBodyNone">A launch uses a host array of 64 KB or more in place &ndash; no device buffer and no copies &ndash; because the CPU and GPU share one memory; the array is registered with the driver on first use and released when it is collected. Smaller arrays are copied. <span class="tt">(cuda-zero-copy! #f)</span> copies every host array, as before.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-dispatch! on?)</span> / <span class="tt">(cuda-dispatch?)</span>  </td><td class="markdownTableBodyNone">Automatic dispatch, on by default: <span class="tt">array-map!</span>, <span class="tt">array-fill!</span>, <span class="tt">array-scale!</span>, <span class="tt">array-add!</span>, <span class="tt">array-mul!</span>, <span class="tt">array-copy!</span>, <span class="tt">array-convert!</span>, <span class="tt">array-sum</span>, <span class="tt">array-dot</span> and <span class="tt">array-matmul!</span> run on the GPU when their arrays are large enough for that to be faster, and on the CPU otherwise. Element-wise results are identical either way and integer sums are exact; float sums and dot products add in a different order on the GPU and can differ in the last bits. Integer dot products, and sums of <span class="tt">uint8</span> and 16-bit float arrays, always run on the CPU. <span class="tt">array-map!</span> runs on the CPU when its procedure does not compile for the GPU.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-dispatch-threshold op where)</span> / <span class="tt">(cuda-dispatch-threshold! op where n)</span>  </td><td class="markdownTableBodyNone">The size at or above which <span class="tt">op</span> runs on the GPU; <span class="tt">where</span> is <span class="tt">gpu</span> (every array a GPU array) or <span class="tt">host</span> (any other call); <span class="tt">#f</span> means never. Size is the element count, or <span class="tt">m*k*n</span> for <span class="tt">array-matmul!</span>. The defaults are the crossovers measured on a Jetson Orin Nano with its clocks pinned.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-release-scratch!)</span>  </td><td class="markdownTableBodyNone">Free the GPU scratch arrays that argmax, histogram and scan keep between calls (replaced when the size changes).  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-blas-transpose! out a)</span>  </td><td class="markdownTableBodyNone">Transpose by cuBLAS; GPU arrays, float32 or float64.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-sort! out a [order])</span>  </td><td class="markdownTableBodyNone">Sort a rank-1 GPU array of int32, int64, float32 or float64 with NVIDIA's CUB radix sort; <span class="tt">order</span> is <span class="tt">'ascending</span> (the default) or <span class="tt">'descending</span>. <span class="tt">out</span> may be <span class="tt">a</span>; otherwise <span class="tt">a</span> is unchanged. Returns without waiting for the sort. Needs scratch memory the size of the data, kept for the next call until <span class="tt">cuda-release-scratch!</span>.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-sort-by-key! keys-out values-out keys values [order])</span>  </td><td class="markdownTableBodyNone">Sort <span class="tt">keys</span> and move <span class="tt">values</span> (int32, int64, float32 or float64) with them. Equal keys keep their order. <span class="tt">keys-out</span> may be <span class="tt">keys</span> and <span class="tt">values-out</span> may be <span class="tt">values</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-npp-filter! out a w)</span> / <span class="tt">(cuda-vpi-convolve! out a w border)</span>  </td><td class="markdownTableBodyNone">The stencil sum by NVIDIA NPP / VPI, on float32 GPU arrays; <span class="tt">border</span> is <span class="tt">zero</span> or <span class="tt">clamp</span>. Available where those libraries are installed (a Jetson).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(cuda-sort-by-key! keys-out values-out keys values [order])</span>  </td><td class="markdownTableBodyNone">Sort <span class="tt">keys</span> and move <span class="tt">values</span> (int32, int64, float32 or float64) with them. Equal keys keep their order. <span class="tt">keys-out</span> may be <span class="tt">keys</span> and <span class="tt">values-out</span> may be <span class="tt">values</span>.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-npp-filter! out a w)</span> / <span class="tt">(cuda-vpi-convolve! out a w border)</span>  </td><td class="markdownTableBodyNone">The stencil sum by NVIDIA NPP / VPI, on float32 GPU arrays; <span class="tt">border</span> is <span class="tt">zero</span> or <span class="tt">clamp</span>. Available where those libraries are installed (a Jetson).  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-npp-argmax a)</span>  </td><td class="markdownTableBodyNone">Index of a largest element by NPP, on a rank-1 float32 GPU array.  </td></tr>
 </table>
 <p><span class="tt">array-matmul!</span> on three GPU arrays runs cuBLAS on them in place, with no copies; on host arrays of 64 KB or more it uses them in place too.</p>
@@ -2770,24 +2776,26 @@ Typed numeric arrays (<span class="tt">array-*</span>)</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">array-sum</span>  </td><td class="markdownTableBodyNone">Sum of all elements (integer for int arrays, real for float arrays).  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(array-sum-range a start end step)</span>  </td><td class="markdownTableBodyNone">Sum of elements <span class="tt">start</span>, <span class="tt">start</span>+<span class="tt">step</span>, ... below <span class="tt">end</span>, in row-major element order; result type as <span class="tt">array-sum</span>. <span class="tt">(array-sum-range m 0 n 1024)</span> sums every 1024th element without copying them. Raises unless 0 &lt;= <span class="tt">start</span> &lt;= <span class="tt">end</span> &lt;= the element count and <span class="tt">step</span> &gt;= 1.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">array-randomize01!</span>  </td><td class="markdownTableBodyNone">Fills a <span class="tt">float32</span> array with uniform random values in [0, 1).  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">array-randomize11!</span>  </td><td class="markdownTableBodyNone">Fills a <span class="tt">float32</span> array with uniform random values in [-1, 1).  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(array-dot a b)</span>  </td><td class="markdownTableBodyNone">Inner product of two rank-1 arrays of equal length and element type.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(sum seq)</span>  </td><td class="markdownTableBodyNone">Sum of a list, vector or array of numbers by compensated (Neumaier) summation: near-exact where <span class="tt">+</span>, which rounds at every step, drifts. Exact elements give the exact sum; any inexact element gives an inexact result, rounded once &ndash; <span class="tt">float32</span> when every inexact element is a <span class="tt">float32</span> and every exact one fits in 32 bits, otherwise <span class="tt">float64</span>. An empty sequence gives <span class="tt">0</span>.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(fsum seq)</span>  </td><td class="markdownTableBodyNone">As <span class="tt">sum</span>, but the correctly rounded sum (exact partial sums, one rounding at the end). <span class="tt">(fsum '(1e8 1.0 -1e8))</span> is <span class="tt">1.0</span>, where <span class="tt">(+ 1e8 1.0 -1e8)</span> is <span class="tt">0.0</span>.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(dot a b)</span>  </td><td class="markdownTableBodyNone">Inner product of two sequences of equal length &ndash; lists, vectors or arrays, in any combination. Exact for exact elements; otherwise each product's rounding error is recovered and the sum is compensated. A complex element in <span class="tt">sum</span>, <span class="tt">fsum</span> or <span class="tt">dot</span> makes it the ordinary <span class="tt">+</span> and <span class="tt">*</span>.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(array-map! f out in ...)</span>  </td><td class="markdownTableBodyNone"><span class="tt">out[i] = (f in1[i] in2[i] ...)</span> for every element, in index order; every array has <span class="tt">out</span>'s shape. Returns <span class="tt">out</span>. On a CUDA build it runs on the GPU when that is faster (see <span class="tt">cuda-dispatch!</span>).  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">array?</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> if its argument is a typed array.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">vector-&gt;sparsevec</span>  </td><td class="markdownTableBodyNone">Converts a Scheme <span class="tt">vector</span> to a list of <span class="tt">(index . value)</span> pairs for non-zero entries.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">array?</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> if its argument is a typed array.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">vector-&gt;sparsevec</span>  </td><td class="markdownTableBodyNone">Converts a Scheme <span class="tt">vector</span> to a list of <span class="tt">(index . value)</span> pairs for non-zero entries.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">sparsevec-&gt;vector</span>  </td><td class="markdownTableBodyNone">Reconstructs a dense Scheme <span class="tt">vector</span> from a sparse-vector representation.  </td></tr>
 </table>
 <h4 class="doxsection"><a class="anchor" id="ndarray"></a>
@@ -2837,7 +2845,7 @@ Array math (linear algebra)</h4>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(array-convert! out in)</span>  </td><td class="markdownTableBodyNone">Stores every element of <span class="tt">in</span> into <span class="tt">out</span> as <span class="tt">out</span>'s element type. Any two element types; one shape. Converting to an integer type truncates toward zero, and raises an error for a value the type cannot hold. On a CUDA build it runs on the GPU when that is faster.  </td></tr>
 </table>
-<p>Reading, writing, <span class="tt">array-fill!</span>, <span class="tt">array-copy!</span>, <span class="tt">array-map!</span>, <span class="tt">array-sum</span>, <span class="tt">sum</span>, <span class="tt">fsum</span> and <span class="tt">dot</span> take these arrays. <span class="tt">array-add!</span>, <span class="tt">array-mul!</span>, <span class="tt">array-scale!</span> and <span class="tt">array-dot</span> do not: convert to <span class="tt">float32</span> first. <span class="tt">array-matmul!</span> multiplies two of them into a <span class="tt">float32</span> array.</p>
+<p>Reading, writing, <span class="tt">array-fill!</span>, <span class="tt">array-copy!</span>, <span class="tt">array-map!</span>, <span class="tt">array-sum</span>, <span class="tt">array-sum-range</span>, <span class="tt">sum</span>, <span class="tt">fsum</span> and <span class="tt">dot</span> take these arrays. <span class="tt">array-add!</span>, <span class="tt">array-mul!</span>, <span class="tt">array-scale!</span> and <span class="tt">array-dot</span> do not: convert to <span class="tt">float32</span> first. <span class="tt">array-matmul!</span> multiplies two of them into a <span class="tt">float32</span> array.</p>
 <div class="fragment"><div class="line">(define w (make-float32-array (list 64 64) 0.1))</div>
 <div class="line">(define h (make-float16-array (list 64 64)))</div>
 <div class="line">(array-convert! h w)                           ;; 8,192 bytes instead of 16,384</div>
