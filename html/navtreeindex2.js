@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"group__xmop3__cuda.html#ga4a83e4d946328e4e61cf612501b0769f":[1,0,13,99],
 "group__xmop3__cuda.html#ga4d8681c6c8d1a0663c1c0d935dfc2cf9":[1,0,13,130],
 "group__xmop3__cuda.html#ga4f127e0c113d8067cc49839a2c7ed191":[1,0,13,23],
 "group__xmop3__cuda.html#ga52f3365a897f6d9da91b24418de2f315":[1,0,13,20],
@@ -31,7 +32,7 @@ var NAVTREEINDEX2 =
 "group__xmop3__cuda.html#ga73eefe3be2dad5289e576b1476601c00":[1,0,13,89],
 "group__xmop3__cuda.html#ga74bae495c89ac26131b4d76f69d6d844":[1,0,13,88],
 "group__xmop3__cuda.html#ga7580a84f1b025106694ce02dffaff63f":[1,0,13,92],
-"group__xmop3__cuda.html#ga7cd7deea44bfe563c431d2d64a45b2cb":[1,0,13,135],
+"group__xmop3__cuda.html#ga7cd7deea44bfe563c431d2d64a45b2cb":[1,0,13,136],
 "group__xmop3__cuda.html#ga8581d8f25c9a8bb40c489068ffeb946d":[1,0,13,27],
 "group__xmop3__cuda.html#ga9108da11daf02dfbd10ee6ea53bb0ca6":[1,0,13,104],
 "group__xmop3__cuda.html#ga91d2ef50c7e3398bce509622da670a92":[1,0,13,36],
@@ -62,6 +63,7 @@ var NAVTREEINDEX2 =
 "group__xmop3__cuda.html#gac2a4dd408d05ed0d80eac0e4ab68e16d":[1,0,13,34],
 "group__xmop3__cuda.html#gac4b343abfabade9983b4e0cca6f7d358":[1,0,13,126],
 "group__xmop3__cuda.html#gac67aac2641885cd999d781c504f9786d":[1,0,13,131],
+"group__xmop3__cuda.html#gac7e8e0191d045ae3fc8133c23973edcd":[1,0,13,135],
 "group__xmop3__cuda.html#gac9fad3dec16653b3fec90b65e8f19b88":[1,0,13,133],
 "group__xmop3__cuda.html#gace1a2ad1ef9ccc99c19d1bb0d713fe87":[1,0,13,83],
 "group__xmop3__cuda.html#gace979befda1c916fed77a6d808d01c7c":[1,0,13,43],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "group__xmop3__platform.html#gaa23cd1b26854cac87b3c27591aa4c9a1":[1,0,7,34],
 "group__xmop3__platform.html#gaa3c400c1ac7341024f18fe78cea652d8":[1,0,7,32],
 "group__xmop3__platform.html#gaa45c808c9d07eea96460e44e02eec854":[1,0,7,46],
-"group__xmop3__platform.html#gaa78959911fd6399d88605e8c1ce3c7ab":[1,0,7,20],
-"group__xmop3__platform.html#gaac2e15edfb7b6d0bbfaf1122b67d4d8b":[1,0,7,27],
-"group__xmop3__platform.html#gab4b8546a7cf1b6238f78efc6daac0b41":[1,0,7,53]
+"group__xmop3__platform.html#gaa78959911fd6399d88605e8c1ce3c7ab":[1,0,7,20]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"index.html#autotoc_md254":[0,11],
+"index.html#autotoc_md26":[0,3,8],
 "index.html#autotoc_md27":[0,3,9],
 "index.html#autotoc_md28":[0,3,10],
 "index.html#autotoc_md29":[0,3,11],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "index.html#tensorrt":[0,6,28],
 "index.html#typed-vectors":[0,6,2,3],
 "index.html#udp":[0,6,11],
-"index.html#ultrasonic-sonar-hc-sr04":[0,6,19],
-"index.html#whats-in-the-package":[0,0,11],
-"index.html#why-lamblisp":[0,3]
+"index.html#ultrasonic-sonar-hc-sr04":[0,6,19]
 };

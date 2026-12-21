@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"index.html#whats-in-the-package":[0,0,11],
+"index.html#why-lamblisp":[0,3],
 "index.html#wifi-softap":[0,6,10,1],
 "index.html#wifi-station-adv":[0,6,10,0],
 "index.html#worked-examples":[0,7],

@@ -139,7 +139,7 @@ var searchData=
   ['world_20pauses_136',['GC Latency — No Stop-the-World Pauses',['../index.html#autotoc_md42',1,'']]],
   ['wrappers_20around_20hierarchical_20dictionaries_137',['Objects are wrappers around &lt;em&gt;hierarchical dictionaries&lt;/em&gt;',['../index.html#autotoc_md34',1,'']]],
   ['wrappers_20sonar_20scm_138',['Sonar Convenience Wrappers (&lt;span class=&quot;tt&quot;&gt;Sonar.scm&lt;/span&gt;)',['../index.html#autotoc_md132',1,'']]],
-  ['write_139',['write',['../classLL__File.html#af87bbf4648042273ec74b0945ea7423e',1,'LL_File::write()'],['../classLLArduinoBufPrint.html#ab5be35fa4caed7d35a89e53fe1a73af4',1,'LLArduinoBufPrint::write()']]],
+  ['write_139',['write',['../classLL__File.html#af87bbf4648042273ec74b0945ea7423e',1,'LL_File::write()'],['../classLambStdioClass.html#ab189cc68c9b9c9cae7b803c24702a013',1,'LambStdioClass::write()'],['../classLLArduinoBufPrint.html#ab5be35fa4caed7d35a89e53fe1a73af4',1,'LLArduinoBufPrint::write()']]],
   ['write_20callbacks_140',['3.5 Write Callbacks',['../index.html#modbus-write-callbacks',1,'']]],
   ['write_5for_5fdisplay_141',['write_or_display',['../classLamb.html#ac3faa418030e24d7cf5ce540e3c8126a',1,'Lamb']]],
   ['write_5fsimple_142',['write_simple',['../classLamb.html#ab7adc7e908f71ffe1509c55d4a7486e0',1,'Lamb']]],

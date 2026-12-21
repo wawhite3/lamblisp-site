@@ -51,7 +51,7 @@ var searchData=
   ['wire_5fmop3_5fsetpins_48',['Wire_mop3_setPins',['../group__xmop3__i2c.html#gaf78ca2ad70db7cc2cede602b7fd47e62',1,'ll_xmop3_Wire.cpp']]],
   ['wire_5fmop3_5fsettimeout_49',['Wire_mop3_setTimeout',['../group__xmop3__i2c.html#gace5239742e0bc7b971852e2ea66942ad',1,'ll_xmop3_Wire.cpp']]],
   ['wire_5fmop3_5fwrite_50',['Wire_mop3_write',['../group__xmop3__i2c.html#ga428f049db72fd440e74292a551ac1754',1,'ll_xmop3_Wire.cpp']]],
-  ['write_51',['write',['../classLL__File.html#af87bbf4648042273ec74b0945ea7423e',1,'LL_File::write()'],['../classLLArduinoBufPrint.html#ab5be35fa4caed7d35a89e53fe1a73af4',1,'LLArduinoBufPrint::write()']]],
+  ['write_51',['write',['../classLL__File.html#af87bbf4648042273ec74b0945ea7423e',1,'LL_File::write()'],['../classLambStdioClass.html#ab189cc68c9b9c9cae7b803c24702a013',1,'LambStdioClass::write()'],['../classLLArduinoBufPrint.html#ab5be35fa4caed7d35a89e53fe1a73af4',1,'LLArduinoBufPrint::write()']]],
   ['write_5for_5fdisplay_52',['write_or_display',['../classLamb.html#ac3faa418030e24d7cf5ce540e3c8126a',1,'Lamb']]],
   ['write_5fsimple_53',['write_simple',['../classLamb.html#ab7adc7e908f71ffe1509c55d4a7486e0',1,'Lamb']]],
   ['ws2812_5fmop3_5fbegin_54',['WS2812_mop3_begin',['../group__xmop3__ws2812.html#ga99d603260e24ba9677303436b82c74dd',1,'ll_xmop3_WS2812.cpp']]],

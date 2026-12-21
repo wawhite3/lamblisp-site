@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"group__xmop3__platform.html#gaac2e15edfb7b6d0bbfaf1122b67d4d8b":[1,0,7,27],
+"group__xmop3__platform.html#gab4b8546a7cf1b6238f78efc6daac0b41":[1,0,7,53],
 "group__xmop3__platform.html#gaba49c616194ee8ecc3dff7cc5c1b18dd":[1,0,7,6],
 "group__xmop3__platform.html#gac6087a7c463bdd71f88c0da73c0e5b41":[1,0,7,39],
 "group__xmop3__platform.html#gacacf5b82e7231aa956b89be947a47da7":[1,0,7,17],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "index.html#autotoc_md249":[0,9,3,1],
 "index.html#autotoc_md25":[0,3,7],
 "index.html#autotoc_md251":[0,9,3,2],
-"index.html#autotoc_md253":[0,9,3,3],
-"index.html#autotoc_md254":[0,11],
-"index.html#autotoc_md26":[0,3,8]
+"index.html#autotoc_md253":[0,9,3,3]
 };

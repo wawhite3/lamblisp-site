@@ -149,8 +149,7 @@ int&#160;</td><td class="memItemRight"><b>read</b> (byte *buf, int max)</td></tr
 int&#160;</td><td class="memItemRight"><b>read</b> (char *s, int max)</td></tr>
 <tr class="memitem:a31af56b840d0167660b2c5c81d5c16e8" id="r_a31af56b840d0167660b2c5c81d5c16e8"><td class="memItemLeft"><a id="a31af56b840d0167660b2c5c81d5c16e8" name="a31af56b840d0167660b2c5c81d5c16e8"></a>
 int&#160;</td><td class="memItemRight"><b>write</b> (const char *s, int n)</td></tr>
-<tr class="memitem:ab189cc68c9b9c9cae7b803c24702a013" id="r_ab189cc68c9b9c9cae7b803c24702a013"><td class="memItemLeft"><a id="ab189cc68c9b9c9cae7b803c24702a013" name="ab189cc68c9b9c9cae7b803c24702a013"></a>
-int&#160;</td><td class="memItemRight"><b>write</b> (const byte *b, size_t n)</td></tr>
+<tr class="memitem:ab189cc68c9b9c9cae7b803c24702a013" id="r_ab189cc68c9b9c9cae7b803c24702a013"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab189cc68c9b9c9cae7b803c24702a013">write</a> (const byte *b, size_t n)</td></tr>
 <tr class="memitem:a67ee73923223b95ca53be40d02eb7fc7" id="r_a67ee73923223b95ca53be40d02eb7fc7"><td class="memItemLeft"><a id="a67ee73923223b95ca53be40d02eb7fc7" name="a67ee73923223b95ca53be40d02eb7fc7"></a>
 int&#160;</td><td class="memItemRight"><b>write</b> (const char *s)</td></tr>
 <tr class="memitem:aa896e84501c8a68999a93e5f81552efb" id="r_aa896e84501c8a68999a93e5f81552efb"><td class="memItemLeft"><a id="aa896e84501c8a68999a93e5f81552efb" name="aa896e84501c8a68999a93e5f81552efb"></a>
@@ -174,6 +173,28 @@ int&#160;</td><td class="memItemRight"><b>write</b> (const char *s)</td></tr>
       </table>
 </div><div class="memdoc">
 <p>register a callback the TRANSPORT invokes when input arrives, so the console can be drained by something other than the reader. This belongs on the SHIM, not at the call site: LL_Term talks to <a class="el" href="classLambStdioClass.html">LambStdioClass</a> and nothing else, and <span class="tt">onReceive</span> is a HardwareSerial method that the shim does not inherit &ndash; calling it through LambStdio compiles nowhere. Returns true if the transport supports it. POSIX returns false and the caller keeps its existing reader-driven path, which is correct there: stdin is already buffered by libc. </p>
+
+</div>
+</div>
+<a id="ab189cc68c9b9c9cae7b803c24702a013" name="ab189cc68c9b9c9cae7b803c24702a013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab189cc68c9b9c9cae7b803c24702a013">&#9670;&#160;</a></span>write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LambStdioClass::write </td>
+          <td>(</td>
+          <td class="paramtype">const byte *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ONE CALL PER STRING, NOT ONE PER BYTE &ndash; the transport decides how to split it. A native-USB console's single-byte write can wait for ring space, so a per-byte loop multiplies that wait by the length of the line. </p>
 
 </div>
 </div>

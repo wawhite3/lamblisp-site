@@ -144,6 +144,7 @@ var group__xmop3__cuda =
     [ "mop3_cuda_copy_async", "group__xmop3__cuda.html#gaea3aef97ea7ac3792c95655f85ebd4b0", null ],
     [ "mop3_cuda_barrier", "group__xmop3__cuda.html#gac9fad3dec16653b3fec90b65e8f19b88", null ],
     [ "mop3_cuda_shfl", "group__xmop3__cuda.html#gac0c499d0b6edaf54b6c96197d2b7810c", null ],
+    [ "mop3_cuda_launch_self", "group__xmop3__cuda.html#gac7e8e0191d045ae3fc8133c23973edcd", null ],
     [ "mop3_cuda_vector_loads", "group__xmop3__cuda.html#ga7cd7deea44bfe563c431d2d64a45b2cb", null ],
     [ "Cuda_install_mop3", "group__xmop3__cuda.html#ga1f991e75a39d5fc198632a0cc7802977", null ]
 ];

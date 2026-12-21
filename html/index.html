@@ -620,70 +620,72 @@ CUDA Integration</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-compile-block proc arg-kinds)</span> / <span class="tt">(cuda-launch-block! k blocks threads arg ...)</span>  </td><td class="markdownTableBodyNone">Kernel run once by every thread of <span class="tt">blocks</span> blocks of <span class="tt">threads</span> threads (at most 1024), called as <span class="tt">(proc thread block threads blocks arg ...)</span>. An argument may also be <span class="tt">(shared type shape)</span>: an array of a fixed shape that the threads of one block share, not passed at launch.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-launch-self! blocks threads arg ...)</span>  </td><td class="markdownTableBodyNone">In a block kernel, launch the same kernel again from the GPU, with <span class="tt">blocks</span> blocks of <span class="tt">threads</span> threads and one argument for each of the kernel's own (shared arrays are not passed). The new grid runs on its own, and the host's wait (<span class="tt">cuda-sync!</span>) waits for every grid launched this way, however deep. An array argument must be one of the kernel's arrays. Usually called by one thread, after a <span class="tt">cuda-barrier</span>, so the new grid sees what the block wrote. It needs the CUDA device runtime library, <span class="tt">libcudadevrt.a</span>, from the CUDA toolkit; set <span class="tt">LL_CUDADEVRT</span> to its path if it is not in the usual place.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-barrier)</span>  </td><td class="markdownTableBodyNone">In a block kernel, wait until every thread of the block has reached this point. Every thread of the block must reach it, so keep it out of a branch only some threads take.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-atomic-add! a i ... v)</span> / <span class="tt">(cuda-atomic-max! a i ... v)</span> / <span class="tt">(cuda-atomic-min! a i ... v)</span> / <span class="tt">(cuda-atomic-or! a i ... v)</span> / <span class="tt">(cuda-atomic-and! a i ... v)</span> / <span class="tt">(cuda-atomic-xor! a i ... v)</span>  </td><td class="markdownTableBodyNone">Update one element in a single step that no other thread can interleave with, and return its previous value; in a kernel, on a kernel array or a shared array. <span class="tt">max</span>, <span class="tt">min</span>, <span class="tt">or</span>, <span class="tt">and</span> and <span class="tt">xor</span> take integer arrays. On the CPU they are an ordinary update.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-vector-loads! on?)</span> / <span class="tt">(cuda-vector-loads?)</span> / <span class="tt">(cuda-vector-load-count)</span>  </td><td class="markdownTableBodyNone">An element-wise kernel on 4-byte element types reads and writes four elements per thread, 16 bytes at a time, when every array is 16-byte aligned (on by default).  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(make-cuda-stream)</span> / <span class="tt">(cuda-with-stream s thunk)</span>  </td><td class="markdownTableBodyNone">A stream, freed by the collector, and <span class="tt">thunk</span> run with launches and copies going to it. Work on different streams can run at the same time.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-copy-async! dst src)</span> / <span class="tt">(cuda-stream-sync! s)</span>  </td><td class="markdownTableBodyNone">Queue a copy of <span class="tt">src</span> into GPU array <span class="tt">dst</span> on the current stream and return at once (a host <span class="tt">src</span> of 64 KB or more is copied from in place; do not change it until the copy is waited for); wait for the work queued on <span class="tt">s</span> only. Reading a GPU array, and <span class="tt">cuda-sync!</span>, wait for every stream.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-compile-reduce op type identity [map map-types])</span> / <span class="tt">(cuda-reduce k array)</span>  </td><td class="markdownTableBodyNone">Reduction with a binary <span class="tt">op</span>, optionally applying <span class="tt">map</span> to each element first.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-release! k)</span>  </td><td class="markdownTableBodyNone">Free a kernel now rather than at the next collection.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(make-cuda-array type shape [kind])</span> / <span class="tt">(cuda-array a [kind])</span>  </td><td class="markdownTableBodyNone">A GPU array: zeroed, or a copy of array <span class="tt">a</span>. <span class="tt">kind</span> is <span class="tt">'managed</span> (the default): memory the CPU and GPU share, which every array procedure can read and write; <span class="tt">'device</span>: the GPU's own memory, faster for kernels, which the CPU cannot touch, so results come back by <span class="tt">cuda-array-&gt;array</span> or <span class="tt">cuda-copy-async!</span>; or <span class="tt">'host</span>: pinned CPU memory the GPU reads and writes in place.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-device-array? x)</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> for a GPU array of <span class="tt">'device</span> memory.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-free! a)</span>  </td><td class="markdownTableBodyNone">Free a GPU array's memory. The collector never does; using the array afterwards raises an error.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-array? x)</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> for a GPU array not yet freed.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(with-cuda-arrays ((name expr) ...) body ...)</span>  </td><td class="markdownTableBodyNone">Bind GPU arrays for <span class="tt">body</span> and free them on every exit from it, including an error.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-array-&gt;array a)</span>  </td><td class="markdownTableBodyNone">A host array holding a copy of GPU array <span class="tt">a</span>.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-transpose! out a)</span>  </td><td class="markdownTableBodyNone"><span class="tt">out[j i] = a[i j]</span> for a rank-2 array.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-gather! out src idx)</span>  </td><td class="markdownTableBodyNone"><span class="tt">out[i] = src[idx[i]]</span>; an index out of range raises an error.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-argmax a)</span> / <span class="tt">(cuda-argmin a)</span>  </td><td class="markdownTableBodyNone">Index of the largest / smallest element of a rank-1 array; on a tie, the lowest index. Each block of threads combines its candidates in shared memory.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-histogram a nbins lo hi)</span>  </td><td class="markdownTableBodyNone"><span class="tt">(counts below above)</span>: counts in <span class="tt">nbins</span> equal bins of <span class="tt">[lo, hi)</span>, and how many elements fell below and above. Each block counts into bins in shared memory and adds them to the result once.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-stencil2d! out a w mode [c])</span>  </td><td class="markdownTableBodyNone">Weighted sum over each element's neighbourhood; <span class="tt">w</span> has odd extents and is held in constant memory; off the edge, <span class="tt">mode</span> <span class="tt">clamp</span> repeats the edge, <span class="tt">wrap</span> wraps around and <span class="tt">constant</span> reads <span class="tt">c</span>.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-stencil2d-proc t kh kw)</span>  </td><td class="markdownTableBodyNone">A stencil procedure, called like <span class="tt">cuda-stencil2d!</span>, for element type <span class="tt">t</span> (<span class="tt">float32</span> or <span class="tt">float64</span>) and weights of extents <span class="tt">kh</span> x <span class="tt">kw</span>. The extents are compiled into its kernel, which is compiled on the first call and kept by the procedure: keep the procedure in a variable. <span class="tt">cuda-stencil2d!</span> calls <span class="tt">cuda-stencil2d32-3x3!</span>, <span class="tt">cuda-stencil2d32-5x5!</span> (and the <span class="tt">64</span> ones) for those extents, and otherwise <span class="tt">cuda-stencil2d32!</span> or <span class="tt">cuda-stencil2d64!</span>, which take any odd extents at run time. A kernel compiled before <span class="tt">cuda-bounds-checks!</span> changed is compiled again on the next call.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-scan! out a op identity [exclusive?])</span>  </td><td class="markdownTableBodyNone">Prefix scan in index order with an associative <span class="tt">op</span>, inclusive unless <span class="tt">exclusive?</span>. <span class="tt">+ * min max</span> are compiled once; any other procedure is compiled on each call.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-scan-proc op t)</span>  </td><td class="markdownTableBodyNone">A scan procedure, called <span class="tt">(p out a identity [exclusive?])</span>, for <span class="tt">op</span> over arrays of element type <span class="tt">t</span>. It compiles <span class="tt">op</span> on its first call and keeps the kernels: keep the procedure in a variable to scan with your own <span class="tt">op</span> without compiling each time.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-map-proc f)</span>  </td><td class="markdownTableBodyNone">A procedure <span class="tt">(p out in ...)</span> that computes <span class="tt">out[i] = (f in[i] ...)</span> on the GPU. It compiles <span class="tt">f</span> on its first call and keeps the kernel, compiling again only when the element types change.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-sync!)</span> / <span class="tt">(cuda-pending?)</span>  </td><td class="markdownTableBodyNone">A launch whose arrays are all GPU arrays returns without waiting for its kernel; reading any GPU array's data afterwards waits first. <span class="tt">cuda-sync!</span> waits explicitly and raises an index error a queued kernel recorded; <span class="tt">cuda-pending?</span> says whether any may still be running.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-wait-mode! 'spin [us])</span> / <span class="tt">(cuda-wait-mode! 'sleep)</span> / <span class="tt">(cuda-wait-mode)</span>  </td><td class="markdownTableBodyNone">How the CPU waits for the GPU. <span class="tt">'sleep</span> (the default) waits in the driver and frees the CPU core. <span class="tt">'spin</span> polls the GPU for up to <span class="tt">us</span> microseconds (default 200) and then sleeps: a short wait returns sooner, at the cost of a busy core while polling. <span class="tt">(cuda-sync! 'spin)</span> or <span class="tt">(cuda-sync! 'sleep)</span> chooses for one wait.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-zero-copy! on?)</span> / <span class="tt">(cuda-zero-copy?)</span> / <span class="tt">(cuda-zero-copy-count)</span>  </td><td class="markdownTableBodyNone">A launch uses a host array of 64 KB or more in place &ndash; no device buffer and no copies &ndash; because the CPU and GPU share one memory; the array is registered with the driver on first use and released when it is collected. Smaller arrays are copied. <span class="tt">(cuda-zero-copy! #f)</span> copies every host array, as before.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-dispatch! on?)</span> / <span class="tt">(cuda-dispatch?)</span>  </td><td class="markdownTableBodyNone">Automatic dispatch, on by default: <span class="tt">array-map!</span>, <span class="tt">array-fill!</span>, <span class="tt">array-scale!</span>, <span class="tt">array-add!</span>, <span class="tt">array-mul!</span>, <span class="tt">array-copy!</span>, <span class="tt">array-convert!</span>, <span class="tt">array-sum</span>, <span class="tt">array-dot</span> and <span class="tt">array-matmul!</span> run on the GPU when their arrays are large enough for that to be faster, and on the CPU otherwise. Element-wise results are identical either way and integer sums are exact; float sums and dot products add in a different order on the GPU and can differ in the last bits. Integer dot products, and sums of <span class="tt">uint8</span> and 16-bit float arrays, always run on the CPU. <span class="tt">array-map!</span> runs on the CPU when its procedure does not compile for the GPU.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-dispatch-threshold op where)</span> / <span class="tt">(cuda-dispatch-threshold! op where n)</span>  </td><td class="markdownTableBodyNone">The size at or above which <span class="tt">op</span> runs on the GPU; <span class="tt">where</span> is <span class="tt">gpu</span> (every array a GPU array) or <span class="tt">host</span> (any other call); <span class="tt">#f</span> means never. Size is the element count, or <span class="tt">m*k*n</span> for <span class="tt">array-matmul!</span>. The defaults are the crossovers measured on a Jetson Orin Nano with its clocks pinned.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-release-scratch!)</span>  </td><td class="markdownTableBodyNone">Free the GPU scratch arrays that argmax, histogram and scan keep between calls (replaced when the size changes).  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-blas-transpose! out a)</span>  </td><td class="markdownTableBodyNone">Transpose by cuBLAS; GPU arrays, float32 or float64.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-sort! out a [order])</span>  </td><td class="markdownTableBodyNone">Sort a rank-1 GPU array of int32, int64, float32 or float64 with NVIDIA's CUB radix sort; <span class="tt">order</span> is <span class="tt">'ascending</span> (the default) or <span class="tt">'descending</span>. <span class="tt">out</span> may be <span class="tt">a</span>; otherwise <span class="tt">a</span> is unchanged. Returns without waiting for the sort. Needs scratch memory the size of the data, kept for the next call until <span class="tt">cuda-release-scratch!</span>.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-sort-by-key! keys-out values-out keys values [order])</span>  </td><td class="markdownTableBodyNone">Sort <span class="tt">keys</span> and move <span class="tt">values</span> (int32, int64, float32 or float64) with them. Equal keys keep their order. <span class="tt">keys-out</span> may be <span class="tt">keys</span> and <span class="tt">values-out</span> may be <span class="tt">values</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-npp-filter! out a w)</span> / <span class="tt">(cuda-vpi-convolve! out a w border)</span>  </td><td class="markdownTableBodyNone">The stencil sum by NVIDIA NPP / VPI, on float32 GPU arrays; <span class="tt">border</span> is <span class="tt">zero</span> or <span class="tt">clamp</span>. Available where those libraries are installed (a Jetson).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(cuda-sort-by-key! keys-out values-out keys values [order])</span>  </td><td class="markdownTableBodyNone">Sort <span class="tt">keys</span> and move <span class="tt">values</span> (int32, int64, float32 or float64) with them. Equal keys keep their order. <span class="tt">keys-out</span> may be <span class="tt">keys</span> and <span class="tt">values-out</span> may be <span class="tt">values</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-npp-filter! out a w)</span> / <span class="tt">(cuda-vpi-convolve! out a w border)</span>  </td><td class="markdownTableBodyNone">The stencil sum by NVIDIA NPP / VPI, on float32 GPU arrays; <span class="tt">border</span> is <span class="tt">zero</span> or <span class="tt">clamp</span>. Available where those libraries are installed (a Jetson).  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-npp-argmax a)</span>  </td><td class="markdownTableBodyNone">Index of a largest element by NPP, on a rank-1 float32 GPU array.  </td></tr>
 </table>
 <p><span class="tt">array-matmul!</span> on three GPU arrays runs cuBLAS on them in place, with no copies; on host arrays of 64 KB or more it uses them in place too.</p>
@@ -741,8 +743,10 @@ The Scheme a GPU kernel can use</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">cuda-barrier</span>, and <span class="tt">(shared type shape)</span> arrays  </td><td class="markdownTableBodyNone">block  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(cuda-shfl v lane)</span> <span class="tt">(cuda-shfl-up v d)</span> <span class="tt">(cuda-shfl-down v d)</span> <span class="tt">(cuda-shfl-xor v m)</span>  </td><td class="markdownTableBodyNone">block; read <span class="tt">v</span>, an <span class="tt">int32</span> or <span class="tt">float32</span>, from another of the 32 threads running together  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">cuda-launch-self!</span>  </td><td class="markdownTableBodyNone">block  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(cuda-shfl v lane)</span> <span class="tt">(cuda-shfl-up v d)</span> <span class="tt">(cuda-shfl-down v d)</span> <span class="tt">(cuda-shfl-xor v m)</span>  </td><td class="markdownTableBodyNone">block; read <span class="tt">v</span>, an <span class="tt">int32</span> or <span class="tt">float32</span>, from another of the 32 threads running together  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(cuda-vote-any c)</span> <span class="tt">(cuda-vote-all c)</span> <span class="tt">(cuda-ballot c)</span>  </td><td class="markdownTableBodyNone">block; whether <span class="tt">c</span> holds in any or all of those 32 threads, or one bit for each  </td></tr>
 </table>
 <p><b>What is refused</b></p>
