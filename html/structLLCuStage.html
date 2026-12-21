@@ -131,6 +131,7 @@ CUdeviceptr&#160;</td><td class="memItemRight"><b>d</b> = 0</td></tr>
 <tr class="memitem:a8eaf0b91ca51be742692b4ab1d298493" id="r_a8eaf0b91ca51be742692b4ab1d298493"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8eaf0b91ca51be742692b4ab1d298493">own</a> = true</td></tr>
 <tr class="memitem:a6657f556b4aa123eb6a2602aad96c5b4" id="r_a6657f556b4aa123eb6a2602aad96c5b4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6657f556b4aa123eb6a2602aad96c5b4">mapped</a> = false</td></tr>
 <tr class="memitem:afbebd8266273f016121d22e3e006a4c1" id="r_afbebd8266273f016121d22e3e006a4c1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afbebd8266273f016121d22e3e006a4c1">area</a> = false</td></tr>
+<tr class="memitem:a8191f25b57c4bb65d7c4eaef6e4f8852" id="r_a8191f25b57c4bb65d7c4eaef6e4f8852"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a8191f25b57c4bb65d7c4eaef6e4f8852">h</a> = nullptr</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A staged device copy of one array, released when the launch ends. </p>
@@ -208,6 +209,22 @@ CUdeviceptr&#160;</td><td class="memItemRight"><b>d</b> = 0</td></tr>
 </div><div class="memdoc">
 
 <p>counted in the staging area (own: it did not fit) </p>
+
+</div>
+</div>
+<a id="a8191f25b57c4bb65d7c4eaef6e4f8852" name="a8191f25b57c4bb65d7c4eaef6e4f8852"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8191f25b57c4bb65d7c4eaef6e4f8852">&#9670;&#160;</a></span>h</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* LLCuStage::h = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the slice of the area, as the CPU addresses it </p>
 
 </div>
 </div>

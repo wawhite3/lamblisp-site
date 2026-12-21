@@ -4531,7 +4531,7 @@ Camera / LCD primitives (C++)</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(camera-&gt;lcd)</span> → <span class="tt">#t</span>/<span class="tt">#f</span>  </td><td class="markdownTableBodyNone">Grab one RGB565 frame and blit it to the LCD — the live-preview hot path. <span class="tt">#f</span> if the camera or LCD is not up, or no frame is available.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(camera-preview [n])</span> → <span class="tt">n</span>  </td><td class="markdownTableBodyNone">Blit <span class="tt">n</span> frames to the LCD in a tight blocking loop (default 300), then return. Freezes on the last frame; the eye-cam app-loop is the non-blocking alternative.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(camera-preview [n])</span> → <span class="tt">n</span>  </td><td class="markdownTableBodyNone">Blit <span class="tt">n</span> frames to the LCD in a tight blocking loop (default 300), then return. Freezes on the last frame; <span class="tt">eye-loop</span> is the non-blocking alternative.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(camera-thumb [n] [x0 y0])</span> → <span class="tt">#t</span>/<span class="tt">#f</span>  </td><td class="markdownTableBodyNone">Grab one RGB565 frame and print an <span class="tt">n×n</span> thumbnail over serial as hex RGB565 rows (<span class="tt">n</span> default 24, clamped 4–48). With <span class="tt">x0 y0</span>, prints a raw <span class="tt">n×n</span> crop at that origin instead of a subsample. For off-device visual verification without the LCD. Output is gated by the quiet REPL — send <span class="tt">,verbose</span> first.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -4554,16 +4554,16 @@ eye-cam.scm live-preview layer</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(eye-demo)</span>  </td><td class="markdownTableBodyNone">Flash a red/green/blue/white/black colour splash on the LCD to prove the panel is alive, then hand over to the live camera preview.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">eye-live?</span>  </td><td class="markdownTableBodyNone">Boolean flag (initially <span class="tt">#f</span>); when true the app-loop blits a fresh camera frame every tick.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">eye-live?</span>  </td><td class="markdownTableBodyNone">Boolean flag (initially <span class="tt">#f</span>); when true <span class="tt">eye-loop</span> blits a fresh camera frame on every loop pass.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(eye-live-start)</span> → <span class="tt">'live</span>  </td><td class="markdownTableBodyNone">Init the LCD + camera once, apply <span class="tt">eye-orient!</span>, and set <span class="tt">eye-live?</span> so the app-loop begins live blitting.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(eye-live-start)</span> → <span class="tt">'live</span>  </td><td class="markdownTableBodyNone">Init the LCD + camera once, apply <span class="tt">eye-orient!</span>, and set <span class="tt">eye-live?</span> so <span class="tt">eye-loop</span> begins live blitting.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(eye-live-stop)</span> → <span class="tt">'stopped</span>  </td><td class="markdownTableBodyNone">Clear <span class="tt">eye-live?</span> — freezes on the current frame while the loop keeps running (no blit).  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(eye-make-loop)</span>  </td><td class="markdownTableBodyNone">The eye's main-loop <em>maker</em>. The eye target setup installs it via <span class="tt">(set! app-loop eye-make-loop)</span>; setup.scm calls it once to build the loop that replaces the shared robot loop. The loop auto-starts the live preview on the first tick (safely after boot-time flash reads finish), blits when <span class="tt">eye-live?</span>, and donates spare time to the incremental GC.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(eye-loop)</span>  </td><td class="markdownTableBodyNone">The eye's participant in the main loop, called once a pass by the board's <span class="tt">system-loop</span>. It starts the live preview on the first pass (safely after boot-time flash reads finish) and blits a frame while <span class="tt">eye-live?</span> is true. The pass itself — its elapsed time, the histogram, the deadline and the collector's spare time — belongs to <span class="tt">(loop)</span>, so the camera node is measured exactly as every other target is.  </td></tr>
 </table>
-<p>Bring up the panel and camera and run a non-blocking live preview (the app-loop keeps the panel live while the REPL stays responsive):</p>
-<div class="fragment"><div class="line">(eye-live-start)     ; =&gt; live   -- LCD + camera up, blitting each loop tick</div>
+<p>Bring up the panel and camera and run a non-blocking live preview (<span class="tt">eye-loop</span> keeps the panel live while the REPL stays responsive):</p>
+<div class="fragment"><div class="line">(eye-live-start)     ; =&gt; live   -- LCD + camera up, blitting on each loop pass</div>
 <div class="line">;; ... panel now shows the live camera feed ...</div>
 <div class="line">(eye-live-stop)      ; =&gt; stopped -- freeze on the current frame</div>
 </div><!-- fragment --><p>Capture a thumbnail over serial for off-device verification (no LCD needed):</p>
