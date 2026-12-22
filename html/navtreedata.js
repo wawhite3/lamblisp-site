@@ -49,7 +49,7 @@ var NAVTREEINDEX =
 "group__xmop3__cuda.html#ga4a83e4d946328e4e61cf612501b0769f",
 "group__xmop3__platform.html#gaac2e15edfb7b6d0bbfaf1122b67d4d8b",
 "index.html#autotoc_md254",
-"index.html#whats-in-the-package"
+"index.html#startup"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

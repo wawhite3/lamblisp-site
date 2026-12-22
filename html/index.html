@@ -1042,34 +1042,20 @@ Default Settings</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Setting  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent  </td><td class="markdownTableBodyNone">the size of the first cell block; absent, the VM sizes it from the memory the part reports  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent  </td><td class="markdownTableBodyNone">the size of the first cell block; absent, 32,768 cells  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4096  </td><td class="markdownTableBodyNone">cells added each time the pool grows  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>  </td><td class="markdownTableBodyNone">absent  </td><td class="markdownTableBodyNone">the pool may grow to the build's limit of 320 blocks  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">gc_persist</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">the VM may record the live set it measures in <span class="tt">Settings-Lamb.scm</span>, and size the pool from it at later boots  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">gc_persist</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">the VM may record the largest cell demand it measures (<span class="tt">gc_amax</span>) in <span class="tt">Settings-Lamb.scm</span>, and size the pool from it at later boots  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">gc_budget_ns</span>  </td><td class="markdownTableBodyNone">25000  </td><td class="markdownTableBodyNone">collector time per step, in nanoseconds  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">wifi</span>  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">the radio stays down at boot; set 1, with <span class="tt">wifi_ssid</span> and <span class="tt">wifi_pass</span>, to join a network  </td></tr>
 </table>
-<p>The first four belong in <span class="tt">Settings-Lamb.scm</span>, the last two in <span class="tt">Settings.scm</span>. Because <span class="tt">Settings-Lamb.scm</span> is read before the heap is built, its values cannot be changed from a running program; the collector settings in <span class="tt">Settings.scm</span> can, through the procedures in <a class="el" href="#gc-tuning" title="Runtime and GC Tuning">Runtime and GC Tuning</a>. Keep credentials in <span class="tt">Settings-local.scm</span> rather than <span class="tt">Settings.scm</span>, so they never travel with a copy of the application.</p>
-<p><b>With <span class="tt">gc_persist</span> at 1, the VM rewrites <span class="tt">Settings-Lamb.scm</span> itself</b> once it has measured the program's live data, and later boots start from that figure. Set <span class="tt">(gc_persist . 0)</span> to keep the file exactly as you wrote it &ndash; for a fixed, repeatable geometry, or a filesystem that should not be written.</p>
-<p><b>For hard real-time, finish the adaptation before you ship.</b> The adaptive settings exist to <em>discover</em> a working geometry, not to maintain one in the field. While the geometry is still changing, the collector may grow the cell pool and then record the result, and neither cost is covered by the pause bounds &ndash; growing the pool claims and initialises memory, and recording it rewrites the whole settings file. Warm-up ends when the geometry stops changing, which can be long after startup if the program's live data keeps growing. So the deployment sequence is:</p>
-<ol type="1">
-<li>run the application with <span class="tt">gc_persist</span> at 1 until <span class="tt">Settings-Lamb.scm</span> stops changing;</li>
-<li>copy the values it settled on into the file yourself;</li>
-<li>set <span class="tt">(gc_persist . 0)</span>.</li>
-</ol>
-<p>Every later boot then builds the same pool, nothing is written to the filesystem while the application runs, and the pause figures apply from the first iteration rather than once the program has warmed up. If you do leave adaptation on in the field, <span class="tt">extension_block_size</span> bounds what a single growth step costs: a smaller block costs less per step and takes more steps.</p>
-<p><b>For the complete picture,</b> see:</p>
-<ul>
-<li><a class="el" href="#pool-sizing" title="Sizing the cell pool">Sizing the cell pool</a> &ndash; how the pool is sized, grown and right-sized;</li>
-<li><a class="el" href="#heap-intensive" title="Memory Partitioning for Heap-Intensive Applications">Memory Partitioning for Heap-Intensive Applications</a> &ndash; dividing memory between cells and payloads, and when a smaller pool is the better choice;</li>
-<li><a class="el" href="#gc-tuning" title="Runtime and GC Tuning">Runtime and GC Tuning</a> &ndash; every collector and memory procedure, and the diagnostics that show whether a setting is working;</li>
-<li><a class="el" href="#esp32-memory-tuning" title="Memory Tuning: Stack Size, DMA Memory, and Pre-Reserve">Memory Tuning: Stack Size, DMA Memory, and Pre-Reserve</a> &ndash; the ESP32-specific memory limits.</li>
-</ul>
+<p>The first four belong in <span class="tt">Settings-Lamb.scm</span>, the last two in <span class="tt">Settings.scm</span>. Because <span class="tt">Settings-Lamb.scm</span> is read before the heap is built, its values cannot be changed from a running program; the collector settings in <span class="tt">Settings.scm</span> can, through the procedures in <a class="el" href="#memory-procedures" title="Memory and GC procedures">Memory and GC procedures</a>. Keep credentials in <span class="tt">Settings-local.scm</span> rather than <span class="tt">Settings.scm</span>, so they never travel with a copy of the application.</p>
+<p><b>The VM writes <span class="tt">Settings-Lamb.scm</span> itself</b> when it learns how large a pool your program needs, and later boots start from that size. What it records, when, what happens at boot, and how to run the adaptation before you deploy are all in <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="whats-in-the-package"></a>
 What's in the package?</h2>
 <p>LambLisp is delivered as a finished executable, but more importantly, as a set of library components that allow scalability by adding more native functions to <em>LambLisp</em>. There is a separate package for each supported architecture.</p>
@@ -1246,7 +1232,7 @@ Why <em>LambLisp</em>?</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Real-time control</h2>
 <p>LambLisp provides bounded loop times, sub-microsecond interrupt response, and non-blocking asynchronous scheduling through eight real-time guarantees spanning GC latency, loop control, ISR paths, and deferred tasks.</p>
-<p><em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Multi-platform</h2>
 <p><em>LambLisp</em> is a multi-platform library: the same application Scheme code runs unchanged on ESP32, Jetson, and Linux. The platform-specific layer is thin — Arduino-style I/O on ESP32, POSIX I/O on Linux, CUDA bindings on Jetson. All language semantics, the GC, and the REPL behave identically. Develop interactively on Linux; deploy to ESP32 by copying the <span class="tt">.scm</span> file.</p>
@@ -1266,7 +1252,7 @@ Adaptive real-time garbage collection</h2>
 <p>In <em>LambLisp</em> real-time guarantees are provided by Yuasa's <em>GC</em> formula. <em>LambLisp</em> continuously calculates the <em>GC</em> start threshold (Yuasa's M metric) and allocates additional memory when required (Yuasa's N metric).</p>
 <p>LambLisp realizes additional performance gains with <em>GC</em> idle-time look-ahead. By setting a value for <em>idle threshold</em>, idle time can be applied to garbage collection; later during peak loads GC passes can be omitted altogether. This effectively pushes some workload out of the peak periods and into idle periods, reducing peak loop time.</p>
 <p>These idle-time collections will be larger than the normal GC quantum. A small additional benefit is therefore obtained because GC loop overhead is spread over a larger collection than the normal GC quantum.</p>
-<p><em>See:</em> <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <h2 class="doxsection"><a class="anchor" id="open-api"></a>
 Open API for new <em>Lisp</em> primitives</h2>
 <p>Any C++ function with the three-argument <span class="tt">mop3</span> signature becomes a native Scheme procedure with no FFI overhead — the same mechanism used to implement all LambLisp built-ins.</p>
@@ -1627,6 +1613,7 @@ Garbage Collection</h3>
 <li>The time quantum is converted into mark and sweep quanta, which are the number of cells that can be marked/swept in the configured time quantum. The numeric quanta have a minimum value of 2.</li>
 <li>The Yuasa parameters are recomputed at the end of every sweep. The parameter M (minimum free cell reserve) is continuously adjusted as required, and the parameter N (minimum required number of cells) is also checked; if N is greater than the available memory then more memory is requested from the system heap.</li>
 </ul>
+<p><em>See:</em> <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a> for what this means for your application's configuration.</p>
 <p> </p>
 <h2 class="doxsection"><a class="anchor" id="arch-realtime"></a>
 Real-time Guarantees</h2>
@@ -1672,7 +1659,7 @@ GC Latency — No Stop-the-World Pauses</h3>
 <p>The trade-off is worth stating plainly, because it decides which one you want. <span class="tt">jitter</span> regulates the control period without you having to declare one &ndash; but because it measures against an average of its own recent history, a perfectly steady loop is never below its own average and so donates <b>nothing</b> to the collector, however much headroom it has. Collection then happens on the allocation path instead, where the runtime may have to complete a cycle before allocation continues. <span class="tt">deadline</span> does not have that property, because the reference does not move.</p>
 <p><b>If your loop has a period, declare its ceiling in <span class="tt">loop-deadline-ms</span> and leave <span class="tt">gc-idle-strategy</span> at <span class="tt">auto</span>.</b> If it does not, <span class="tt">jitter</span> is what you want and is what <span class="tt">auto</span> will pick.</p>
 <p><b>Adaptive sizing</b> implements Yuasa's M/N analysis after every sweep. M (the minimum free reserve) and N (the minimum cell population) are recomputed from the current allocation rate. If N exceeds the available pool, additional cell blocks are requested from the system heap up to the configured maximum. The GC never runs dry; the allocator never stalls.</p>
-<p><em>See:</em> <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a> · <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Loop Time — Bounded Control Cycle</h3>
 <p>Two variables describe the intended shape of an iteration, and they are not interchangeable:</p>
@@ -1689,7 +1676,7 @@ Loop Time — Bounded Control Cycle</h3>
 <p><b>Declaring a ceiling also holds the memory-settings save.</b> After the heap grows, the runtime records the new size in <span class="tt">Settings-Lamb.scm</span>, and that flash write can stop the loop for up to a few hundred milliseconds. While <span class="tt">loop-deadline-ms</span> is above 0 and is not the default, 10, the save waits; it is done when the variable is set back to 10 or to 0. If the board restarts first, the new size is not recorded and the heap grows again on the next boot. A loop whose ceiling is exactly 10 ms looks like the default: declare 9, or set <span class="tt">(gc_persist . 0)</span> in <span class="tt">Settings-Lamb.scm</span>.</p>
 <p>Setting <span class="tt">loop-target-ms</span> correctly requires measuring the worst-case loop duration under load — peak sensor reads, maximum GC pressure, and any blocking I/O — and adding a margin. LambLisp exposes loop timing statistics accessible from the REPL or over LLIP from a supervisory host.</p>
 <p><b>Hard vs soft factoring</b>: LambLisp is soft real-time at the Scheme level. For operations with a hard deadline — a pulse that must be generated within 1 µs of a trigger — the correct pattern is to handle the deadline in C++ (an <span class="tt">IRAM_ATTR</span> ISR) and communicate the result to the Scheme loop via a shared flag. The Scheme loop reads the flag every iteration and acts on it; the hard deadline is met in C++, the policy response is handled in Scheme.</p>
-<p><em>See:</em> <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Interrupt Latency — Sub-microsecond ISR</h3>
 <p>On ESP32, code placed in on-chip SRAM with <span class="tt">IRAM_ATTR</span> executes from fast SRAM rather than slower PSRAM. Combining IRAM placement with direct hardware register writes (bypassing the Arduino <span class="tt">digitalWrite</span> abstraction) yields GPIO response latencies of <b>200–400 ns</b> at 240 MHz.</p>
@@ -1728,7 +1715,7 @@ Asynchronous Work — Deferred Task Queue</h3>
 <div class="line">;;; In (loop), once per pass:</div>
 <div class="line">(bq &#39;tick)</div>
 </div><!-- fragment --><p>Motor durations, LED animations, and buzzer tones are all expressed this way rather than as blocking <span class="tt">delay</span> calls, which keeps the control loop responsive.</p>
-<p><em>See:</em> <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <p> </p>
 <h2 class="doxsection"><a class="anchor" id="arch-scalability"></a>
 Scalability</h2>
@@ -1880,41 +1867,9 @@ Feature Footprint</h4>
 <p>For example, LambLisp supports all the math functions described in the <em>Scheme R5RS/R7RS</em> specifications, and by default all are included in the build. Functions that are not needed can be commented out in the source code and will not be linked into the control application.</p>
 <p>This same approach can be used for other groups of function, such as ports and strings. These groups of functions are completely defined in the spec to provide a full solution in their respective domains, but in practice each application uses only a subset of the available capability.</p>
 <p>As another example, few embedded control applications will need the full set of case-independent string operators, and they are easy to add in Lisp later if needed. These functions are candidates for implementation in Lisp and loading at runtime, rather than including them in every binary application image.</p>
-<h4 class="doxsection"><a class="anchor" id="arch-adaptive"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Memory and GC Tuning</h4>
-<p>LambLisp has an adaptable real-time garbage collection implementation that can be scaled in several ways. At every <em>cons</em> operation, the GC has an opportunity to run, and may mark or sweep cells at that time.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">GC parameter  </th><th class="markdownTableHeadNone">Function  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GC time quantum  </td><td class="markdownTableBodyNone">Amount of time to spend on GC for each cons  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="classCell.html">Cell</a> block size  </td><td class="markdownTableBodyNone"># cells per block  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Max cell blocks  </td><td class="markdownTableBodyNone">maximum # of blocks to allocate  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GC % threshold  </td><td class="markdownTableBodyNone">Increase memory until threshold reached (or max)  </td></tr>
-</table>
-<p>The GC time quantum determines how many mark or sweep operations to do during each increment. A smaller number results in shorter GC interruptions, but lower total throughput.</p>
-<p>The cell block size is not critical, but the minimum system setup needs 4k cells, and so 8k is a natural default for this parameter, allowing space for a useful <em>Lisp</em> application.</p>
-<p>The maximum number of cell blocks can be chosen to tune the amount of time spent in GC. The amount of time spent marking depends on the number of cells used by the <em>LambLisp</em> program, and not the total number of cells available. Conversely, when sweeping, the entire cell population must be swept.</p>
-<p>With more cells in the population, more cells are swept and reclaimed with each GC mark/sweep cycle, because the fixed cost of marking the used cells is amortized over the entire cell population. More memory results in less time spent in garbage collection, but with diminishing returns as more memory is added with constant program size.</p>
-<p>LambLisp implements several adaptive tuning mechanisms in the GC implementation.</p>
-<p>First, <em>LambLisp</em> provides an incremental garbage collector, based on the work of Taichi Yuasa. This eliminates extended pauses for garbage collection. Yuasa began with a stack-based, mark &amp; sweep, stop-the-world garbage collector, and transformed it into an incremental adaptation. In the incremental version, each time a new memory cell is issued, some quantum of garbage collection must also be done. The requirement is to keep the reclamation of memory ahead of the issuance, so for each memory cell issued, at least 1 must be reclaimed.</p>
-<p>Yuasa determined several parameters required to optimize incremental garbage collection.</p><ul>
-<li>The size of the <em>Lisp</em> program.</li>
-<li>How many marks or sweeps to perform at each new memory issuance.</li>
-<li>The minimal amount of free memory before GC begins.</li>
-<li>The size of memory required to support the ongoing issuance rate.</li>
-</ul>
-<p>The amount of memory and the amount of free cell reserve is adjusted dynamically to preserve realtime behavior, based on a Yuasa analysis after every marking phase.</p>
-<p>Another principal concern is the amount of CPU time devoted to garbage collection. In LambLisp, the percentage of time used in GC is one factor used to determine whether to expand the cell population. If the percentage time in GC is above the configured threshold, then an additional cell block is added. As long as the threshold is exceeded, new blocks will be added up to the configured maximum.</p>
-<p>The Yuasa analysis determines how many cells total are required to maintain realtime production, and how many must be kept in free reserve to issue while GC collects some new free cells. The Yuasa parameters are recalculated during every garbage collection.</p>
-<p>To allow for maximum throughput while maintaining low GC pause time, <em>LambLisp</em> provides a <em>target loop time</em> parameter. When each loop has finished, but before returning to the C++ main() that called it, the <em>LambLisp</em> virtual machine will check if the target loop time has been reached yet. If not, then there are potentially some idle tasks that could be done, that might perhaps usefully fill the time.</p>
-<p>The most important of these is garbage collection. If there is loop time left before the target time limit, and if the garbage collection process is active (marking or sweeping) and not idle, <em>LambLisp</em> will calculate a new, temporary GC time quantum based on the time remaining, and run a GC incremental pass with that time quantum. This tends to put much of the GC effort into "idle time", so the GC subsystem moves more quickly into its own <em>idle</em> phase, where no GC is done at all until the Yuasa M parameter is breached.</p>
-<p>Interestingly, the printing of messages on <em>Serial</em> (the Arduino serial port, or equivalent on other platforms) also takes time, despite the UARTs and software buffering involved. Two messages printed during the same loop might easily run the loop time up to 10 milliseconds, regardless of what the loop time is without the messages. <em>LambLisp</em> provides a means to make the printing occur only if idle time is available. This is useful for informational but noncritical messages. This feature has the added advantage of not computing the message contents if time is not available; it is not just skipping printing, but the entire message evaluation.</p>
-<p>The <em>idle time</em> feature is available to <em>LambLisp</em> applications, as well as in the underlying C++ interface.</p>
-<p><em>See:</em> <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a></p>
+<p>The cell pool sizes itself to the program: it starts small, grows while the collector's analysis says it must, and remembers the size it reached so later boots start there. The collector's time per step is one setting, and the pool can be held at a fixed size where a fixed geometry is wanted. See <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a>.</p>
 <h4 class="doxsection"><a class="anchor" id="arch-lifecycle"></a>
 Code Lifecycle: Incremental Hot-Reload</h4>
 <p>In C++-based systems, half of the persistent storage must be devoted to over-the-air updates. An entire new program image is downloaded before the existing image is marked obsolete. After that, the storage for the old image is still required for future OTA updates, but otherwise is not used again. A reboot is required to start the new image.</p>
@@ -1925,7 +1880,7 @@ Code Lifecycle: Incremental Hot-Reload</h4>
 <div class="line">(llip-eval  board &#39;(load &quot;/new-behavior.scm&quot;))</div>
 </div><!-- fragment --><p><em>See:</em> <a class="el" href="#arch-envdict" title="Execution environment is a &lt;em&gt;hierarchical dictionary&lt;/em&gt;">Execution environment</a> · <a class="el" href="#llip" title="LLIP — LambLisp Interaction Protocol">LLIP — LambLisp Interaction Protocol</a></p>
 <p> </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Language Internals and C++ API</h2>
 <h3 class="doxsection"><a class="anchor" id="arch-lambda"></a>
 lambda, nlambda, and macro</h3>
@@ -1943,7 +1898,7 @@ lambda, nlambda, and macro</h3>
 <p>A major shortcoming of <em>Scheme R5RS</em> is the inclusion of <span class="tt">syntax-rules</span> as the sole language element for a macro capability. Prior to <em>R5RS</em>, <span class="tt">syntax-rules</span> was optional. It is not required to implement the rest of <em>Scheme</em>, when the simpler <b>nlambda</b> construct will do. There is no lower-level macro feature in the language itself that could support <span class="tt">syntax-rules</span>, even though there are several to choose from in previous <em>Lisps</em>. To use <span class="tt">syntax-rules</span> for creating macros first requires an implementation of another (non-Lisp) pattern-matching language. Therefore, every <em>Scheme</em> implementation needs to invent or borrow some other lower-level macro facility to support implementation of <span class="tt">syntax-rules</span>. This puts the cart before the horse, and goes against the original <em>Scheme</em> minimalist values.</p>
 <p>As a result, there is no common best practice on the implementation of <span class="tt">syntax-rules</span>. And it gets worse: <span class="tt">syntax-rules</span> has now been superseded by <span class="tt">syntax-case</span>, which has the same drawbacks, while presenting new backward-compatibility challenges.</p>
 <p>In <em>Common Lisp</em>, a macro system is described that has its own set of quirks, such as not being able to use <em>apply</em> with a macro.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 lambda</h4>
 <p>A <b>lambda expression</b> takes a formal parameter list and a code body and returns a <b>procedure</b> &ndash; a first-class value that encapsulates three things: the parameter list, the body, and the <b>environment at the point of creation</b>. That captured environment is called a <em>closure</em>.</p>
 <p>In <em>LambLisp</em> a procedure is represented as a pair: one part holds the lambda expression, the other holds the environment dict that was current when <span class="tt">lambda</span> was evaluated. When the procedure is later applied, a new frame is pushed on top of the captured environment, the arguments are bound into that frame, and the body executes.</p>
@@ -1954,7 +1909,7 @@ lambda</h4>
 <div class="line">(define add5 (make-adder 5))</div>
 <div class="line">(add5 3)   ;;=&gt; 8</div>
 </div><!-- fragment --><p>When applying a lambda procedure, every argument is <b>evaluated</b> before the procedure body runs.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 nlambda</h4>
 <p>In <em>LambLisp</em>, the foundation for implementing <em>special forms</em> is <b>nlambda</b>, a concept inherited from <b>InterLisp</b>. The <em>nlambda</em> operator returns a value of type <b>nprocedure</b>. An <em>nprocedure</em> has the same internal structure as a lambda procedure &ndash; a body and a captured environment &ndash; but it differs in one critical way:</p>
 <dl class="section note"><dt>Note</dt><dd>The key distinction between <span class="tt">lambda</span> and <span class="tt">nlambda</span> is that <b>nprocedure arguments are not evaluated</b>. The unevaluated argument expressions are bound directly to the formal parameters. This allows the procedure body to receive and manipulate source code as data.</dd></dl>
@@ -1967,7 +1922,7 @@ nlambda</h4>
 <div class="line">(define show-all (nlambda args args))</div>
 <div class="line">(show-all x (+ 1 2) &#39;hello)   ;;=&gt; (x (+ 1 2) (quote hello))</div>
 </div><!-- fragment --><p>The <em>nlambda</em> feature, combined with quasiquote, is sufficient to implement all of <em>Scheme's</em> syntax forms. It is also the foundation on which the <em>LambLisp</em> implementation of <span class="tt">syntax-rules</span> is built.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 macro</h4>
 <p><em>LambLisp</em> provides the <b>macro</b> operator, which returns a <b>macro transformer</b>. Like <em>nlambda</em>, a macro transformer receives its arguments unevaluated. The critical difference is what happens to the return value:</p>
 <ul>
@@ -1987,7 +1942,7 @@ macro</h4>
 </div><!-- fragment --><p><b>Read-time vs. evaluation-time expansion.</b> The <em>LambLisp</em> reader calls <span class="tt">macroexpand</span> as it builds each S-expression. When it encounters a symbol in operator position that is already bound to a macro, the expansion is performed immediately and the <em>expanded form</em> replaces the original in the input structure. In this case the macro runs once, at load time, and only the expansion is stored.</p>
 <p>If a macro is defined <em>after</em> the code that uses it has already been read, the evaluator encounters the macro binding at run time and expands on each call. This produces correct results but at a performance cost. The practical rule is: <b>define macros before loading the files that use them</b>.</p>
 <p>In <em>LambLisp</em> macros are first-class values. They can be stored in variables, passed as arguments, and are garbage-collected like any other pair.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Hygiene</h4>
 <p>The <span class="tt">nlambda</span> and <span class="tt">macro</span> forms described above are <b>unhygienic</b>: a name introduced in the macro expansion may accidentally capture a variable from the caller's lexical scope, or be captured by one. For example, a macro that introduces a helper binding named <span class="tt">tmp</span> will conflict if the caller also has a <span class="tt">tmp</span> in scope.</p>
 <p><em>LambLisp</em> provides <span class="tt">syntax-rules</span> (R5RS/R7RS) as a <b>hygienic</b> alternative. <span class="tt">syntax-rules</span> macros are pattern-based and use <span class="tt">gensym</span> internally to rename introduced bindings, ensuring that macro-introduced names never collide with names at the call site. Use <span class="tt">nlambda</span>/<span class="tt">macro</span> when hygiene is not required (syntax forms, DSLs, performance-critical paths); use <span class="tt">syntax-rules</span> when writing portable, reusable macro libraries.</p>
@@ -2005,17 +1960,17 @@ Hygiene</h4>
 <td class="markdownTableBodyNone"><span class="tt">syntax-rules</span>  </td><td class="markdownTableBodyNone">unevaluated  </td><td class="markdownTableBodyNone">eval(expansion)  </td><td class="markdownTableBodyNone">yes  </td></tr>
 </table>
 <p> </p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Hash table and hashing details</h3>
 <p>The earlier sections describe the dictionary and hierarchical dictionary types. This section covers implementation details relevant to performance and to using non-symbol keys.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Hash table sizing and collisions</h4>
 <p>When multiple keys hash to the same index it is called a <em>collision</em>. Collisions are common but not usually a problem because the alist chains at each index are short. Hash tables are typically sized at 1–3× the expected number of entries, leaving many empty slots and keeping chains short.</p>
 <p>Hash table size is rounded up to the next power of 2. This allows the C++ bitwise-and (<span class="tt">&amp;</span>) operator to extract the index from the full hash value, which is significantly faster than the modulo (<span class="tt">%</span>) operator.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 The oblist</h4>
 <p>Symbol hashes are computed from the symbol's text when the symbol is first created, and stored with the symbol record in a hash table called <em>oblist</em>. The <em>oblist</em> is a hash table used as a <b>set</b> — it is not a dictionary. Its purpose is to map each symbol's text to a unique address; once interned, two symbols are equal if and only if they share the same <em>oblist</em> address. This reduces every symbol-equality test to a single pointer comparison.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Objects and non-symbol keys</h4>
 <p>Dictionary keys need not be symbols. The hashing rules for non-symbol types are:</p><ul>
 <li>The system hash function is djb2.</li>
@@ -2026,7 +1981,7 @@ Objects and non-symbol keys</h4>
 <p>Unlike Python, which requires dictionary keys to be immutable types (tuples rather than lists), LambLisp hashes mutable objects by address, so any type may be used as a key. Dictionaries themselves may be keys or values in other dictionaries.</p>
 <p>Because objects are dictionaries and dictionaries are lists of frames, child objects can be created from parent objects on the fly using <em>append</em> — no predeclared class hierarchy is required.</p>
 <p> </p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Lightweight object system</h3>
 <p>LambLisp's dynamic nature — first-class closures, mutable hierarchical dicts, and runtime environment manipulation — makes several patterns that are awkward in C++ clean and natural in embedded Lisp code.</p>
 <p><span class="tt">dict-&gt;obj</span> converts any dict into a read/write closure accessor:</p>
@@ -2058,7 +2013,7 @@ Lightweight object system</h3>
 <div class="line">       (equal? (obj &#39;__type__) type)))</div>
 </div><!-- fragment --><p>Per-type predicate: <span class="tt">(define (MyRecord? x) (lobs-type? x 'MyRecord))</span></p>
 <p>The object system and containers described here are implemented in <span class="tt">data/Lobs.scm</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Containers</h3>
 <p><span class="tt">data/Lobs.scm</span> provides three closure-based containers:</p>
 <p><b>Queue</b> — FIFO backed by a list pair (head/tail pointers).</p>
@@ -2182,10 +2137,10 @@ Stateless Procedures</h3>
 <div class="image" id="fig-27">
 <object type="image/svg+xml" data="LambLisp_Mop3Pipeline.svg" style="pointer-events: none;"></object>
 <div class="caption">Figure 27: Adding a C++ Primitive to the Scheme Environment (mop3)</div></div>
- <h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+ <h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Garbage Collection in C++ Procedures</h3>
 <p>A C++ procedure that builds LambLisp values must keep them visible to the garbage collector while it works. The rules, and the gc-frame that implements them, have a chapter of their own: <a class="el" href="#gc-best-practices" title="GC Best Practices">GC Best Practices</a>. Read it before you write your first procedure.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Stateful Objects</h3>
 <p>The neopixel example above wraps a <em>stateless</em> C function — each call is independent. When a C++ object carries persistent state (member variables, dynamically allocated buffers, open handles), use <span class="tt">mk_cppobj()</span> to place it under LambLisp GC control. The GC owns the wrapper cell. When the cell becomes unreachable, the GC automatically calls the registered <em>deleter</em>, which frees the C++ object. No manual <span class="tt">free()</span> or <span class="tt">delete</span> is needed from Scheme.</p>
 <div class="image" id="fig-28">
@@ -2273,7 +2228,7 @@ Stateful Objects</h3>
 <div class="line">;;; motor-pid is a normal Scheme value — store in a dict, pass to procedures, etc.</div>
 <div class="line">;;; When motor-pid goes out of scope, the GC calls pid_deleter automatically.</div>
 </div><!-- fragment --><p> </p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Device Patterns</h3>
 <p>LambLisp provides several examples demonstrating how to interface with a variety of devices. Here we review the different approaches used for different types of devices.</p>
 <p>Low level input/output, such as digitalRead(), analogRead() and similar functions are represented directly in LambLisp, identical to their Arduino counterparts, if one discounts the shift in parenthesis. The Sonar example illustrates the techniques required.</p>
@@ -2292,7 +2247,7 @@ Device Patterns</h3>
 <p>The PCA9685 is a 16 channel PWN controller, originally advertised as an LED controller, but in fact it can be used anywhere a controllable square wave is needed. As it turns out, a variety of motors and linear actuators can be controlled this way.</p>
 <p>The PCA9685 is simple in principle, but it allows multiple devices on the bus, and allows each of them to respond to a secondary address, which is programmable and may be shared between devices. This allows operating them in groups with a single command.</p>
 <p>That is relevant because it makes the driver code much larger, more than most people would want to rework and take ownership. The PCA9685 LambLisp example shows how to incorporate a large driver without needing to understand it in detail or modify it, by interfacing only with the behaviors required for your application.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
 Syntax Forms</h3>
 <p>A <span class="tt">T_MOP3_PROC</span> receives its arguments already evaluated. When you need a C++ function that receives its arguments <em>unevaluated</em> — to implement a special form, a short-circuit operator, or a macro-like construct — register it as a <span class="tt">T_MOP3_NPROC</span> by setting <span class="tt">syntax=true</span> in the installer table.</p>
 <p>The <span class="tt">sexpr</span> parameter then contains the raw, unevaluated argument list exactly as written at the call site. The C++ function is responsible for evaluating whatever it needs via <span class="tt">lamb.eval()</span>.</p>
@@ -2307,7 +2262,7 @@ Syntax Forms</h3>
 <div class="line"><span class="comment">// In the installer table:</span></div>
 <div class="line">{ fn_when, <span class="stringliteral">&quot;when&quot;</span>, <span class="keyword">true</span> }   <span class="comment">// true → T_MOP3_NPROC</span></div>
 <div class="ttc" id="aclassLamb_html_ae2128177edc320bb4a340149c8783793"><div class="ttname"><a href="classLamb.html#ae2128177edc320bb4a340149c8783793">Lamb::eval</a></div><div class="ttdeci">Sexpr_t eval(Sexpr_t sexpr, Sexpr_t env_exec)</div><div class="ttdoc">Evaluate the S-expression in the environment provided.</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 Proprietary Distribution</h3>
 <p>Because the mop3 binding mechanism is pure C++, a library vendor can distribute compiled object files (<span class="tt">.o</span> or a static <span class="tt">.a</span>) without revealing source code. The installer function — <span class="tt">__lamb_NAME_install_mop3</span> — is the only symbol the linker needs; the customer adds one call to it at startup and the full C++ API is available as native Scheme procedures.</p>
 <p>The Scheme source files that <em>use</em> the library (<span class="tt">.scm</span>) are human-readable and can be shared freely; the C++ implementation remains private. This is the recommended pattern for commercial sensor and actuator drivers distributed as LambLisp extensions.</p>
@@ -2324,7 +2279,7 @@ Proprietary Distribution</h3>
 </div><!-- fragment --><div class="fragment"><div class="line">; Customer&#39;s control.scm — no C++ visible:</div>
 <div class="line">(sensor-init 0x48)</div>
 <div class="line">(define (read-temperature) (sensor-read-celsius 0x48))</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Data Marshaling</h3>
 <p>Every value crossing the Scheme/C++ boundary is a <span class="tt">Sexpr_t</span> cell pointer. The marshaling API converts between cells and C++ native types.</p>
 <table class="markdownTable">
@@ -2375,12 +2330,324 @@ string out of `buf`", and is a <span class="tt">printf</span> call with no argum
 <div class="line">}</div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="bulk-payload"></a>
 Allocating Bulk Data</h3>
-<p>Strings, bytevectors, vectors, bignum digits and compiled bytecode bodies are too large to live inside a cell, so each is a cell plus a <b>payload</b>: a block of bytes taken from the <b>payload heap</b>, a region set aside for them at boot and separate from the cell pool (see <a class="el" href="#heap-intensive" title="Memory Partitioning for Heap-Intensive Applications">Memory Partitioning for Heap-Intensive Applications</a>). If your procedure needs such a block of its own, allocate it with</p>
+<p>Strings, bytevectors, vectors, bignum digits and compiled bytecode bodies are too large to live inside a cell, so each is a cell plus a <b>payload</b>: a block of bytes taken from the <b>payload heap</b> &ndash; the part of the one heap that the cell pool does not use (see <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a>). If your procedure needs such a block of its own, allocate it with</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> *p = lamb.payload_alloc(nbytes, <span class="stringliteral">&quot;my-driver&quot;</span>, env_exec);</div>
 </div><!-- fragment --><p>rather than with <span class="tt">new</span> or <span class="tt">malloc</span>, because <span class="tt">payload_alloc</span> carries a defined out-of-memory policy and the raw allocators do not.</p>
 <p><b>The policy, in order.</b> It tries the allocation. If that fails it drives the collector itself, one quantum at a time, retrying the allocation after each, and stops <b>the moment the request fits</b> &ndash; payload memory is reclaimed by the sweep, which frees the payloads of dead cells as it reaches them, so exhaustion is very often transient and is usually relieved part way through a sweep. Only if a complete mark and sweep has run and the request still does not fit is the memory genuinely exhausted, and it then throws a normal LambLisp error. The time spent waiting is reported by <span class="tt">(Platform.payload-heap)</span> as <span class="tt">misses</span> and <span class="tt">miss-max-us</span>.</p>
 <p><b>It never returns <span class="tt">NULL</span>,</b> and that is the whole point. The error is an ordinary Scheme error: <span class="tt">guard</span> catches it, so an application can shed load and carry on, and a REPL survives to report it. The alternative &ndash; a <span class="tt">NULL</span> written through by a caller that did not check &ndash; is a memory fault at an address, which on an embedded target means a reboot, and during startup a boot loop. A real-time node must not fail that way, and must not fail silently.</p>
 <p>The second argument is a short name for your subsystem. It appears in the error text and in the log, so make it something you would want to read in a field report.</p>
+<p> </p>
+<h1 class="doxsection"><a class="anchor" id="memory-best-practices"></a>
+Memory Management Best Practices</h1>
+<p>This chapter is the one place that says how <em>LambLisp</em> uses memory, how it adapts to your program, what it remembers between boots, and what to do when a diagnostic says the configuration is wrong. How the collector works inside is described in <a class="el" href="#arch-gc" title="Garbage Collection">Garbage Collection</a>; how C++ code keeps its values alive across a collection is in <a class="el" href="#gc-best-practices" title="GC Best Practices">GC Best Practices</a>.</p>
+<p><b>The short version.</b> Ship with the defaults. The cell pool starts small, grows to what your program needs, and the VM records that need in <span class="tt">Settings-Lamb.scm</span> so later boots start at the right size. Before you deploy, do one <em>adaptation run</em> under your heaviest real workload and keep the settings file it produces. Then watch for two log messages: a collector that fell behind, which is expected while the pool is still adapting, and a payload allocation that had to wait for a collection, which means the cell pool is too large for your data and should be made smaller.</p>
+<h2 class="doxsection"><a class="anchor" id="memory-layout"></a>
+How memory is organised</h2>
+<p>Everything a Scheme program creates lives in one of two kinds of storage:</p>
+<ul>
+<li><b>Cells.</b> A cell is three machine words &ndash; 12 bytes on a 32-bit microcontroller, 24 bytes on a 64-bit host. Pairs, symbols, closures, environments, small integers and floats live entirely in cells. Cells come from the <b>cell pool</b>, a set of large blocks the VM manages itself.</li>
+<li><b>Payloads.</b> Strings, vectors, bytevectors, bignum digits and compiled bytecode are a cell plus a block of bytes, the payload. Payloads come from the platform's heap.</li>
+</ul>
+<p><b>There is one heap, and it is not divided.</b> The cell pool takes its blocks from the same heap the payloads use. Nothing is carved off for payloads, and nothing is held back for the system, so there is no payload size to set: <b>the payload heap is whatever the cell pool leaves.</b> On an ESP32 with PSRAM, that heap is the PSRAM.</p>
+<p>The pool is built from <b>block 0</b> plus any number of equal <b>expansion blocks</b>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Setting, in <span class="tt">Settings-Lamb.scm</span>  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent: 32,768 cells  </td><td class="markdownTableBodyNone">cells in block 0. A value is rounded up to a multiple of 1,024 and is used as given  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4,096 cells  </td><td class="markdownTableBodyNone">cells added each time the pool grows. A value below 1,024 is refused and 4,096 is used  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>  </td><td class="markdownTableBodyNone">absent: 320  </td><td class="markdownTableBodyNone">the most blocks the pool may ever hold, block 0 included. 1 means one fixed block and no growth  </td></tr>
+</table>
+<p>These three are the only memory adjustments there are. All three are read before the heap exists, so a change takes effect at the next boot.</p>
+<p>On an ESP32, <b>internal RAM is a separate resource</b> and is not part of that heap. Native code, DMA buffers, the task stack and a few hot VM structures live there, and it is usually the scarcer of the two. See <a class="el" href="#esp32-memory-tuning" title="ESP32: internal RAM, stack and DMA">ESP32: internal RAM, stack and DMA</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="arch-adaptive"></a>
+How the collector and the pool adapt</h2>
+<p><em>LambLisp</em> collects garbage incrementally: each allocation pays for a small, time-bounded quantum of marking or sweeping, so the program never stops for a whole collection. The collector measures its own cost per cell and converts its time budget, <span class="tt">gc_budget_ns</span> in <span class="tt">Settings.scm</span> (25,000 ns by default), into the number of cells each quantum marks or sweeps.</p>
+<p>At the end of every cycle it repeats Yuasa's analysis on what it has just measured:</p>
+<ul>
+<li><b>M</b>, the start threshold: how many free cells must remain when a cycle begins, so that the cycle finishes before they run out.</li>
+<li><b>N</b>, the pool size that M and the program's live data require.</li>
+<li>**A<sub>max</sub>**, the most cells in use at the end of any cycle: the live data plus what was allocated while the cycle ran. This is the figure the VM remembers between boots.</li>
+</ul>
+<p>Marking costs time in proportion to the live data; sweeping costs time in proportion to the whole pool. A larger pool therefore means fewer cycles and less total time collecting, with diminishing returns once it comfortably exceeds the live data. A smaller pool means more frequent cycles, and, as the sections below explain, sooner return of dead payloads.</p>
+<p>When the analysis says the pool is too small, the VM responds in this order:</p>
+<ol type="1">
+<li><b>Grow the pool.</b> Expansion blocks are added until the pool reaches N, the block cap is reached, or the heap has nothing more to give.</li>
+<li><b>If it cannot grow, collect faster within the pool there is.</b> The collector computes the larger budget per quantum that lets a whole cycle fit in the cells available, and logs it: <span class="tt">pool maxed at &lt;n&gt; cells, yuasa_N exceeded it by &lt;m&gt;: budget &lt;old&gt; -&gt; &lt;new&gt; ns</span>. Every quantum is still bounded; each one is longer.</li>
+<li><b>If no budget fits a cycle into the pool</b>, the log says <span class="tt">GC BUDGET CEILING REACHED</span> and names the settings to enlarge. The program has outgrown its pool.</li>
+</ol>
+<p>Two further events show the collector catching up rather than keeping ahead. Both are always logged, each line at most once every ten seconds &ndash; so count events with the diagnostics, not by counting lines &ndash; and both are covered in detail below:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event  </th><th class="markdownTableHeadNone">Log text  </th><th class="markdownTableHeadNone">What happened  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>cell-urgent</b>  </td><td class="markdownTableBodyNone"><span class="tt">INCREMENTAL GC FELL BEHIND (synchronous catch-up)</span>  </td><td class="markdownTableBodyNone">an allocation found no free cell, so the collector finished its cycle there and then, growing the pool if that was not enough  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>payload-urgent</b>  </td><td class="markdownTableBodyNone"><span class="tt">SYSTEM HEAP CANNOT SERVE IT -- collecting synchronously</span>  </td><td class="markdownTableBodyNone">a payload allocation found the heap full, so it drove the collector itself until enough payload memory had been swept free  </td></tr>
+</table>
+<p>Neither is a crash. The program continues with correct results, but the wait happened inside an allocation, on the program's own time. Only if a complete collection still cannot satisfy the request does the allocation raise an ordinary, catchable Scheme error (<span class="tt">CELL POOL TOO SMALL</span>, or an out-of-memory error from the payload allocator).</p>
+<p><b>Idle-time collection.</b> Spare time at the end of a loop iteration, measured against <span class="tt">loop-deadline-ms</span>, is given to the collector as a larger quantum, so much of the collection work moves out of busy iterations and into idle ones. See <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a>.</p>
+<p>Printing on the serial console also takes time, despite UART buffering: two messages in one loop can add milliseconds. <em>LambLisp</em> can make an informational message print only when idle time is available, and in that case the message is not even computed when there is no time for it.</p>
+<h2 class="doxsection"><a class="anchor" id="memory-persistence"></a>
+What is remembered, and what happens at boot</h2>
+<p>The VM's settings live in two files on the device filesystem (see <a class="el" href="#default-settings" title="Default Settings">Default Settings</a>): <span class="tt">Settings-Lamb.scm</span>, read by the VM before the heap exists, and <span class="tt">Settings.scm</span>, read by <span class="tt">setup.scm</span> during startup. The VM writes only <span class="tt">Settings-Lamb.scm</span>.</p>
+<p><b>The VM learns one number: <span class="tt">gc_amax</span>.</b> Whenever a cycle ends with a new A<sub>max</sub>, the VM records it in <span class="tt">Settings-Lamb.scm</span>. Everything else in the file &ndash; the three pool settings, the placement keys, <span class="tt">gc_persist</span> &ndash; is what you wrote, and the VM writes it back unchanged. The recorded figure only ever rises: a boot that peaks lower does not lower it.</p>
+<p><b>How and when the file is written.</b></p>
+<ul>
+<li>The write happens about one second after the new peak, from the program's loop &ndash; never inside a collection quantum. A flash write takes tens to hundreds of milliseconds, so it is kept out of every place that promises a time bound.</li>
+<li>A loop that has declared its own <span class="tt">loop-deadline-ms</span> holds the write until the deadline is back at its default or 0, so a hard-real-time loop is never charged for it.</li>
+<li>The file is rewritten whole, and only when its content has actually changed. On a board whose workload has settled, nothing is written at all.</li>
+</ul>
+<p><b>What happens at boot:</b></p>
+<ol type="1">
+<li>The VM reads <span class="tt">Settings-Lamb.scm</span>. A missing file means "all defaults".</li>
+<li>If the file holds a <span class="tt">gc_amax</span> and no <span class="tt">cell_block_size</span>, the VM computes the pool Yuasa's analysis needs for that A<sub>max</sub>, in whole expansion blocks. If that is smaller than 32,768 cells, block 0 is made that size (never less than one expansion block), leaving the rest for payloads: the boot log says <span class="tt">pool right-sized from the persisted amax</span>. If it is larger, block 0 is built at its default and expansion blocks are added until the pool reaches it.</li>
+<li>If the file holds a <span class="tt">cell_block_size</span>, that value is used as given and <span class="tt">gc_amax</span> does not resize the pool. An explicit setting is never overridden by a remembered one.</li>
+<li>If the remembered A<sub>max</sub> could not fit even in the largest pool this part and these settings allow, the boot log says <span class="tt">REFUSED</span> and names the limit: the block cap, or the part's memory.</li>
+</ol>
+<p><b>A boot that dies is not repeated.</b> Before startup uses the remembered values, the VM writes <span class="tt">boot_pending 1</span>, and once the VM is up it writes <span class="tt">boot_pending 0</span>. If a boot finds <span class="tt">boot_pending</span> still at 1, the previous boot did not survive what it read: the VM discards <span class="tt">gc_amax</span>, starts from the default pool and says so: <span class="tt">previous boot did not complete with gc_amax=&lt;n&gt; -- discarding it and using the default heap size</span>. Your own settings are never discarded.</p>
+<p><b>Starting the adaptation again.</b> Because <span class="tt">gc_amax</span> only rises, one unusually heavy run raises it for good. To start again from nothing, set <span class="tt">(gc_amax . 0)</span> or delete the line, and reboot.</p>
+<p><b>Making the file read-only.</b> <span class="tt">(gc_persist . 0)</span> stops every write. The VM still reads the file, including any <span class="tt">gc_amax</span> already in it, so the pool is sized exactly as the file says on every boot. The cost: <span class="tt">boot_pending</span> is no longer maintained, so a boot that dies is not detected. Use it for a fixed, repeatable configuration or a filesystem that must not be written; the default, <span class="tt">1</span>, is the right choice for a product.</p>
+<h2 class="doxsection"><a class="anchor" id="memory-adaptation-run"></a>
+The adaptation run</h2>
+<p>The pool adapts in the field without help. But a unit that has never run your application starts from the default pool, and its first heavy minutes include growth steps and a settings write, none of which is covered by the collector's pause bounds. An adaptation run before deployment moves all of that onto your bench:</p>
+<ol type="1">
+<li><b>Start from nothing.</b> In <span class="tt">Settings-Lamb.scm</span>: no <span class="tt">cell_block_size</span>, <span class="tt">gc_amax</span> absent or 0, <span class="tt">gc_persist</span> at 1.</li>
+<li><b>Run the real application under its heaviest real workload</b>, through every mode it has &ndash; start-up, steady state, the largest message or data set, any recovery path. A synthetic load adapts the pool to the synthetic load.</li>
+<li><b>Run until <span class="tt">Settings-Lamb.scm</span> stops changing.</b> The live data can keep growing long after start-up, so let each mode run long enough to reach its peak.</li>
+<li><b>Read the log and the diagnostics</b> &ndash; see the table below.</li>
+<li><b>Reboot and run again.</b> The second run starts from the remembered size. It should show no growth while running, and no cell-urgent at all.</li>
+<li><b>Ship the resulting <span class="tt">Settings-Lamb.scm</span></b> with your application's files, so every unit boots at that size from its first power-on. Leave <span class="tt">gc_persist</span> at 1: units then keep adapting if the field workload turns out heavier than the bench.</li>
+</ol>
+<p>What to look for:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">You see  </th><th class="markdownTableHeadNone">During the first run  </th><th class="markdownTableHeadNone">After a reboot  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">INCREMENTAL GC FELL BEHIND</span> (cell-urgent)  </td><td class="markdownTableBodyNone">expected: the pool is growing to fit  </td><td class="markdownTableBodyNone">should not recur. If it does, the pool cannot reach the size it needs &ndash; see <a class="el" href="#cell-urgent" title="When the collector falls behind">When the collector falls behind</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pool maxed ... budget &lt;old&gt; -&gt; &lt;new&gt; ns</span>  </td><td class="markdownTableBodyNone">the pool hit its cap and the collector compensated  </td><td class="markdownTableBodyNone">the same, at the same budget; check that <span class="tt">(Platform.gc-budget-achieved-ns)</span> fits your latency budget  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GC BUDGET CEILING REACHED</span> or <span class="tt">CELL POOL TOO SMALL</span>  </td><td class="markdownTableBodyNone">the pool cannot hold the program  </td><td class="markdownTableBodyNone">enlarge the pool &ndash; see <a class="el" href="#cell-urgent" title="When the collector falls behind">When the collector falls behind</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">SYSTEM HEAP CANNOT SERVE IT</span> (payload-urgent), or <span class="tt">misses</span> above 0 in <span class="tt">(Platform.payload-heap)</span>  </td><td class="markdownTableBodyNone"><b>the cell pool is too large for your data</b>  </td><td class="markdownTableBodyNone">see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a>  </td></tr>
+</table>
+<p>A configuration with no urgent collection of either kind is a good one. One with cell-urgent only, or payload-urgent only, needs the adjustment described below. If removing one kind brings the other &ndash; the pool small enough for the payloads is too small for the cells &ndash; the workload does not fit this part.</p>
+<h2 class="doxsection"><a class="anchor" id="payload-urgent"></a>
+If payload-urgent appears</h2>
+<p><b>What it means.</b> A payload is freed only when the sweep reaches the cell that owns it, and cycles are paced by <em>cells</em>, not by payload bytes. So a program that allocates many payload bytes per cell &ndash; bignums, large strings, vectors, buffers &ndash; can fill the heap with payloads that are already dead but not yet swept. A large cell pool makes this worse twice over: it takes heap that payloads could have used, and it makes cycles less frequent, so dead payloads wait longer. <b>Payload-urgent means the cell pool is too large for the payload demand.</b> The cure is a smaller pool, not a larger one.</p>
+<p><b>How you see it.</b> The log says <span class="tt">SYSTEM HEAP CANNOT SERVE IT -- collecting synchronously</span>, with the heap's size, use and largest free block, at most once every ten seconds. <span class="tt">(Platform.payload-heap)</span> counts every occurrence in <span class="tt">misses</span>, and <span class="tt">miss-max-us</span> is the longest wait one of them caused &ndash; the latency the current configuration costs you.</p>
+<p><b>What to do: find a smaller pool that carries the payload demand.</b></p>
+<ol type="1">
+<li>Note the pool the VM settled on: <span class="tt">(Platform.cell-block-size)</span>, <span class="tt">(Platform.n-cell-blocks)</span> and <span class="tt">(Platform.extension-block-size)</span>; the pool holds block 0 plus (n - 1) expansion blocks.</li>
+<li><p class="startli">Fix a smaller pool in <span class="tt">Settings-Lamb.scm</span> &ndash; half the current size is a good first step &ndash; and stop it growing back:</p>
+<div class="fragment"><div class="line">((cell_block_size . 16384)   ;; the candidate pool</div>
+<div class="line"> (max_cell_blocks . 1))      ;; one block, no growth: the rest of the heap is payload&#39;s</div>
+</div><!-- fragment --></li>
+<li>Reboot and run the same workload. Read <span class="tt">misses</span> in <span class="tt">(Platform.payload-heap)</span>.</li>
+<li>Repeat, halving while <span class="tt">misses</span> is above 0. Once it reaches 0, step back up between the last size that missed and the first that did not. The largest pool that keeps <span class="tt">misses</span> at 0 spends the least time collecting.</li>
+<li>Keep the settings you found. The explicit <span class="tt">cell_block_size</span> is your decision, and the remembered <span class="tt">gc_amax</span> will not resize it.</li>
+</ol>
+<p><b>Expect cell-urgent while you search, and read it.</b> With the pool held below what the collector's analysis asks for, the collector raises its quantum until a cycle fits (the <span class="tt">pool maxed ... budget</span> line), and it may catch up synchronously at first. That is the collector adapting as designed, but it is a cost: compare <span class="tt">(Platform.gc-budget-achieved-ns)</span>, the real cost of one quantum, with your latency budget. <span class="tt">GC BUDGET CEILING REACHED</span> or <span class="tt">CELL POOL TOO SMALL</span> means the pool is now below the program's live data &ndash; go back up.</p>
+<p><b>Other levers.</b> A larger <span class="tt">gc_budget_ns</span> makes each cycle finish in fewer allocations, so dead payloads return sooner within the same pool; the arithmetic is in <a class="el" href="#heap-intensive" title="Heap-intensive applications">Sizing the quantum for guaranteed payload</a>. Allocating less payload per loop &ndash; reusing a buffer, for instance &ndash; helps directly.</p>
+<p><b>When no size works.</b> If <span class="tt">misses</span> is still above 0 at the smallest pool that holds the live data, this part does not have the memory the workload needs: reduce the size of the problem, or choose a part with more memory. No collector setting returns a dead payload sooner than the sweep reaches its cell.</p>
+<h2 class="doxsection"><a class="anchor" id="cell-urgent"></a>
+When the collector falls behind</h2>
+<p><span class="tt">INCREMENTAL GC FELL BEHIND</span> means an allocation found no free cell: the incremental collector did not stay ahead of the program, so the allocation completed the cycle itself and grew the pool if that was not enough. It is how the VM adapts to a program larger than its pool, so during an adaptation run it is expected. After a reboot from the remembered <span class="tt">gc_amax</span> it should not recur.</p>
+<p>If it does recur, the pool cannot reach the size the program needs:</p>
+<ul>
+<li><b>The block cap.</b> A <span class="tt">max_cell_blocks</span> you set, or the build's limit of 320 blocks, stopped the growth. Raise <span class="tt">max_cell_blocks</span>, or <span class="tt">extension_block_size</span> so each block is larger.</li>
+<li><b>The part's memory.</b> The heap had nothing left to give. Payloads and cells share one heap, so a program that needs both a large pool and large payloads may not fit &ndash; see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a>.</li>
+<li><b>Or let the collector work harder.</b> Raising <span class="tt">gc_budget_ns</span> buys the same headroom by collecting more per quantum instead of by adding memory, at the cost of longer quanta.</li>
+</ul>
+<p>If you have deliberately held the pool small to cure payload-urgent, an occasional cell-urgent is the price of that choice; keep it logged and keep its cost inside your latency budget.</p>
+<h2 class="doxsection"><a class="anchor" id="pool-sizing"></a>
+Sizing the cell pool by hand</h2>
+<p>Most applications never set a pool size: the default block 0 of 32,768 cells, the growth described above and the remembered <span class="tt">gc_amax</span> find it for them. Set one yourself when you want:</p>
+<ul>
+<li><b>a fixed, repeatable geometry</b> &ndash; for a measurement, or a hard-real-time application that must never grow its pool at run time: set <span class="tt">cell_block_size</span> to the pool you want and <span class="tt">max_cell_blocks</span> to 1;</li>
+<li><b>a smaller pool for a payload-heavy program</b> &ndash; see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a> and the next section;</li>
+<li><b>a coarser or finer growth step</b> &ndash; <span class="tt">extension_block_size</span>. A smaller block costs less per growth step and takes more steps.</li>
+</ul>
+<p>Set the cap in <span class="tt">Settings-Lamb.scm</span>, not later. <span class="tt">Platform.max-cell-blocks!</span> exists, but by the time a running program calls it startup has already grown the pool, and a cap cannot shrink a pool that is already larger.</p>
+<p>If block 0 cannot be allocated at the size asked for, the VM takes the largest block that fits. <span class="tt">(Platform.cell-block-size)</span> therefore reports the size the heap was actually built with, and <span class="tt">(Platform.n-cell-blocks)</span> how many blocks it now has.</p>
+<h2 class="doxsection"><a class="anchor" id="heap-intensive"></a>
+Heap-intensive applications</h2>
+<p>Most LambLisp programs are <b>cell-intensive</b>: their data is lists, closures and small numbers, each of which lives entirely inside cells. A <b>heap-intensive</b> program is one whose data lives mostly in <em>payloads</em> &ndash; the byte blocks behind strings, vectors, bytevectors and bignum digits. Arbitrary-precision arithmetic is the typical case: a bignum is one cell and hundreds or thousands of bytes of digits, and every intermediate result of a long multiplication is another such pair. This section explains why payload memory runs short, and why a heap-intensive application is often better served by a <b>smaller</b> cell pool than the default.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+One heap, undivided</h3>
+<p>There is <b>one heap</b>, and it is not divided. The VM takes its first cell block from that heap at startup, and everything still free afterwards serves two purposes at once: payload storage &ndash; strings, vectors, bytevectors, bignums and compiled bytecode bodies &ndash; and any further cell blocks the pool needs as it grows.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">What you set  </th><th class="markdownTableHeadNone">Key  </th><th class="markdownTableHeadNone">Effect  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">the first cell block  </td><td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent, 32,768 cells  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">how far the pool may grow  </td><td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>, <span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">the ceiling, and the step  </td></tr>
+</table>
+<p><b>So the only thing you adjust is the cell population, and the payload heap is what is left.</b> A smaller cell pool leaves more memory for payloads and a larger one leaves less; there is no separate payload setting to raise, and none is needed.</p>
+<p>The competition between payloads and new cell blocks is temporary rather than permanent: growth stops once the pool can hold the live set, and the rest of the heap is then payload's for the life of the boot. Changing the cell-population keys requires a reboot.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+Why payload memory runs short</h3>
+<p><b>Payload storage is freed only when the collector sweeps the cell that owns it.</b> A bignum that became garbage a millisecond ago still holds its digits until the sweep reaches its cell, so the payload heap must be large enough to hold everything the program allocates during one collection cycle, live or dead.</p>
+<p>Collection cycles are paced by <b>cells</b>, not by payload bytes. The collector starts a cycle when the number of free cells falls to a threshold computed from the size of the live set and the size of the pool, and then works incrementally, a quantum per allocation, until the cycle ends. Between cycles nothing is reclaimed. A cell-intensive program allocates cells and payload bytes in roughly fixed proportion, so cell pacing covers both. A heap-intensive program does not: it allocates few cells and many payload bytes per cell, so a cell pool that is comfortable for its cells lets a very large volume of dead payload accumulate before the next cycle begins.</p>
+<p>When an allocation finds the payload heap full, the allocator does not fail: it drives the collector itself, quantum by quantum, until enough storage has been swept free (see <a class="el" href="#bulk-payload" title="Allocating Bulk Data">Allocating Bulk Data</a>). That keeps the program correct, but the wait happens inside the allocation, on the program's own time. An application with real-time obligations should be configured so that it does not happen.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+Why a smaller cell pool helps</h3>
+<p>Reducing the cell pool helps a heap-intensive application in three distinct ways.</p>
+<ol type="1">
+<li><b>It frees memory for payloads.</b> There is one heap, so bytes not given to cells <em>are</em> payload's &ndash; nothing has to be re-assigned, and there is no payload setting to raise. This is the obvious effect, and on a part with little memory it matters, but it is not the main one.</li>
+<li><b>Cycles come more often.</b> The interval between cycles is the number of cells the program allocates before free cells fall to the start threshold, and that number shrinks with the pool. A smaller pool therefore starts cycles sooner and more often, and each cycle returns dead payloads sooner &ndash; so less payload is held dead at any moment, and a payload heap of a given size goes further.</li>
+<li><b>The collector takes larger quanta.</b> When the pool is held below the size the collector's own analysis asks for, the collector does not give up: it computes the larger time budget per quantum that lets a whole cycle fit in the cells available, and uses that. Each allocation then pays for more collection work, each cycle completes in fewer allocations, and dead payloads come back sooner still. This is the same real-time pacing the collector always uses, applied to a smaller pool &ndash; every quantum is still bounded, and no allocation waits for a whole collection.</li>
+</ol>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+Collecting continuously</h3>
+<p>A heap-intensive program can remove the idle period altogether, and <b>there is no setting for it.</b> The collector is idle between cycles only while free cells are plentiful: a cycle starts when free cells fall to a threshold the collector computes from the pool, the live set and the quanta. Bring the pool down towards the live set and that threshold rises to meet the free count, so a new cycle starts the moment the previous one ends and every allocation does a bounded quantum of collection work. Dead payload is then returned every cycle, however few cells the program allocates, and the payload heap no longer fills between cycles.</p>
+<p>So the knob is <span class="tt">cell_block_size</span>, the same one as in <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a>, carried further. The program spends more time in the collector in total, and in exchange the long waits inside a payload allocation disappear &ndash; for a real-time application usually the better trade, since it is the worst case that is bounded, not the average. It is not a general way to steady loop time: it raises both the fastest and the average iteration, so aim for it where payload starvation is the risk.</p>
+<p>The collector will not let the pool go too far: if a cycle no longer fits the cells available it raises the quanta until it does, and says so in the log. Between those two &ndash; grow the pool, or collect faster within the pool there is &ndash; every case is covered, which is why no "collect
+continuously" setting is needed or offered.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+Sizing the quantum for guaranteed payload</h3>
+<p>Once the collector is never idle, payload availability can be guaranteed rather than hoped for. Every allocation pays for one quantum, so a full mark and sweep completes within a fixed number of allocations, and a dead payload is returned when the sweep reaches its owning cell. A payload that dies after a cycle has begun is returned by the <em>next</em> cycle, so in the worst case a dead payload is held for just under two cycles. The collector must therefore complete <b>more than two cycles</b> in the time the program takes to allocate the free payload heap once. Require <b>three</b>, which leaves margin for uneven quanta and for live payload that varies.</p>
+<p>Writing</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"></th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><em>k</em>  </td><td class="markdownTableBodyNone">collection work per allocation, in cells marked or swept  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><em>L</em>  </td><td class="markdownTableBodyNone">live cells  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><em>N</em>  </td><td class="markdownTableBodyNone">cells in the pool  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><em>H</em>  </td><td class="markdownTableBodyNone">payload heap size, bytes  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><em>P</em>  </td><td class="markdownTableBodyNone">live payload, bytes  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><em>p</em>  </td><td class="markdownTableBodyNone">payload bytes per allocation  </td></tr>
+</table>
+<p>one cycle takes (<em>L</em> + <em>N</em>) / <em>k</em> allocations and filling the free payload heap takes (<em>H</em> - <em>P</em>) / <em>p</em>, so three cycles per fill requires </p><pre class="fragment">k  &gt;=  3 * p * (L + N) / (H - P)
+</pre><p>Read it three ways:</p>
+<ul>
+<li><b>Larger payloads need proportionally larger quanta.</b></li>
+<li><b>A smaller cell pool needs smaller quanta</b>, because each cycle has fewer cells to sweep &ndash; and the memory it releases raises <em>H</em>. This is the trade-off of this section in one expression.</li>
+<li><b>As live payload approaches the heap size, the required quantum grows without limit.</b> That is the point at which the part does not have the memory the workload needs.</li>
+</ul>
+<p>You do not have to estimate <em>k</em>, <em>L</em> and <em>N</em> to check the rule: <span class="tt">(Platform.payload-heap)</span> reports <span class="tt">cycle-max</span>, the most payload allocated within one cycle, which is <em>p</em> (<em>L</em> + <em>N</em>) / <em>k</em> measured directly. The rule is then </p><pre class="fragment">cycle-max  &lt;=  (size - live payload) / 3
+</pre><p>If <span class="tt">cycle-max</span> is too large, raise the GC budget (<span class="tt">Platform.gc-budget-ns!</span>) or shrink the cell pool. The guarantee is on total free bytes. When every payload is the same size &ndash; typical of a single algorithm's working set &ndash; any freed block fits the next request and that is the whole guarantee. When sizes vary, fragmentation can still cause a miss with enough bytes free in total, and <span class="tt">largest-free</span> is the figure that shows it.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+What it costs</h3>
+<ul>
+<li><b>Longer quanta.</b> A larger budget per quantum means a longer pause at each allocation that performs one. Read <span class="tt">(Platform.gc-budget-achieved-ns)</span> after the change: it is the real cost of one quantum, and it is the figure to compare with the application's latency budget.</li>
+<li><b>More time in the collector.</b> More frequent cycles mean a higher share of run time spent collecting. For a heap-intensive program this is usually the right trade &ndash; collection time replaces waiting inside a failed allocation &ndash; but it is a trade.</li>
+<li><b>A floor.</b> The pool must hold the program's peak live data plus the cells allocated while a cycle is in progress. As the pool approaches the live set, the budget needed to fit a cycle grows without bound; at or below it, no budget works, the collector logs that the pool <em>cannot hold the snapshot</em>, and cell allocation falls back to synchronous catch-up collections, logged as <span class="tt">INCREMENTAL GC FELL BEHIND</span>. Back off from that point rather than towards it.</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+Configuring and checking it</h3>
+<p>Set the geometry in <span class="tt">Settings-Lamb.scm</span>, and hold the pool at that size with <span class="tt">max_cell_blocks</span>:</p>
+<div class="fragment"><div class="line">;;; Settings-Lamb.scm -- a fixed geometry for a heap-intensive application</div>
+<div class="line">((cell_block_size    . 24576)      ;; cells in the pool</div>
+<div class="line"> (max_cell_blocks    . 1)          ;; one block, no growth -- the rest of the heap is payload&#39;s</div>
+<div class="line"> (gc_persist         . 0))         ;; keep this file as written</div>
+</div><!-- fragment --><p>The file is read before the heap exists, so a change to it takes effect at the next boot. Without <span class="tt">max_cell_blocks</span> the pool is free to grow on demand, which undoes the size you chose. The cap must be set here rather than with <span class="tt">Platform.max-cell-blocks!</span> from a running program: by then startup has already grown the pool, and a cap cannot shrink a pool that is already larger.</p>
+<p>Then run the application under its real load and read the diagnostics. <span class="tt">(Platform.payload-heap)</span> returns <span class="tt">(size used high-water largest-free misses miss-max-us allocated cycle-max cycles)</span>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Healthy reading  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">misses</span>  </td><td class="markdownTableBodyNone"><b>0</b> &ndash; no allocation had to drive the collector itself  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">miss-max-us</span>  </td><td class="markdownTableBodyNone">0; otherwise the longest such wait, which is the latency the configuration costs you  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">cycle-max</span>  </td><td class="markdownTableBodyNone">at most a third of the free payload heap (<span class="tt">size</span> less live payload) &ndash; the most payload allocated within one cycle; see <a class="el" href="#heap-intensive" title="Heap-intensive applications">Sizing the quantum</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">largest-free</span>  </td><td class="markdownTableBodyNone">above the largest single payload the program allocates; a large gap between free space and <span class="tt">largest-free</span> means the heap is fragmented  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">cycles</span>  </td><td class="markdownTableBodyNone">rising steadily under load; a figure that rises slowly means the cell pool is still too large to pace payload reclamation  </td></tr>
+</table>
+<p>Alongside it, <span class="tt">(Platform.gc-budget-ns)</span> against <span class="tt">(Platform.gc-budget-achieved-ns)</span> shows what the collector asked for and what each quantum really costs, <span class="tt">(Platform.nfree)</span> shows cell headroom, and the absence of <span class="tt">INCREMENTAL GC FELL BEHIND</span> in the log confirms the pool is above its floor.</p>
+<p><b>Tune from the measurement, in this order:</b> shrink the cell pool until <span class="tt">misses</span> reaches 0 or the quantum cost reaches your latency budget, whichever comes first &ndash; the memory you free becomes payload's with no further setting, and a pool close enough to the live set makes the collector continuous by itself; and if <span class="tt">misses</span> is still non-zero at that point, the part does not have the memory the workload needs &ndash; reduce the size of the problem or choose a part with more memory. No collector setting can make dead payload come back faster than the sweep reaches it.</p>
+<h2 class="doxsection"><a class="anchor" id="memory-procedures"></a>
+Memory and GC procedures</h2>
+<p>These procedures read and adjust memory from a running program. The settings that decide the pool's geometry are read before the heap exists, so they belong in <span class="tt">Settings-Lamb.scm</span>; the procedures below report the result and adjust what can still change at run time.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Procedure  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">gc!</span>  </td><td class="markdownTableBodyNone">Run one complete GC cycle (mark + sweep); useful to reset the GC phase before a benchmark.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.gc-idle-task! us</span>  </td><td class="markdownTableBodyNone">Run the incremental GC idle task for up to <span class="tt">us</span> microseconds.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.cell-block-size</span>  </td><td class="markdownTableBodyNone">Cells in block 0 &ndash; the <b>effective</b> size the heap was built with, which is not always what was asked for: if a block of the requested size cannot be allocated, the VM takes the largest that fits. See <a class="el" href="#pool-sizing" title="Sizing the cell pool by hand">Sizing the cell pool by hand</a>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.payload-heap</span>  </td><td class="markdownTableBodyNone"><span class="tt">(size used high-water largest-free misses miss-max-us allocated cycle-max cycles)</span>: the heap payloads come from. <span class="tt">misses</span> counts payload-urgent collections and should stay 0; see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a> and <a class="el" href="#heap-intensive" title="Heap-intensive applications">Configuring and checking it</a>. <span class="tt">(Platform.payload-heap 'reset-high-water)</span> also restarts the high-water mark where the platform allows it.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.cell-pool-free</span>  </td><td class="markdownTableBodyNone">Free bytes in the heap the cell blocks and payloads share.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.cell-pool-largest</span>  </td><td class="markdownTableBodyNone">The largest single free block in that heap.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.free-heap</span>  </td><td class="markdownTableBodyNone">Free bytes across all of the platform's memory. It cannot show the cell pool's heap running out; use <span class="tt">Platform.cell-pool-free</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.free-internal</span> / <span class="tt">Platform.free-dma</span>  </td><td class="markdownTableBodyNone">ESP32: free internal RAM, and free DMA-capable internal RAM &ndash; see <a class="el" href="#esp32-memory-tuning" title="ESP32: internal RAM, stack and DMA">ESP32: internal RAM, stack and DMA</a>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.n-cell-blocks</span>  </td><td class="markdownTableBodyNone">Current number of allocated memory blocks.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.nfree</span>  </td><td class="markdownTableBodyNone">Current number of free cells in the GC heap.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.max-cell-blocks</span> / <span class="tt">Platform.max-cell-blocks! n</span>  </td><td class="markdownTableBodyNone">Get / set the maximum number of GC blocks to allocate before the memory-cap warning fires.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.extension-block-size</span> / <span class="tt">Platform.extension-block-size! n</span>  </td><td class="markdownTableBodyNone">Get / set the number of cells in each future extension (non-first) block.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.expand-to-n-blocks! n</span>  </td><td class="markdownTableBodyNone">Grow the heap to at least <span class="tt">n</span> blocks now, allocating extension blocks as needed. Returns <span class="tt">#t</span> when <span class="tt">n</span> blocks are present, <span class="tt">#f</span> when the heap declined to grow (block cap reached, or the heap has no room for another block); the reason is logged.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Platform.gc-budget-ns</span> / <span class="tt">Platform.gc-budget-ns! ns</span>  </td><td class="markdownTableBodyNone">Get / set the collector's time budget per quantum, in nanoseconds &ndash; <span class="tt">gc_budget_ns</span> in <span class="tt">Settings.scm</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Platform.gc-budget-achieved-ns</span>  </td><td class="markdownTableBodyNone">The budget the collector <b>actually gets</b> per quantum — one quantum's real cost. Compare it with <span class="tt">Platform.gc-budget-ns</span>, which is what was <em>requested</em>. They agree to within one cell's cost in normal operation; they diverge when the request is smaller than about twice the measured per-cell cost, because a quantum cannot be shorter than the cells it must visit. A request that cannot be honoured is not an error and is not reported anywhere else, so read this back after setting a tight budget.  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+Example</h3>
+<p>Giving the collector a larger time budget per quantum:</p>
+<div class="fragment"><div class="line">(Platform.gc-budget-ns)           ;; =&gt; current budget per quantum, in ns</div>
+<div class="line"> </div>
+<div class="line">(Platform.gc-budget-ns! 500000)   ;; allow up to 0.5 ms per quantum</div>
+<div class="line">(Platform.gc-budget-achieved-ns)  ;; what one quantum really costs now</div>
+<div class="line"> </div>
+<div class="line">(Platform.cell-pool-free)         ;; heap headroom after tuning</div>
+<div class="line">(Platform.n-cell-blocks)          ;; how many blocks are currently allocated</div>
+</div><!-- fragment --><p>To force a full collection before timing a benchmark (so no partial GC cycle skews the result):</p>
+<div class="fragment"><div class="line">(gc!)                             ;; complete mark + sweep now</div>
+<div class="line">(let ((t0 (micros)))</div>
+<div class="line">  (my-benchmark)</div>
+<div class="line">  (- (micros) t0))                ;; elapsed microseconds</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="esp32-memory-tuning"></a>
+ESP32: internal RAM, stack and DMA</h2>
+<p>On the ESP32 the scarce resource is <b>internal DRAM</b> (~320–350 KB on the S3), <em>not</em> PSRAM. The LambLisp cell heap lives in PSRAM (megabytes), so it is rarely the constraint; the tasks that fail on a tight board are the ones that need <b>internal DRAM</b>, and specifically its <b>DMA-capable</b> subset. Three levers interact — get them wrong and a board with plenty of PSRAM still can't read its own filesystem.</p>
+<p><b>1. loopTask stack size.</b> The application runs on the Arduino <span class="tt">loopTask</span>, whose stack is carved from internal DRAM. LambLisp overrides the framework's weak <span class="tt">getArduinoLoopTaskStackSize()</span> (in <span class="tt">main.cpp</span>) — e.g. 48 KB. Bigger is not free: every KB of stack is a KB of internal DRAM denied to DMA. Two things bound how small it can go:</p>
+<ul>
+<li><b><span class="tt">LL_EVAL_STACK_BUDGET</span></b> (<span class="tt"><a class="el" href="ll__platform__generic_8h_source.html">ll_platform_generic.h</a></span>) — this guard raises a <em>catchable</em> "recursion too deep" error once <span class="tt">eval()</span> grows this far past its outermost frame. <b>Keep it below the loopTask stack size</b> (e.g. 40 KB budget under a 48 KB stack, ~8 KB headroom). If the budget exceeds the real stack, deep recursion overflows the C stack — a hard SIGSEGV/panic — instead of a clean error.</li>
+<li><b>The reader is <em>not</em> guarded.</b> <span class="tt">read_list</span> recurses once per paren-nesting level <em>and</em> runs a read-time <span class="tt">macroexpand</span> at each level, so a single deeply-nested top-level form can overflow the stack while it is being <em>read</em> (<span class="tt">array.scm</span>'s transpose nested ~12 deep and blew the 96 KB stack while other files were fine). Fix by keeping <span class="tt">.scm</span> forms shallow — factor deep helpers into flat top-level definitions rather than one monster expression.</li>
+</ul>
+<p><b>2. Flash reads need DMA memory.</b> <span class="tt">esp_flash_read</span> (and therefore every LittleFS read) needs a <span class="tt">MALLOC_CAP_DMA</span>-capable buffer in <b>internal</b> SRAM. PSRAM is <em>not</em> DMA-capable for flash, so a read into a PSRAM destination allocates an internal bounce buffer. Consequence: a read can fail with <span class="tt">ESP_ERR_NO_MEM</span> (<b>err 257</b> in the <span class="tt">esp_littlefs: failed to read … err 257</span> message) even with <b>megabytes of PSRAM free</b> — what matters is the <em>largest contiguous free <span class="tt">MALLOC_CAP_DMA</span> block</em>, which can be a few KB while total internal free still looks healthy (100 KB+). This is the failure class behind the eye and N8R2 (2 MB PSRAM): once the DMA-capable block is fragmented or starved, the filesystem is effectively unreadable and boot-time <span class="tt">(load …)</span> silently produces nothing.</p>
+<p><b>3. The pre-reserve technique — and its trap.</b> To guarantee a peripheral or the filesystem always has DMA memory, <b>reserve a contiguous <span class="tt">MALLOC_CAP_DMA</span> block early</b> — at install/setup time, before the heap and other subsystems fragment internal SRAM — and hold it for the code that needs it (or free it just-in-time around the operation). <span class="tt">ll_xmop3_EyeCam.cpp</span> does this for the camera/LCD band buffer.</p>
+<p>The trap: an over-eager early reserve <em>starves</em> the very reads it was meant to protect. In that case the camera's early DMA-hole reserve dropped the largest free DMA block to ~16 KB, so <b>boot-time LittleFS reads returned garbage</b>; the fix was to gate that reserve <em>off</em> (<span class="tt"><a class="el" href="group__xmop3__camera.html#ga3d4100de8c7aaf47328574376162d330">EYE_CAM_EARLY_DMA_RESERVE</a> 0</span>), leaving ~32 KB DMA free through boot. So the technique cuts both ways:</p>
+<ul>
+<li>Reserve <b>enough</b> DMA for what genuinely needs it (camera frame/LCD band buffers).</li>
+<li>But <b>not so much</b> that boot-time flash reads have no DMA block left.</li>
+<li>On memory-tight boards (2 MB-PSRAM N8R2), that balance is the whole game — shrinking the loopTask stack frees <em>general</em> internal DRAM but does not by itself defragment or enlarge the DMA-capable block, so a small reserved-and-held DMA buffer for the FS-read path is usually what actually fixes it.</li>
+</ul>
+<p><b>Rule of thumb.</b> Keep the loopTask stack as small as the reader/eval recursion allows (shallow <span class="tt">.scm</span> forms let you go smaller), keep <span class="tt">LL_EVAL_STACK_BUDGET</span> a notch under it, and protect the filesystem's DMA needs with a small, early, held reserve rather than hoping enough DMA-capable memory survives boot.</p>
+<h2 class="doxsection"><a class="anchor" id="memory-checklist"></a>
+Checklist</h2>
+<ol type="1">
+<li>Leave <span class="tt">cell_block_size</span>, <span class="tt">extension_block_size</span> and <span class="tt">max_cell_blocks</span> unset unless you have a reason from this chapter to set them.</li>
+<li>Do one adaptation run under the heaviest real workload; reboot and confirm the second run shows no growth and no cell-urgent.</li>
+<li>Ship the <span class="tt">Settings-Lamb.scm</span> it produced; keep <span class="tt">gc_persist</span> at 1 in a product.</li>
+<li><span class="tt">misses</span> in <span class="tt">(Platform.payload-heap)</span> is 0 under load. If not, make the cell pool smaller.</li>
+<li><span class="tt">(Platform.gc-budget-achieved-ns)</span> is inside your latency budget.</li>
+<li>On an ESP32, check internal and DMA-capable RAM separately (<span class="tt">Platform.free-internal</span>, <span class="tt">Platform.free-dma</span>) &ndash; the cell pool's free memory says nothing about them.</li>
+</ol>
 <p> </p>
 <h1 class="doxsection"><a class="anchor" id="gc-best-practices"></a>
 GC Best Practices</h1>
@@ -2404,7 +2671,7 @@ The gc-frame</h2>
 <div class="line"><span class="keywordflow">return</span> res;</div>
 <div class="ttc" id="aclassLamb_html_a36f015662ed557d84c2a711a43f34887"><div class="ttname"><a href="classLamb.html#a36f015662ed557d84c2a711a43f34887">Lamb::cons</a></div><div class="ttdeci">Sexpr_t cons(Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</div><div class="ttdoc">Cell constructor for normal pairs.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1390</div></div>
 </div><!-- fragment --><p>A frame records the depth of the root stack when the body starts and restores that depth when the body ends. Inside, you push whatever you need to protect, wherever the code needs it: in a loop, under a condition, after a reassignment. When the frame closes, everything pushed inside it is released in one step.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Why the frame matters</h3>
 <p>The obvious alternative is to pair every push with a pop. That approach fails in a way that is expensive to find:</p>
 <ul>
@@ -2413,7 +2680,7 @@ Why the frame matters</h3>
 </ul>
 <p>A frame removes the count. Nothing is paired, so there is nothing to mismatch. The worst that a mistake inside a frame can do is leave the stack <em>deeper</em> than it should be, and the next enclosing frame chops that back. In other words, a frame turns a corruption into a slight delay in collection.</p>
 <p>Frames also nest freely, cost two integer stores, and work identically in mop3 procedures, in integration code and inside the runtime itself, so there is one idiom to learn and one to read.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 Which name to use</h3>
 <p>The three forms differ only in how your code reaches the interpreter, not in what they do:</p>
 <table class="markdownTable">
@@ -2479,7 +2746,7 @@ Root what you hold</h2>
 <div class="line">  });</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassLamb_html_ad0224e2101d0d8bfe06c6a0b8018cc51"><div class="ttname"><a href="classLamb.html#ad0224e2101d0d8bfe06c6a0b8018cc51">Lamb::cdr</a></div><div class="ttdeci">Sexpr_t cdr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the second element (cdr) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2230</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 A loop that roots gets a frame per iteration</h3>
 <p>A frame bounds what it releases, not what its body pushes. A loop <em>inside</em> a frame that roots a value each time round grows the root stack with the iteration count, and the stack is finite — 65,536 entries on an ESP32 — so a long enough list exhausts it. Put the frame around the loop <em>body</em>, as above, and the depth stays flat however many iterations run:</p>
 <div class="fragment"><div class="line">mop3_gc_frame({                            <span class="comment">// one frame for the procedure</span></div>
@@ -2492,10 +2759,10 @@ A loop that roots gets a frame per iteration</h3>
 <div class="line">  }</div>
 <div class="line">});</div>
 </div><!-- fragment --><p><span class="tt">continue</span> belongs to this rule: taken inside a frame, it skips that iteration's restore, so a frame whose body ends in a <span class="tt">continue</span> never lowers the depth. Give the loop body its own frame.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Leaving a frame early</h3>
 <p><b>A <span class="tt">return</span>, <span class="tt">break</span> or <span class="tt">goto</span> out of a frame body is acceptable.</b> It skips the restore, so the depth is left above its entry value, and the next enclosing frame's restore chops it back. The cost is that a few values are collected later than they could have been, once per call. Do not restructure working control flow to hoist a <span class="tt">return</span> out of a frame; that rewrite is more likely to introduce a defect than the <span class="tt">return</span> was. Writing the result to a variable and returning after the frame is still the tidier shape where it is natural, as in the examples above.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 What may go in a frame body</h3>
 <p>The body is otherwise unrestricted. The frame macros are variadic, so commas in the body — inside a call like <span class="tt">lamb.cons(a, b, env_exec)</span> or at the top level like <span class="tt">Sexpr_t p = a, q = b;</span> — are fine, on one line or many. <span class="tt">#if</span> / <span class="tt">#endif</span> inside a body work as usual.</p>
 <p>One construct does <em>not</em> work: a <span class="tt">#define</span> or <span class="tt">#undef</span> written inside the body never takes effect for that body, because the braced block is a macro argument and a definition made in an argument is not in force for the argument's own tokens. Every use of such a macro in the same body is then reported as an undeclared identifier, naming a macro defined a few lines above it. Put the definition before the enclosing block.</p>
@@ -2552,7 +2819,7 @@ Checklist</h2>
 <li>Wrap a mop3 that can throw in <span class="tt">mop3_try</span> / <span class="tt">mop3_catch</span>.</li>
 <li>Pass the <span class="tt">env_exec</span> you were given to every constructor.</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 LambLisp Extensions</h1>
 <p>The features in this section are present in LambLisp but are outside the R5RS and R7RS-small specifications. They fall into three broad groups: language and control extensions to the Scheme core, typed numeric storage types for embedded numerical work, and hardware and I/O interfaces specific to the supported platforms (ESP32, Jetson, Linux). The C++ API for adding new native procedures is described separately in the <em>Language Internals and C++ API</em> section.</p>
 <h2 class="doxsection"><a class="anchor" id="language-extensions"></a>
@@ -2610,7 +2877,7 @@ Language Extensions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">jetson?</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> on <span class="tt">linux_aarch64</span> (Jetson Orin Nano).  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Dictionary (Environment) Operations</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -2935,7 +3202,7 @@ Native Code Generator (NCG)</h2>
 <div class="image" id="fig-31">
 <object type="image/svg+xml" data="LambLisp_ExecPoolBudget.svg" style="pointer-events: none;"></object>
 <div class="caption">Figure 31: The native-code pool is a fixed budget</div></div>
- <h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+ <h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Diagnostics and Development Tools</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3030,7 +3297,7 @@ Real pins on a Jetson or Raspberry Pi (libgpiod)</h3>
 <p>That is not a gap to be worked around in Scheme. A Jetson's 40-pin header genuinely has no ADC and no hardware PWM in this path, so a servo or an analogue sensor needs an external device &ndash; the PCA9685 PWM controller and an I2C ADC are the usual answers, and both are supported.</p>
 <p><b>Requirements on the machine.</b> <span class="tt">libgpiod</span> <b>v1</b> (v1.6.3 is what Jetson L4T and Raspberry Pi OS carry; v2 is source-incompatible and is not supported by this backend), and permission to open the <span class="tt">gpiochip</span> device &ndash; membership of the <span class="tt">gpio</span> group, or root. Without permission the probe fails and you silently get the <b>null</b> backend, so if a pin will not move, check <span class="tt">(llarduino-backend)</span> first: <span class="tt">null</span> there means a permissions or mapping problem, not a wiring one.</p>
 <p><b>Boards with a pin map.</b> The Jetson Orin Nano map is generated from NVIDIA's own <span class="tt">jetson-gpio</span> data rather than transcribed by hand. A board with no map falls back to null; adding one is a table entry, not new logic.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 I2C (Wire)</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3056,7 +3323,7 @@ I2C (Wire)</h2>
 <div class="line">(Wire.setClock 100000)</div>
 <div class="line">(Wire.begin 0)</div>
 </div><!-- fragment --><p>That sequence leaves every device on the bus reading correctly. This is the ordinary I2C rule — the clock belongs to bus initialisation — and it is stated here because the failure it produces looks like dead hardware rather than like a misuse.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 WiFi</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3315,7 +3582,7 @@ Recording why a unit went down</h4>
 <p>The death record is separate from the update machinery and answers a different question. <span class="tt">pending_update</span> says <em>where should this unit boot next</em>; the death count says <em>has this unit stopped working</em>. A unit that safes its outputs and declares itself unfit calls <span class="tt">ota-record-death!</span> with a short reason, gets the running count back, and decides from that count whether to retry a normal boot or hand itself to the loader's operator console — early deaths are plausibly transient and are worth retrying; a unit that keeps dying should stop taking itself in and out of service.</p>
 <p>A reason that does not match the character rule is <b>refused, not substituted</b>. A default reason would be the runtime's opinion about a failure it knows nothing about, recorded as though the application had said it.</p>
 <p><span class="tt">ota-boot-ok!</span> deliberately does <b>not</b> clear the death count. It runs early in a boot and means <em>this image starts</em>; starting is not health. Clearing the streak there would reset it before the failure that increments it, so a unit dying every cycle would flap forever and never reach any threshold. Clear it with <span class="tt">ota-clear-death!</span> when the application has evidence it is <b>working</b> — a completed work cycle, a passed self-test.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 The loader wire contract (NVS)</h3>
 <p>The VM and the <span class="tt">factory</span> loader are separate applications that never run at the same time, so they communicate through a small record in NVS (non-volatile storage). The procedures above are wrappers over this record; it is documented here so you can inspect or drive an update from either side.</p>
 <ul>
@@ -3391,7 +3658,7 @@ The status lamp</h3>
 </table>
 <p>Pass the pin your board actually uses. A wrong pin gives a dark LED, which reads as "the status
 display does not work" rather than "the pin is wrong"; and because the LED latches its last colour indefinitely, a single lit colour proves nothing — write several in sequence and watch for the change.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 The boot-confirm / rollback model</h3>
 <p>If an update rebooted into a broken VM, there would be no way to recover it remotely. To prevent that, the update flow requires the new image to confirm itself after it boots:</p>
 <ul>
@@ -3402,7 +3669,7 @@ The boot-confirm / rollback model</h3>
 <p><b>There are two independent guards here and they catch different failures.</b> The platform's native rollback catches an image that <em>boots but never confirms itself</em>. <span class="tt">install_tries</span> catches an image that <em>fails to install, repeatedly</em>. Without the second one a bad image would be re-fetched and re-written forever — install, fail, fall back to factory, install again — and the unit would be indistinguishable from a brick while working very hard. The loader increments the counter on entering an install; after three attempts it stops re-installing that image and escalates to a recovery fetch, which prefers the pinned golden image, and then to the operator console. A boot that finds a valid image in <span class="tt">ota_0</span> clears the counter, and so does <span class="tt">ota-boot-ok!</span>.</p>
 <p><b>The operator console is the terminal state, and it is not a one-way door.</b> A unit that exhausts every rung arrives at the console and stays there across reboots, because nothing in the loader clears <span class="tt">pending_update</span> and the VM is not running to clear it. That is correct — it is the trusted root holding a unit it cannot vouch for — and "staying" means it keeps re-offering the image ladder in bounded passes, so anyone who later attaches a UART or a BLE link can push an image, which is installed through the same writer and the same digest check as a normal install.</p>
 <p><b>For a person with no tools at all</b>, the loader samples the board button: hold it for three seconds and the pending request is cleared and the unit restarts for one normal boot. The hold deliberately does <b>not</b> clear the death count — that would grant an amnesty nobody asked for, and after a hold a unit that declares itself dead again must latch again immediately. The button also arms only after it has been <em>seen released</em>, so a board whose button pin is strapped or shorted low cannot read as held-from-boot and reboot the unit forever.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Example</h3>
 <p><b>A field update, driven entirely from the running VM.</b> Every step below can be issued over an LLIP connection, which is what makes a cable unnecessary:</p>
 <div class="fragment"><div class="line">;; 1. Tell the loader where to fetch the new image.  Publish &lt;url&gt;.sha256 beside it.</div>
@@ -3432,10 +3699,10 @@ Example</h3>
 <div class="line">    (display &quot; x&quot;) (display (cdr rec)) (newline)))</div>
 </div><!-- fragment --><hr  />
 <h2 class="doxsection"><a class="anchor" id="gc-tuning"></a>
-Runtime and GC Tuning</h2>
-<p>The <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">adaptive real-time garbage collector</a> tunes itself continuously from a Yuasa analysis, but LambLisp also exposes its timing, system, and GC/memory knobs directly to Scheme. These procedures let an application measure loop time, query free memory, and — where the automatic policy is not what you want — read and override the GC's tuning parameters. This section names the actual procedures behind the memory-tuning prose above.</p>
+Runtime Tuning</h2>
+<p>LambLisp exposes its timing and system knobs directly to Scheme: these procedures let an application measure loop time, bound recursion, and tell a slow computation from a stopped one. The memory and collector procedures are in <a class="el" href="#memory-procedures" title="Memory and GC procedures">Memory and GC procedures</a>, beside the <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">chapter</a> that explains when to use them.</p>
 <p>Most procedures live in the <span class="tt">Platform.</span> namespace. A few of the most common carry bare aliases as well (<span class="tt">micros</span>, <span class="tt">millis</span>, <span class="tt">delay-ms</span>, <span class="tt">gc!</span>). By convention a name ending in <span class="tt">!</span> is a <b>setter</b> (it takes an argument and returns an unspecified value); the same name without <span class="tt">!</span> is the matching <b>getter</b> (it takes no argument and returns the current value).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Timing and system</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3479,7 +3746,7 @@ Timing and system</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">Platform.progress-watch-stats</span>  </td><td class="markdownTableBodyNone"><span class="tt">(max-quiet-ms stalls poll-ms)</span> from the running sampler, or <span class="tt">#f</span> if none is running. The first number is how close your workload came to looking stopped — see below for the two conditions under which it means that.  </td></tr>
 </table>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 Telling a slow computation from a stopped one</h4>
 <p>A program that must meet a deadline has no way, from the outside, to distinguish a long computation from a stuck one: both look like a device that has gone quiet. A timeout cannot separate them either, because the timeout would have to be longer than the longest legitimate computation — by which point a genuine hang has already cost you that much time.</p>
 <p>From <em>inside</em> the interpreter the two are easy to separate: a long computation keeps allocating, and a stopped one does not. <span class="tt">Platform.eval-progress</span> exposes that:</p>
@@ -3548,160 +3815,8 @@ How <span class="tt">equal?</span> handles long, deep and circular data</h3>
 <div class="fragment"><div class="line">(equal-limit)              ;;=&gt; 1000000</div>
 <div class="line">(equal-limit 5000)         ;;=&gt; 1000000: sets the limit to 5000 and returns the PREVIOUS value</div>
 </div><!-- fragment --><p>Ordinary data uses one comparison per nested list or vector, so the default only matters for very large structures. Raise the limit if a legitimate comparison reaches it; lower it to make a car loop fail sooner.</p>
-<h3 class="doxsection"><a class="anchor" id="pool-sizing"></a>
-Sizing the cell pool</h3>
-<p>At startup the VM's memory is divided into three regions &ndash; the <b>payload heap</b> for strings, vectors, bytevectors and bignum digits, a <b>system share</b> left free for the platform, and the <b>cell heap</b> &ndash; as described in <a class="el" href="#heap-intensive" title="Memory Partitioning for Heap-Intensive Applications">Memory Partitioning for Heap-Intensive Applications</a>. By default the cell pool takes <b>all of the memory the payload heap and the system share leave</b>, in whole expansion blocks. Once the program's live set has been measured and saved to <span class="tt">Settings-Lamb.scm</span>, later boots size the pool from that figure instead; set <span class="tt">gc_persist</span> to 0 to keep the file from being written.</p>
-<p>The memory-sized initial block is a whole number of <em>expansion blocks</em>, and every later growth adds whole expansion blocks, so the expansion block size &ndash; 8192 cells by default &ndash; is the granularity of the pool. An explicit <span class="tt">cell_block_size</span> is rounded up to a multiple of 1,024 cells.</p>
-<p>Nothing needs to be configured for this. Two keys in <span class="tt">Settings-Lamb.scm</span> override it when you want a different arrangement — a fixed or smaller pool, or a coarser expansion granularity; the keys that divide memory between the regions are in the partitioning section:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Key  </th><th class="markdownTableHeadNone">Effect  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">Cells in the initial block. <b>Omit it, or set it to 0, to size the pool from available memory</b> (the default). A positive value is used as given, and the pool can still grow from it on demand.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">Cells per expansion block. Defaults to 8192; a value below 1024 is refused and 8192 is used instead.  </td></tr>
-</table>
-<p>Both require a reboot to take effect, because the pool is built before Scheme runs. The pool can still grow after startup — see <span class="tt">Platform.expand-to-n-blocks!</span> and <span class="tt">Platform.max-cell-blocks!</span> in the table below — and an explicit <span class="tt">cell_block_size</span> does not prevent that; it only decides where the heap starts.</p>
-<p>The boot log states the division it made, in one line:</p>
-<div class="fragment"><div class="line">memory partitioned: payload heap &lt;bytes&gt; bytes, system share &lt;bytes&gt; bytes, cell heap the rest</div>
-</div><!-- fragment --><p>and <span class="tt">(Platform.cell-block-size)</span> and <span class="tt">(Platform.n-cell-blocks)</span> report the pool the running VM has.</p>
-<h3 class="doxsection"><a class="anchor" id="heap-intensive"></a>
-Memory Partitioning for Heap-Intensive Applications</h3>
-<p>Most LambLisp programs are <b>cell-intensive</b>: their data is lists, closures and small numbers, each of which lives entirely inside cells. A <b>heap-intensive</b> program is one whose data lives mostly in <em>payloads</em> &ndash; the byte blocks behind strings, vectors, bytevectors and bignum digits. Arbitrary-precision arithmetic is the typical case: a bignum is one cell and hundreds or thousands of bytes of digits, and every intermediate result of a long multiplication is another such pair. This section explains how memory is divided between the two kinds of storage, why the default division favours cells, and why a heap-intensive application is often better served by a <b>smaller</b> cell pool than the default.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
-One heap, undivided</h4>
-<p>There is <b>one heap</b>, and it is not divided. The VM takes its first cell block from that heap at startup, and everything still free afterwards serves two purposes at once: payload storage &ndash; strings, vectors, bytevectors, bignums and compiled bytecode bodies &ndash; and any further cell blocks the pool needs as it grows.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">What you set  </th><th class="markdownTableHeadNone">Key  </th><th class="markdownTableHeadNone">Effect  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">the first cell block  </td><td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent, the VM sizes it from the memory the part reports  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">how far the pool may grow  </td><td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>, <span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">the ceiling, and the step  </td></tr>
-</table>
-<p><b>So the only thing you adjust is the cell population, and the payload heap is what is left.</b> A smaller cell pool leaves more memory for payloads and a larger one leaves less; there is no separate payload setting to raise, and none is needed.</p>
-<p>The competition between payloads and new cell blocks is temporary rather than permanent: growth stops once the pool can hold the live set, and the rest of the heap is then payload's for the life of the boot. Changing the cell-population keys requires a reboot.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
-Why payload memory runs short</h4>
-<p><b>Payload storage is freed only when the collector sweeps the cell that owns it.</b> A bignum that became garbage a millisecond ago still holds its digits until the sweep reaches its cell, so the payload heap must be large enough to hold everything the program allocates during one collection cycle, live or dead.</p>
-<p>Collection cycles are paced by <b>cells</b>, not by payload bytes. The collector starts a cycle when the number of free cells falls to a threshold computed from the size of the live set and the size of the pool, and then works incrementally, a quantum per allocation, until the cycle ends. Between cycles nothing is reclaimed. A cell-intensive program allocates cells and payload bytes in roughly fixed proportion, so cell pacing covers both. A heap-intensive program does not: it allocates few cells and many payload bytes per cell, so a cell pool that is comfortable for its cells lets a very large volume of dead payload accumulate before the next cycle begins.</p>
-<p>When an allocation finds the payload heap full, the allocator does not fail: it drives the collector itself, quantum by quantum, until enough storage has been swept free (see <a class="el" href="#bulk-payload" title="Allocating Bulk Data">Allocating Bulk Data</a>). That keeps the program correct, but the wait happens inside the allocation, on the program's own time. An application with real-time obligations should be configured so that it does not happen.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
-Why a smaller cell pool helps</h4>
-<p>Reducing the cell pool helps a heap-intensive application in three distinct ways.</p>
-<ol type="1">
-<li><b>It frees memory for payloads.</b> There is one heap, so bytes not given to cells <em>are</em> payload's &ndash; nothing has to be re-assigned, and there is no payload setting to raise. This is the obvious effect, and on a part with little memory it matters, but it is not the main one.</li>
-<li><b>Cycles come more often.</b> The interval between cycles is the number of cells the program allocates before free cells fall to the start threshold, and that number shrinks with the pool. A smaller pool therefore starts cycles sooner and more often, and each cycle returns dead payloads sooner &ndash; so less payload is held dead at any moment, and a payload heap of a given size goes further.</li>
-<li><b>The collector takes larger quanta.</b> When the pool is held below the size the collector's own analysis asks for, the collector does not give up: it computes the larger time budget per quantum that lets a whole cycle fit in the cells available, and uses that. Each allocation then pays for more collection work, each cycle completes in fewer allocations, and dead payloads come back sooner still. This is the same real-time pacing the collector always uses, applied to a smaller pool &ndash; every quantum is still bounded, and no allocation waits for a whole collection.</li>
-</ol>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
-Collecting continuously</h4>
-<p>A heap-intensive program can remove the idle period altogether, and <b>there is no setting for it.</b> The collector is idle between cycles only while free cells are plentiful: a cycle starts when free cells fall to a threshold the collector computes from the pool, the live set and the quanta. Bring the pool down towards the live set and that threshold rises to meet the free count, so a new cycle starts the moment the previous one ends and every allocation does a bounded quantum of collection work. Dead payload is then returned every cycle, however few cells the program allocates, and the payload heap no longer fills between cycles.</p>
-<p>So the knob is <span class="tt">cell_block_size</span>, the same one as in the section above, carried further. The program spends more time in the collector in total, and in exchange the long waits inside a payload allocation disappear &ndash; for a real-time application usually the better trade, since it is the worst case that is bounded, not the average. It is not a general way to steady loop time: it raises both the fastest and the average iteration, so aim for it where payload starvation is the risk.</p>
-<p>The collector will not let the pool go too far: if a cycle no longer fits the cells available it raises the quanta until it does, and says so in the log. Between those two &ndash; grow the pool, or collect faster within the pool there is &ndash; every case is covered, which is why no "collect
-continuously" setting is needed or offered.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
-Sizing the quantum for guaranteed payload</h4>
-<p>Once the collector is never idle, payload availability can be guaranteed rather than hoped for. Every allocation pays for one quantum, so a full mark and sweep completes within a fixed number of allocations, and a dead payload is returned when the sweep reaches its owning cell. A payload that dies after a cycle has begun is returned by the <em>next</em> cycle, so in the worst case a dead payload is held for just under two cycles. The collector must therefore complete <b>more than two cycles</b> in the time the program takes to allocate the free payload heap once. Require <b>three</b>, which leaves margin for uneven quanta and for live payload that varies.</p>
-<p>Writing</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"></th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><em>k</em>  </td><td class="markdownTableBodyNone">collection work per allocation, in cells marked or swept  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><em>L</em>  </td><td class="markdownTableBodyNone">live cells  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><em>N</em>  </td><td class="markdownTableBodyNone">cells in the pool  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><em>H</em>  </td><td class="markdownTableBodyNone">payload heap size, bytes  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><em>P</em>  </td><td class="markdownTableBodyNone">live payload, bytes  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><em>p</em>  </td><td class="markdownTableBodyNone">payload bytes per allocation  </td></tr>
-</table>
-<p>one cycle takes (<em>L</em> + <em>N</em>) / <em>k</em> allocations and filling the free payload heap takes (<em>H</em> - <em>P</em>) / <em>p</em>, so three cycles per fill requires </p><pre class="fragment">k  &gt;=  3 * p * (L + N) / (H - P)
-</pre><p>Read it three ways:</p>
-<ul>
-<li><b>Larger payloads need proportionally larger quanta.</b></li>
-<li><b>A smaller cell pool needs smaller quanta</b>, because each cycle has fewer cells to sweep &ndash; and the memory it releases raises <em>H</em>. This is the trade-off of this section in one expression.</li>
-<li><b>As live payload approaches the heap size, the required quantum grows without limit.</b> That is the point at which the part does not have the memory the workload needs.</li>
-</ul>
-<p>You do not have to estimate <em>k</em>, <em>L</em> and <em>N</em> to check the rule: <span class="tt">(Platform.payload-heap)</span> reports <span class="tt">cycle-max</span>, the most payload allocated within one cycle, which is <em>p</em> (<em>L</em> + <em>N</em>) / <em>k</em> measured directly. The rule is then </p><pre class="fragment">cycle-max  &lt;=  (size - live payload) / 3
-</pre><p>If <span class="tt">cycle-max</span> is too large, raise the GC budget (<span class="tt">Platform.gc-budget-ns!</span>) or shrink the cell pool. The guarantee is on total free bytes. When every payload is the same size &ndash; typical of a single algorithm's working set &ndash; any freed block fits the next request and that is the whole guarantee. When sizes vary, fragmentation can still cause a miss with enough bytes free in total, and <span class="tt">largest-free</span> is the figure that shows it.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
-What it costs</h4>
-<ul>
-<li><b>Longer quanta.</b> A larger budget per quantum means a longer pause at each allocation that performs one. Read <span class="tt">(Platform.gc-budget-achieved-ns)</span> after the change: it is the real cost of one quantum, and it is the figure to compare with the application's latency budget.</li>
-<li><b>More time in the collector.</b> More frequent cycles mean a higher share of run time spent collecting. For a heap-intensive program this is usually the right trade &ndash; collection time replaces waiting inside a failed allocation &ndash; but it is a trade.</li>
-<li><b>A floor.</b> The pool must hold the program's peak live data plus the cells allocated while a cycle is in progress. As the pool approaches the live set, the budget needed to fit a cycle grows without bound; at or below it, no budget works, the collector logs that the pool <em>cannot hold the snapshot</em>, and cell allocation falls back to synchronous catch-up collections, logged as <span class="tt">INCREMENTAL GC FELL BEHIND</span>. Back off from that point rather than towards it.</li>
-</ul>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
-Configuring and checking it</h4>
-<p>Set the geometry in <span class="tt">Settings-Lamb.scm</span>, and hold the pool at that size with <span class="tt">max_cell_blocks</span>:</p>
-<div class="fragment"><div class="line">;;; Settings-Lamb.scm -- a fixed geometry for a heap-intensive application</div>
-<div class="line">((cell_block_size    . 24576)      ;; cells in the pool</div>
-<div class="line"> (max_cell_blocks    . 1)          ;; one block, no growth -- the rest of the heap is payload&#39;s</div>
-<div class="line"> (gc_persist         . 0))         ;; keep this file as written</div>
-</div><!-- fragment --><p>The file is read before the heap exists, so a change to it takes effect at the next boot. Without <span class="tt">max_cell_blocks</span> the pool is free to grow on demand, which undoes the size you chose. The cap must be set here rather than with <span class="tt">Platform.max-cell-blocks!</span> from a running program: by then startup has already grown the pool, and a cap cannot shrink a pool that is already larger.</p>
-<p>Then run the application under its real load and read the diagnostics. <span class="tt">(Platform.payload-heap)</span> returns <span class="tt">(size used high-water largest-free misses miss-max-us allocated cycle-max cycles)</span>:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Healthy reading  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">misses</span>  </td><td class="markdownTableBodyNone"><b>0</b> &ndash; no allocation had to drive the collector itself  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">miss-max-us</span>  </td><td class="markdownTableBodyNone">0; otherwise the longest such wait, which is the latency the configuration costs you  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">cycle-max</span>  </td><td class="markdownTableBodyNone">at most a third of the free payload heap (<span class="tt">size</span> less live payload) &ndash; the most payload allocated within one cycle; see <a class="el" href="#heap-intensive" title="Memory Partitioning for Heap-Intensive Applications">Sizing the quantum</a>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">largest-free</span>  </td><td class="markdownTableBodyNone">above the largest single payload the program allocates; a large gap between free space and <span class="tt">largest-free</span> means the heap is fragmented  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">cycles</span>  </td><td class="markdownTableBodyNone">rising steadily under load; a figure that rises slowly means the cell pool is still too large to pace payload reclamation  </td></tr>
-</table>
-<p>Alongside it, <span class="tt">(Platform.gc-budget-ns)</span> against <span class="tt">(Platform.gc-budget-achieved-ns)</span> shows what the collector asked for and what each quantum really costs, <span class="tt">(Platform.nfree)</span> shows cell headroom, and the absence of <span class="tt">INCREMENTAL GC FELL BEHIND</span> in the log confirms the pool is above its floor.</p>
-<p><b>Tune from the measurement, in this order:</b> shrink the cell pool until <span class="tt">misses</span> reaches 0 or the quantum cost reaches your latency budget, whichever comes first &ndash; the memory you free becomes payload's with no further setting, and a pool close enough to the live set makes the collector continuous by itself; and if <span class="tt">misses</span> is still non-zero at that point, the part does not have the memory the workload needs &ndash; reduce the size of the problem or choose a part with more memory. No collector setting can make dead payload come back faster than the sweep reaches it.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
-GC and memory tuning</h3>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Procedure  </th><th class="markdownTableHeadNone">Description  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">gc!</span>  </td><td class="markdownTableBodyNone">Run one complete GC cycle (mark + sweep); useful to reset the GC phase before a benchmark.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Platform.gc-idle-task! us</span>  </td><td class="markdownTableBodyNone">Run the incremental GC idle task for up to <span class="tt">us</span> microseconds.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Platform.cell-block-size</span>  </td><td class="markdownTableBodyNone">Number of cells in the first (fixed) memory block — the <b>effective</b> size the heap was built with, which is not always what was asked for. By default nothing asks: the first block is sized from available memory (see <a class="el" href="#pool-sizing" title="Sizing the cell pool">Sizing the cell pool</a> below). If a block that size cannot be allocated, the VM halves its request until one can, so this procedure is the only reliable statement of what the running VM has.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Platform.n-cell-blocks</span>  </td><td class="markdownTableBodyNone">Current number of allocated memory blocks.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Platform.nfree</span>  </td><td class="markdownTableBodyNone">Current number of free cells in the GC heap.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Platform.max-cell-blocks</span> / <span class="tt">Platform.max-cell-blocks! n</span>  </td><td class="markdownTableBodyNone">Get / set the maximum number of GC blocks to allocate before the memory-cap warning fires.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Platform.extension-block-size</span> / <span class="tt">Platform.extension-block-size! n</span>  </td><td class="markdownTableBodyNone">Get / set the number of cells in each future extension (non-first) block.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Platform.expand-to-n-blocks! n</span>  </td><td class="markdownTableBodyNone">Grow the heap to at least <span class="tt">n</span> blocks now, allocating extension blocks as needed. Returns <span class="tt">#t</span> when <span class="tt">n</span> blocks are present, <span class="tt">#f</span> when the heap declined to grow (block cap reached, or the memory reserved for strings, vectors and bignums would be infringed); the reason is logged.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Platform.gc-budget-ns</span> / <span class="tt">Platform.gc-budget-ns! ns</span>  </td><td class="markdownTableBodyNone">Get / set the GC time budget per loop iteration, in nanoseconds.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">Platform.gc-budget-achieved-ns</span>  </td><td class="markdownTableBodyNone">The budget the collector <b>actually gets</b> per quantum — one quantum's real cost. Compare it with <span class="tt">Platform.gc-budget-ns</span>, which is what was <em>requested</em>. They agree to within one cell's cost in normal operation; they diverge when the request is smaller than about twice the measured per-cell cost, because a quantum cannot be shorter than the cells it must visit. A request that cannot be honoured is not an error and is not reported anywhere else, so read this back after setting a tight budget.  </td></tr>
-</table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
-Example</h3>
-<p>Giving the collector a larger per-loop time budget:</p>
-<div class="fragment"><div class="line">(Platform.gc-budget-ns)           ;; =&gt; current per-loop GC budget in ns</div>
-<div class="line"> </div>
-<div class="line">(Platform.gc-budget-ns! 500000)   ;; allow up to 0.5 ms of GC per loop iteration</div>
-<div class="line"> </div>
-<div class="line">(Platform.free-heap)              ;; check headroom after tuning</div>
-<div class="line">(Platform.n-cell-blocks)          ;; how many blocks are currently allocated</div>
-</div><!-- fragment --><p>To force a full collection before timing a benchmark (so no partial GC cycle skews the result):</p>
-<div class="fragment"><div class="line">(gc!)                             ;; complete mark + sweep now</div>
-<div class="line">(let ((t0 (micros)))</div>
-<div class="line">  (my-benchmark)</div>
-<div class="line">  (- (micros) t0))                ;; elapsed microseconds</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="llip"></a>
+<p>The memory and collector procedures &ndash; pool size, free memory, the payload-heap diagnostics and the collector budget &ndash; are in <a class="el" href="#memory-procedures" title="Memory and GC procedures">Memory and GC procedures</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="llip"></a>
 LLIP — LambLisp Interaction Protocol</h2>
 <p><b>LLIP is remote procedure calls for Lisp, and it is transport-agnostic.</b> A procedure that lives on another node is called with the syntax it would have locally; arguments and results travel as S-expressions, so nothing is marshalled into a foreign type system on the way out and nothing has to be parsed back out of one on the way home. <span class="tt">llip-make-remote</span> makes that literal — it returns an ordinary local procedure value that happens to execute somewhere else:</p>
 <div class="fragment"><div class="line">(define board     (llip-connect-tcp &quot;10.0.0.11&quot; 5555 &quot;secret-token&quot;))</div>
@@ -5000,23 +5115,7 @@ ESP32 System</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">esp32-efuse-read-block</span> / <span class="tt">esp32-efuse-write-block</span>  </td><td class="markdownTableBodyNone">Read or write raw eFuse data blocks.  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="esp32-memory-tuning"></a>
-Memory Tuning: Stack Size, DMA Memory, and Pre-Reserve</h3>
-<p>On the ESP32 the scarce resource is <b>internal DRAM</b> (~320–350 KB on the S3), <em>not</em> PSRAM. The LambLisp cell heap lives in PSRAM (megabytes), so it is rarely the constraint; the tasks that fail on a tight board are the ones that need <b>internal DRAM</b>, and specifically its <b>DMA-capable</b> subset. Three levers interact — get them wrong and a board with plenty of PSRAM still can't read its own filesystem.</p>
-<p><b>1. loopTask stack size.</b> The application runs on the Arduino <span class="tt">loopTask</span>, whose stack is carved from internal DRAM. LambLisp overrides the framework's weak <span class="tt">getArduinoLoopTaskStackSize()</span> (in <span class="tt">main.cpp</span>) — e.g. 48 KB. Bigger is not free: every KB of stack is a KB of internal DRAM denied to DMA. Two things bound how small it can go:</p>
-<ul>
-<li><b><span class="tt">LL_EVAL_STACK_BUDGET</span></b> (<span class="tt"><a class="el" href="ll__platform__generic_8h_source.html">ll_platform_generic.h</a></span>) — this guard raises a <em>catchable</em> "recursion too deep" error once <span class="tt">eval()</span> grows this far past its outermost frame. <b>Keep it below the loopTask stack size</b> (e.g. 40 KB budget under a 48 KB stack, ~8 KB headroom). If the budget exceeds the real stack, deep recursion overflows the C stack — a hard SIGSEGV/panic — instead of a clean error.</li>
-<li><b>The reader is <em>not</em> guarded.</b> <span class="tt">read_list</span> recurses once per paren-nesting level <em>and</em> runs a read-time <span class="tt">macroexpand</span> at each level, so a single deeply-nested top-level form can overflow the stack while it is being <em>read</em> (<span class="tt">array.scm</span>'s transpose nested ~12 deep and blew the 96 KB stack while other files were fine). Fix by keeping <span class="tt">.scm</span> forms shallow — factor deep helpers into flat top-level definitions rather than one monster expression.</li>
-</ul>
-<p><b>2. Flash reads need DMA memory.</b> <span class="tt">esp_flash_read</span> (and therefore every LittleFS read) needs a <span class="tt">MALLOC_CAP_DMA</span>-capable buffer in <b>internal</b> SRAM. PSRAM is <em>not</em> DMA-capable for flash, so a read into a PSRAM destination allocates an internal bounce buffer. Consequence: a read can fail with <span class="tt">ESP_ERR_NO_MEM</span> (<b>err 257</b> in the <span class="tt">esp_littlefs: failed to read … err 257</span> message) even with <b>megabytes of PSRAM free</b> — what matters is the <em>largest contiguous free <span class="tt">MALLOC_CAP_DMA</span> block</em>, which can be a few KB while total internal free still looks healthy (100 KB+). This is the failure class behind the eye and N8R2 (2 MB PSRAM): once the DMA-capable block is fragmented or starved, the filesystem is effectively unreadable and boot-time <span class="tt">(load …)</span> silently produces nothing.</p>
-<p><b>3. The pre-reserve technique — and its trap.</b> To guarantee a peripheral or the filesystem always has DMA memory, <b>reserve a contiguous <span class="tt">MALLOC_CAP_DMA</span> block early</b> — at install/setup time, before the heap and other subsystems fragment internal SRAM — and hold it for the code that needs it (or free it just-in-time around the operation). <span class="tt">ll_xmop3_EyeCam.cpp</span> does this for the camera/LCD band buffer.</p>
-<p>The trap: an over-eager early reserve <em>starves</em> the very reads it was meant to protect. In that case the camera's early DMA-hole reserve dropped the largest free DMA block to ~16 KB, so <b>boot-time LittleFS reads returned garbage</b>; the fix was to gate that reserve <em>off</em> (<span class="tt"><a class="el" href="group__xmop3__camera.html#ga3d4100de8c7aaf47328574376162d330">EYE_CAM_EARLY_DMA_RESERVE</a> 0</span>), leaving ~32 KB DMA free through boot. So the technique cuts both ways:</p>
-<ul>
-<li>Reserve <b>enough</b> DMA for what genuinely needs it (camera frame/LCD band buffers).</li>
-<li>But <b>not so much</b> that boot-time flash reads have no DMA block left.</li>
-<li>On memory-tight boards (2 MB-PSRAM N8R2), that balance is the whole game — shrinking the loopTask stack frees <em>general</em> internal DRAM but does not by itself defragment or enlarge the DMA-capable block, so a small reserved-and-held DMA buffer for the FS-read path is usually what actually fixes it.</li>
-</ul>
-<p><b>Rule of thumb.</b> Keep the loopTask stack as small as the reader/eval recursion allows (shallow <span class="tt">.scm</span> forms let you go smaller), keep <span class="tt">LL_EVAL_STACK_BUDGET</span> a notch under it, and protect the filesystem's DMA needs with a small, early, held reserve rather than hoping enough DMA-capable memory survives boot.</p>
+<p>Memory limits specific to the ESP32 &ndash; internal RAM, the task stack and DMA-capable memory &ndash; are in <a class="el" href="#esp32-memory-tuning" title="ESP32: internal RAM, stack and DMA">ESP32: internal RAM, stack and DMA</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="modbus"></a>
 LambLisp Modbus Interface</h2>
 <p>LambLisp includes a full Modbus binding for both controller (master) and peripheral (slave) roles over TCP and RTU transports. This chapter covers the API for both roles, platform-specific build requirements, and worked examples for common industrial IoT scenarios.</p>
@@ -8336,7 +8435,7 @@ Exception Cost in Real-Time Loops</h4>
 </div><!-- fragment --><p>The second form is not merely faster; it is the form that expresses "this loop may fail" rather than "each step may fail and the loop continues regardless". Choose the first only when an iteration really must recover and continue, and then accept the per-iteration cost deliberately.</p>
 <p><b>Measure on the part you ship, and do not size from host figures.</b> The host is several orders of magnitude faster at raising than a microcontroller is, so a design validated on Linux or on a Jetson can meet its deadlines there and miss them on an ESP32 by a wide margin. Absolute figures differ by part, by clock, and by execution tier; bracket the operation with <span class="tt">(millis)</span> or <span class="tt">(micros)</span> on the target itself and read the on-device numbers.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md200"></a>
-<em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#gc-tuning" title="Runtime and GC Tuning">Runtime and GC Tuning</a></h2>
+<em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#gc-tuning" title="Runtime Tuning">Runtime Tuning</a></h2>
 <h2 class="doxsection"><a class="anchor" id="impl-defined"></a>
 Where R7RS Leaves the Answer to the Implementation</h2>
 <p>R7RS says some results are <em>unspecified</em> and some situations are <em>an error</em>. It leaves what happens in those cases to each implementation. This section records what LambLisp does in each one. A program meant to run unchanged on other Schemes should not depend on any of it. A program written for LambLisp can.</p>
@@ -8490,7 +8589,7 @@ Concepts</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md221"></a>
 What is a real-time control system?</h3>
 <p>A real-time system guarantees that outputs are updated within a bounded time after inputs change — the <em>deadline</em>. LambLisp uses <b>loop-based control</b>: the application's <span class="tt">loop</span> procedure runs repeatedly, reading sensors and driving actuators each cycle. The GC runs incrementally in quanta so no single allocation event blocks the loop for more than a configurable slice. Deadlines may be <em>hard</em> (missing one requires a fallback) or <em>soft</em> (graceful degradation); most control problems can be factored to eliminate the hard aspect entirely.</p>
-<p><em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p><em>See:</em> <a class="el" href="#arch-realtime" title="Real-time Guarantees">Real-time Guarantees</a> · <a class="el" href="#arch-adaptive" title="How the collector and the pool adapt">How the collector and the pool adapt</a></p>
 <hr  />
 <h3 class="doxsection"><a class="anchor" id="autotoc_md223"></a>
 What is LLIP?</h3>
@@ -8673,16 +8772,15 @@ Can I use LambLisp without an RTOS?</h3>
 <hr  />
 <h3 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
 What is the memory footprint?</h3>
-<p>On the ESP32-S3 with 8 MB PSRAM:</p>
+<p>On an ESP32-S3 with PSRAM:</p>
 <ul>
-<li><b><a class="el" href="classCell.html">Cell</a> pool</b> — configurable; by default, cells are allocated from PSRAM until the pool is full.</li>
-<li><b>GC heap</b> — the same cell pool; there is no separate allocation arena.</li>
-<li><b>Scheme stack</b> — held as a linked list of cells on the GC heap; no fixed C stack limit.</li>
-<li><b>C++ stack</b> — 96 KB in the current build (overridden from the 8 KB ESP-IDF default via <span class="tt">LL_STACK_SIZE</span>). This larger size is needed for deep recursion in the conformance test suite; most production applications can safely reduce it to 16–32 KB.</li>
-<li><b>Flash filesystem</b> — <span class="tt">.scm</span> source files and <span class="tt">setup.scm</span>; stored on SPIFFS or LittleFS, selected via <span class="tt">LL_SPIFFS=1</span> / <span class="tt">LL_LITTLEFS=1</span>.</li>
+<li><b><a class="el" href="classCell.html">Cell</a> pool</b> &ndash; 32,768 cells (384 KB) at the first boot, growing in steps of 4,096 cells while the program needs more, and remembered for later boots. It lives in PSRAM.</li>
+<li><b>Payloads</b> &ndash; strings, vectors, bytevectors, bignum digits and bytecode share the same PSRAM heap; they get whatever the cell pool does not use.</li>
+<li><b>C++ stack</b> &ndash; the application runs on a 48 KB task stack in internal RAM; deep Scheme recursion raises a catchable error before the stack is exhausted.</li>
+<li><b>Flash filesystem</b> &ndash; <span class="tt">.scm</span> source files, <span class="tt">setup.scm</span> and the settings files, on LittleFS or SPIFFS.</li>
 </ul>
-<p>A fully loaded <span class="tt">setup.scm</span> with <span class="tt">syntax-rules</span>, the R7RS exception system, and standard library definitions uses a few thousand cells; the cell pool is large enough that this is not a concern in practice.</p>
-<p><em>See:</em> <a class="el" href="#arch-adaptive" title="Memory and GC Tuning">Memory and GC Tuning</a></p>
+<p>A fully loaded <span class="tt">setup.scm</span> with <span class="tt">syntax-rules</span>, the R7RS exception system and the standard library uses a few thousand cells.</p>
+<p><em>See:</em> <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a></p>
 <p> </p>
 <h1 class="doxsection"><a class="anchor" id="competitors"></a>
 Other Scheme Implementations</h1>

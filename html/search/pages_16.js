@@ -1,7 +1,7 @@
 var searchData=
 [
   ['n8r8_0',['Camera and On-Board Display (esp32-s3-eye-n8r8)',['../index.html#camera',1,'']]],
-  ['name_20to_20use_1',['Which name to use',['../index.html#autotoc_md71',1,'']]],
+  ['name_20to_20use_1',['Which name to use',['../index.html#autotoc_md80',1,'']]],
   ['naming_2',['6. Certification and Naming',['../index.html#fieldbus-certification',1,'']]],
   ['native_20code_3',['Execution Tiers: AST → Bytecode → Native Code',['../index.html#arch-pipeline',1,'']]],
   ['native_20code_20generation_4',['Why not use LLVM for native code generation?',['../index.html#autotoc_md244',1,'']]],
@@ -16,11 +16,11 @@ var searchData=
   ['network_20reach_13',['Network Reach',['../index.html#autotoc_md47',1,'']]],
   ['network_20time_20sntp_14',['Network Time (SNTP)',['../index.html#nettime',1,'']]],
   ['new_20lisp_20primitives_15',['Open API for new &lt;em&gt;Lisp&lt;/em&gt; primitives',['../index.html#open-api',1,'']]],
-  ['nlambda_16',['nlambda',['../index.html#autotoc_md55',1,'']]],
+  ['nlambda_16',['nlambda',['../index.html#autotoc_md56',1,'']]],
   ['nlambda_20and_20macro_17',['lambda, nlambda, and macro',['../index.html#arch-lambda',1,'']]],
   ['no_20stop_20the_20world_20pauses_18',['GC Latency — No Stop-the-World Pauses',['../index.html#autotoc_md42',1,'']]],
   ['non_20blocking_20request_20poll_20model_19',['2.2 The Non-Blocking Request/Poll Model',['../index.html#modbus-poll-model',1,'']]],
-  ['non_20symbol_20keys_20',['Objects and non-symbol keys',['../index.html#autotoc_md61',1,'']]],
+  ['non_20symbol_20keys_20',['Objects and non-symbol keys',['../index.html#autotoc_md62',1,'']]],
   ['none_21',['A GPU for a board that has none',['../index.html#cuda-remote',1,'']]],
   ['not_22',['not',['../index.html#autotoc_md8',1,'What is in the image, and what is not'],['../index.html#autotoc_md6',1,'What is the same as Linux, and what is not'],['../index.html#autotoc_md161',1,'What needs loading, and what does not']]],
   ['not_20exceptions_23',['2.4 Events, Not Exceptions',['../index.html#profibus-events',1,'']]],
@@ -39,5 +39,5 @@ var searchData=
   ['numeric_20tower_36',['The Numeric Tower',['../index.html#autotoc_md157',1,'']]],
   ['nutshell_37',['&lt;em&gt;Lisp&lt;/em&gt; in a nutshell',['../index.html#autotoc_md17',1,'']]],
   ['nvidia_20libraries_38',['NVIDIA libraries',['../index.html#cuda-libraries',1,'']]],
-  ['nvs_39',['The loader wire contract (NVS)',['../index.html#autotoc_md80',1,'']]]
+  ['nvs_39',['The loader wire contract (NVS)',['../index.html#autotoc_md89',1,'']]]
 ];
