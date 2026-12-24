@@ -47,9 +47,9 @@ var NAVTREEINDEX =
 "annotated.html",
 "classLamb.html#a77ea378d0233a1634e60ac0ecb1b39ea",
 "group__xmop3__cuda.html#ga4917cf08abd1da75a015213926e96721",
-"group__xmop3__platform.html#gaa78959911fd6399d88605e8c1ce3c7ab",
-"index.html#autotoc_md253",
-"index.html#spi"
+"group__xmop3__platform.html#gaa45c808c9d07eea96460e44e02eec854",
+"index.html#autotoc_md251",
+"index.html#sd-card"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
