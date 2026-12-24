@@ -42,6 +42,7 @@ var classLamb =
     [ "mem_stat_payload_miss_max_us", "classLamb.html#af05fe463088ef7633a211e32c4a1de31", null ],
     [ "mem_stat_cycles", "classLamb.html#a6b4c6b6691140e3f96733c5daef58de0", null ],
     [ "mem_stat_payload_cycle_max", "classLamb.html#a0a143616c6658c2e4f15b8db6e8b19f9", null ],
+    [ "mem_stat_payload_cycle_reset", "classLamb.html#a7b8801abc0c8bc7ff6e931b75cecb0d4", null ],
     [ "mem_stat_gcload_pct", "classLamb.html#ae095f7709ae31c0bb26be8e306e77af0", null ],
     [ "mem_gc_diag", "classLamb.html#a077383ff87a2b618c05776ff6625f3e5", null ],
     [ "ncg_frame_pool_init", "classLamb.html#a4a1ee809271dea568a7882152cbfc4d0", null ],

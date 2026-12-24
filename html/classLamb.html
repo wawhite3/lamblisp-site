@@ -276,6 +276,7 @@ LL_int32&#160;</td><td class="memItemRight"><b>mem_stat_amax</b> ()</td></tr>
 <tr class="memitem:af05fe463088ef7633a211e32c4a1de31" id="r_af05fe463088ef7633a211e32c4a1de31"><td class="memItemLeft">LL_int32&#160;</td><td class="memItemRight"><a class="el" href="#af05fe463088ef7633a211e32c4a1de31">mem_stat_payload_miss_max_us</a> ()</td></tr>
 <tr class="memitem:a6b4c6b6691140e3f96733c5daef58de0" id="r_a6b4c6b6691140e3f96733c5daef58de0"><td class="memItemLeft">LL_int32&#160;</td><td class="memItemRight"><a class="el" href="#a6b4c6b6691140e3f96733c5daef58de0">mem_stat_cycles</a> ()</td></tr>
 <tr class="memitem:a0a143616c6658c2e4f15b8db6e8b19f9" id="r_a0a143616c6658c2e4f15b8db6e8b19f9"><td class="memItemLeft">LL_int64&#160;</td><td class="memItemRight"><a class="el" href="#a0a143616c6658c2e4f15b8db6e8b19f9">mem_stat_payload_cycle_max</a> ()</td></tr>
+<tr class="memitem:a7b8801abc0c8bc7ff6e931b75cecb0d4" id="r_a7b8801abc0c8bc7ff6e931b75cecb0d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7b8801abc0c8bc7ff6e931b75cecb0d4">mem_stat_payload_cycle_reset</a> ()</td></tr>
 <tr class="memitem:ad558a0011a1339b66dcc8ab3782c6c7a" id="r_ad558a0011a1339b66dcc8ab3782c6c7a"><td class="memItemLeft"><a id="ad558a0011a1339b66dcc8ab3782c6c7a" name="ad558a0011a1339b66dcc8ab3782c6c7a"></a>
 LL_int32&#160;</td><td class="memItemRight"><b>mem_stat_live_marked</b> ()</td></tr>
 <tr class="memitem:a286721b96684f40c385bb3cea0ee56ce" id="r_a286721b96684f40c385bb3cea0ee56ce"><td class="memItemLeft"><a id="a286721b96684f40c385bb3cea0ee56ce" name="a286721b96684f40c385bb3cea0ee56ce"></a>
@@ -1518,6 +1519,25 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>to_bignum</b> (Sexpr_t x, Sexpr_t 
 </div><div class="memdoc">
 
 <p>most payload bytes allocated within one cycle </p>
+
+</div>
+</div>
+<a id="a7b8801abc0c8bc7ff6e931b75cecb0d4" name="a7b8801abc0c8bc7ff6e931b75cecb0d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8801abc0c8bc7ff6e931b75cecb0d4">&#9670;&#160;</a></span>mem_stat_payload_cycle_reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Lamb::mem_stat_payload_cycle_reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>clear that maximum and measure afresh from now </p>
 
 </div>
 </div>
