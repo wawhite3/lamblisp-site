@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"index.html#scheme-libraries":[0,7,29],
 "index.html#sd-card":[0,7,26],
 "index.html#spi":[0,7,22],
 "index.html#startup":[0,0,9],

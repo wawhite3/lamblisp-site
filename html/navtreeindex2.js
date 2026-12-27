@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"group__xmop3__cuda.html#ga47a4eb002e0a8a4da268e3ac7a9c69dc":[1,0,13,46],
 "group__xmop3__cuda.html#ga4917cf08abd1da75a015213926e96721":[1,0,13,39],
 "group__xmop3__cuda.html#ga4a83e4d946328e4e61cf612501b0769f":[1,0,13,99],
 "group__xmop3__cuda.html#ga4d8681c6c8d1a0663c1c0d935dfc2cf9":[1,0,13,131],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "group__xmop3__platform.html#ga95c1fa4ff797c9b72617359f5ecd394e":[1,0,7,14],
 "group__xmop3__platform.html#ga98eb09213fa73260c9db96457b401e63":[1,0,7,38],
 "group__xmop3__platform.html#gaa0722067cc18c61496aa7fd6487433a4":[1,0,7,24],
-"group__xmop3__platform.html#gaa23cd1b26854cac87b3c27591aa4c9a1":[1,0,7,34],
-"group__xmop3__platform.html#gaa3c400c1ac7341024f18fe78cea652d8":[1,0,7,32]
+"group__xmop3__platform.html#gaa23cd1b26854cac87b3c27591aa4c9a1":[1,0,7,34]
 };
