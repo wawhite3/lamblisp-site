@@ -323,6 +323,8 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_stream_q</b> (<a class="
 Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_vote_any</b> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:ga6036fcc8e36cf1f93cb0131e4d4a6a99" id="r_ga6036fcc8e36cf1f93cb0131e4d4a6a99"><td class="memItemLeft"><a id="ga6036fcc8e36cf1f93cb0131e4d4a6a99" name="ga6036fcc8e36cf1f93cb0131e4d4a6a99"></a>
 Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_ballot</b> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:ga6c10e4ef806afe18eefa08ccf30d5ce1" id="r_ga6c10e4ef806afe18eefa08ccf30d5ce1"><td class="memItemLeft"><a id="ga6c10e4ef806afe18eefa08ccf30d5ce1" name="ga6c10e4ef806afe18eefa08ccf30d5ce1"></a>
+Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_popc</b> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gaca546b6580131d101d070f6b026d790f" id="r_gaca546b6580131d101d070f6b026d790f"><td class="memItemLeft"><a id="gaca546b6580131d101d070f6b026d790f" name="gaca546b6580131d101d070f6b026d790f"></a>
 Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_threadfence</b> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gac7e8e0191d045ae3fc8133c23973edcd" id="r_gac7e8e0191d045ae3fc8133c23973edcd"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gac7e8e0191d045ae3fc8133c23973edcd">mop3_cuda_launch_self</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
@@ -3686,7 +3688,7 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_device_count</b> (<a cla
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Warp operations, in a block kernel. On the GPU every lane of the warp takes part: (cuda-shfl v lane) v as held by lane <span class="tt">lane</span> of the warp (cuda-shfl-up v d) v from lane - d, or this lane's own v where that is below lane 0 (cuda-shfl-down v d) v from lane + d, or this lane's own v where that is past lane 31 (cuda-shfl-xor v m) v from lane xor m (cuda-vote-any c) #t when c is true in any lane; (cuda-vote-all c): in every lane (cuda-ballot c) an integer, bit k set when c is true in lane k (cuda-threadfence) this thread's writes are seen by every thread before its later ones v is an int32 or float32. On the CPU, where one caller is the whole warp, a shuffle returns v, a vote returns c's truth, a ballot 1 or 0, and the fence does nothing. </p>
+<p>Warp operations, in a block kernel. On the GPU every lane of the warp takes part: (cuda-shfl v lane) v as held by lane <span class="tt">lane</span> of the warp (cuda-shfl-up v d) v from lane - d, or this lane's own v where that is below lane 0 (cuda-shfl-down v d) v from lane + d, or this lane's own v where that is past lane 31 (cuda-shfl-xor v m) v from lane xor m (cuda-vote-any c) #t when c is true in any lane; (cuda-vote-all c): in every lane (cuda-ballot c) an integer, bit k set when c is true in lane k (cuda-threadfence) this thread's writes are seen by every thread before its later ones (cuda-popc x) how many bits are set in x: its 32 bits when x fits an int32, else its 64 v is an int32 or float32. On the CPU, where one caller is the whole warp, a shuffle returns v, a vote returns c's truth, a ballot 1 or 0, and the fence does nothing. </p>
 
 </div>
 </div>

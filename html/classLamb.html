@@ -276,7 +276,8 @@ LL_int32&#160;</td><td class="memItemRight"><b>mem_stat_amax</b> ()</td></tr>
 <tr class="memitem:af05fe463088ef7633a211e32c4a1de31" id="r_af05fe463088ef7633a211e32c4a1de31"><td class="memItemLeft">LL_int32&#160;</td><td class="memItemRight"><a class="el" href="#af05fe463088ef7633a211e32c4a1de31">mem_stat_payload_miss_max_us</a> ()</td></tr>
 <tr class="memitem:a6b4c6b6691140e3f96733c5daef58de0" id="r_a6b4c6b6691140e3f96733c5daef58de0"><td class="memItemLeft">LL_int32&#160;</td><td class="memItemRight"><a class="el" href="#a6b4c6b6691140e3f96733c5daef58de0">mem_stat_cycles</a> ()</td></tr>
 <tr class="memitem:a0a143616c6658c2e4f15b8db6e8b19f9" id="r_a0a143616c6658c2e4f15b8db6e8b19f9"><td class="memItemLeft">LL_int64&#160;</td><td class="memItemRight"><a class="el" href="#a0a143616c6658c2e4f15b8db6e8b19f9">mem_stat_payload_cycle_max</a> ()</td></tr>
-<tr class="memitem:a29302131a8e84ba159f646e5738ec518" id="r_a29302131a8e84ba159f646e5738ec518"><td class="memItemLeft">LL_int64&#160;</td><td class="memItemRight"><a class="el" href="#a29302131a8e84ba159f646e5738ec518">mem_stat_nonpool_max</a> ()</td></tr>
+<tr class="memitem:a4dc37d5db32d0a6bf3c0e87ab6e3c2f2" id="r_a4dc37d5db32d0a6bf3c0e87ab6e3c2f2"><td class="memItemLeft">LL_int64&#160;</td><td class="memItemRight"><a class="el" href="#a4dc37d5db32d0a6bf3c0e87ab6e3c2f2">mem_stat_payload_live</a> ()</td></tr>
+<tr class="memitem:a3d771ed996b8bfbebc9a0bd81b40ea9c" id="r_a3d771ed996b8bfbebc9a0bd81b40ea9c"><td class="memItemLeft">LL_int64&#160;</td><td class="memItemRight"><a class="el" href="#a3d771ed996b8bfbebc9a0bd81b40ea9c">mem_stat_payload_float_max</a> ()</td></tr>
 <tr class="memitem:a7b8801abc0c8bc7ff6e931b75cecb0d4" id="r_a7b8801abc0c8bc7ff6e931b75cecb0d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7b8801abc0c8bc7ff6e931b75cecb0d4">mem_stat_payload_cycle_reset</a> ()</td></tr>
 <tr class="memitem:ad558a0011a1339b66dcc8ab3782c6c7a" id="r_ad558a0011a1339b66dcc8ab3782c6c7a"><td class="memItemLeft"><a id="ad558a0011a1339b66dcc8ab3782c6c7a" name="ad558a0011a1339b66dcc8ab3782c6c7a"></a>
 LL_int32&#160;</td><td class="memItemRight"><b>mem_stat_live_marked</b> ()</td></tr>
@@ -1523,14 +1524,14 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>to_bignum</b> (Sexpr_t x, Sexpr_t 
 
 </div>
 </div>
-<a id="a29302131a8e84ba159f646e5738ec518" name="a29302131a8e84ba159f646e5738ec518"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29302131a8e84ba159f646e5738ec518">&#9670;&#160;</a></span>mem_stat_nonpool_max()</h2>
+<a id="a4dc37d5db32d0a6bf3c0e87ab6e3c2f2" name="a4dc37d5db32d0a6bf3c0e87ab6e3c2f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dc37d5db32d0a6bf3c0e87ab6e3c2f2">&#9670;&#160;</a></span>mem_stat_payload_live()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">LL_int64 Lamb::mem_stat_nonpool_max </td>
+          <td class="memname">LL_int64 Lamb::mem_stat_payload_live </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1538,7 +1539,26 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>to_bignum</b> (Sexpr_t x, Sexpr_t 
       </table>
 </div><div class="memdoc">
 
-<p>most the heap has held at once that is not the cell pool </p>
+<p>payload live at the last sweep's end </p>
+
+</div>
+</div>
+<a id="a3d771ed996b8bfbebc9a0bd81b40ea9c" name="a3d771ed996b8bfbebc9a0bd81b40ea9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d771ed996b8bfbebc9a0bd81b40ea9c">&#9670;&#160;</a></span>mem_stat_payload_float_max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LL_int64 Lamb::mem_stat_payload_float_max </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>most floating payload garbage held at once </p>
 
 </div>
 </div>
