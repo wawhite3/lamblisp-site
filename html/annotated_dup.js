@@ -15,6 +15,7 @@ var annotated_dup =
     [ "LLCuArr", "structLLCuArr.html", "structLLCuArr" ],
     [ "LLCuStage", "structLLCuStage.html", "structLLCuStage" ],
     [ "LLCuStream", "structLLCuStream.html", null ],
+    [ "LLCuTex", "structLLCuTex.html", "structLLCuTex" ],
     [ "LLGpiodLine", "structLLGpiodLine.html", null ],
     [ "LLGpiodPin", "structLLGpiodPin.html", null ],
     [ "LLHalf", "structLLHalf.html", null ],

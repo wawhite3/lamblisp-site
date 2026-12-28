@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__xmop3__
 Classes</h2></td></tr>
 <tr class="memitem:LLHalf_3C_20IN_20_3E" id="r_LLHalf_3C_20IN_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLHalf.html">LLHalf&lt; IN &gt;</a></td></tr>
 <tr class="memitem:LLCuStream" id="r_LLCuStream"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLCuStream.html">LLCuStream</a></td></tr>
+<tr class="memitem:LLCuTex" id="r_LLCuTex"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLCuTex.html">LLCuTex</a></td></tr>
 <tr class="memitem:LLCuArr" id="r_LLCuArr"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLCuArr.html">LLCuArr</a></td></tr>
 <tr class="memitem:LLCuStage" id="r_LLCuStage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLCuStage.html">LLCuStage</a></td></tr>
 <tr class="memitem:LLSpFactor" id="r_LLSpFactor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLLSpFactor.html">LLSpFactor</a></td></tr>
@@ -317,6 +318,8 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_copy_count</b> (<a class
 Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_stream_q</b> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gac67aac2641885cd999d781c504f9786d" id="r_gac67aac2641885cd999d781c504f9786d"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gac67aac2641885cd999d781c504f9786d">mop3_cuda_stream_sync</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gaea3aef97ea7ac3792c95655f85ebd4b0" id="r_gaea3aef97ea7ac3792c95655f85ebd4b0"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gaea3aef97ea7ac3792c95655f85ebd4b0">mop3_cuda_copy_async</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:ga38e92e4eb1795d9f06b3c93d6eadee1d" id="r_ga38e92e4eb1795d9f06b3c93d6eadee1d"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga38e92e4eb1795d9f06b3c93d6eadee1d">mop3_cuda_texture</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:ga9d3c97b9af02ad68bd7ae0efd741f2e4" id="r_ga9d3c97b9af02ad68bd7ae0efd741f2e4"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9d3c97b9af02ad68bd7ae0efd741f2e4">mop3_cuda_tex</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gac9fad3dec16653b3fec90b65e8f19b88" id="r_gac9fad3dec16653b3fec90b65e8f19b88"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gac9fad3dec16653b3fec90b65e8f19b88">mop3_cuda_barrier</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gac0c499d0b6edaf54b6c96197d2b7810c" id="r_gac0c499d0b6edaf54b6c96197d2b7810c"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gac0c499d0b6edaf54b6c96197d2b7810c">mop3_cuda_shfl</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:ga6e4757d307517f21b23b3d258707af16" id="r_ga6e4757d307517f21b23b3d258707af16"><td class="memItemLeft"><a id="ga6e4757d307517f21b23b3d258707af16" name="ga6e4757d307517f21b23b3d258707af16"></a>
@@ -793,7 +796,7 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_device_count</b> (<a cla
 </div><div class="memdoc">
 <p>kind: 0 element-wise, 1 indexed, 2 reduce, 3 block. args: list of (kind elem dim ...). load? #f -&gt; (ptx-string . deps), no device needed; #t -&gt; (kernel . deps). deps: list of (symbol . object), the globals the PTX was built from; a variable of the procedure that made the kernel's procedure is ((symbol . environment) . object). </p>
 <p>&lt; the demand drain</p>
-<p>(kind elem [d0 [d1 [d2]]]): kind 0 scalar, 1 array, 2 shared array, 3 constant array</p>
+<p>(kind elem [d0 [d1 [d2]]]): kind 0 scalar, 1 array, 2 shared array, 3 constant array, 4 local array; (5 elem rank): a texture of that rank, read as elem</p>
 
 </div>
 </div>
@@ -3635,6 +3638,61 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_device_count</b> (<a cla
 </div><div class="memdoc">
 <p>(cuda-copy-async dst src): queue a copy of src into GPU array dst on the current stream and return. src is a GPU array or a host array; a host array of 64 KB or more is used in place (it is registered with the driver), so the copy runs while the CPU and other streams carry on. A smaller host array is copied before this returns. dst may instead be a host array when src is a GPU array: that copy is complete when this returns, so the CPU may read dst at once. A host dst of 64 KB or more is registered the same way, so the copy goes straight into it. </p>
 <p>&lt; to a host array: done before returning</p>
+
+</div>
+</div>
+<a id="ga38e92e4eb1795d9f06b3c93d6eadee1d" name="ga38e92e4eb1795d9f06b3c93d6eadee1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga38e92e4eb1795d9f06b3c93d6eadee1d">&#9670;&#160;</a></span>mop3_cuda_texture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Sexpr_t mop3_cuda_texture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classLamb.html">Lamb</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lamb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>sexpr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>env_exec</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>(cuda-texture op arg ...): the one driver entry for textures. op 0: (cuda-texture 0 a shape format channels address filter ncoords? nread? linear? offset pitch) -&gt; a texture op 1: (cuda-texture 1 tx a) copy a's data into tx's CUDA array again op 2: (cuda-texture 2 x) #t when x is a texture op 3: (cuda-texture 3) textures made and not yet freed by the collector </p>
+
+</div>
+</div>
+<a id="ga9d3c97b9af02ad68bd7ae0efd741f2e4" name="ga9d3c97b9af02ad68bd7ae0efd741f2e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9d3c97b9af02ad68bd7ae0efd741f2e4">&#9670;&#160;</a></span>mop3_cuda_tex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Sexpr_t mop3_cuda_tex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classLamb.html">Lamb</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lamb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>sexpr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>env_exec</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(cuda-tex tx coordinate ... [channel]) on the CPU: a texture is read only by a GPU kernel. </p>
 
 </div>
 </div>

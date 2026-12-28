@@ -2,6 +2,12 @@ var group__xmop3__cuda =
 [
     [ "LLHalf&lt; IN &gt;", "structLLHalf.html", null ],
     [ "LLCuStream", "structLLCuStream.html", null ],
+    [ "LLCuTex", "structLLCuTex.html", [
+      [ "off", "structLLCuTex.html#ac91fd97eae1bf7c83ecb257e98708af2", null ],
+      [ "pitch", "structLLCuTex.html#a495d779a40bb976307cf7f8dadfdb9d7", null ],
+      [ "arr", "structLLCuTex.html#af99154d4bdc25be2e600f3058c5bb613", null ],
+      [ "ext", "structLLCuTex.html#a05e71a7164dc1c4b8b51ae1d6b83b9cf", null ]
+    ] ],
     [ "LLCuArr", "structLLCuArr.html", [
       [ "gpu", "structLLCuArr.html#a138cd4be8ef977628450032a2daee96c", null ],
       [ "dev", "structLLCuArr.html#a4c64e668793f37ad010d32a0412eed04", null ]
@@ -143,6 +149,8 @@ var group__xmop3__cuda =
     [ "mop3_cuda_stream_set", "group__xmop3__cuda.html#ga4d8681c6c8d1a0663c1c0d935dfc2cf9", null ],
     [ "mop3_cuda_stream_sync", "group__xmop3__cuda.html#gac67aac2641885cd999d781c504f9786d", null ],
     [ "mop3_cuda_copy_async", "group__xmop3__cuda.html#gaea3aef97ea7ac3792c95655f85ebd4b0", null ],
+    [ "mop3_cuda_texture", "group__xmop3__cuda.html#ga38e92e4eb1795d9f06b3c93d6eadee1d", null ],
+    [ "mop3_cuda_tex", "group__xmop3__cuda.html#ga9d3c97b9af02ad68bd7ae0efd741f2e4", null ],
     [ "mop3_cuda_barrier", "group__xmop3__cuda.html#gac9fad3dec16653b3fec90b65e8f19b88", null ],
     [ "mop3_cuda_shfl", "group__xmop3__cuda.html#gac0c499d0b6edaf54b6c96197d2b7810c", null ],
     [ "mop3_cuda_launch_self", "group__xmop3__cuda.html#gac7e8e0191d045ae3fc8133c23973edcd", null ],

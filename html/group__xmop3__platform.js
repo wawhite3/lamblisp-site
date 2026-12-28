@@ -19,6 +19,7 @@ var group__xmop3__platform =
     [ "Platform_mop3_loop_elapsed_ms", "group__xmop3__platform.html#ga23f0d9c3e5ab0afb0a4335650c5b22c4", null ],
     [ "Platform_mop3_loop_elapsed_us", "group__xmop3__platform.html#gacacf5b82e7231aa956b89be947a47da7", null ],
     [ "Platform_mop3_lamb_reboot", "group__xmop3__platform.html#gad93bf84b8ef070ffcd818f7be7979e67", null ],
+    [ "Platform_mop3_reset_reason", "group__xmop3__platform.html#ga6b236d4e17fdebc29f4571da836eef0f", null ],
     [ "Platform_mop3_exit", "group__xmop3__platform.html#gad2351eb61c4ecc2ab3308704433aaff2", null ],
     [ "Platform_mop3_delay_ms", "group__xmop3__platform.html#gaa78959911fd6399d88605e8c1ce3c7ab", null ],
     [ "Platform_mop3_gc_idle_task", "group__xmop3__platform.html#gad1b1d235a681ee35d99045aa7e4298f6", null ],

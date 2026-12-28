@@ -14,6 +14,7 @@ var hierarchy =
     [ "LLCuArr", "structLLCuArr.html", null ],
     [ "LLCuStage", "structLLCuStage.html", null ],
     [ "LLCuStream", "structLLCuStream.html", null ],
+    [ "LLCuTex", "structLLCuTex.html", null ],
     [ "LLGpiodLine", "structLLGpiodLine.html", null ],
     [ "LLGpiodPin", "structLLGpiodPin.html", null ],
     [ "LLHalf&lt; IN &gt;", "structLLHalf.html", null ],

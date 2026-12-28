@@ -161,6 +161,7 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>Platform_mop3_millis</b> (<a class
 <tr class="memitem:ga23f0d9c3e5ab0afb0a4335650c5b22c4" id="r_ga23f0d9c3e5ab0afb0a4335650c5b22c4"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga23f0d9c3e5ab0afb0a4335650c5b22c4">Platform_mop3_loop_elapsed_ms</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gacacf5b82e7231aa956b89be947a47da7" id="r_gacacf5b82e7231aa956b89be947a47da7"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gacacf5b82e7231aa956b89be947a47da7">Platform_mop3_loop_elapsed_us</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gad93bf84b8ef070ffcd818f7be7979e67" id="r_gad93bf84b8ef070ffcd818f7be7979e67"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gad93bf84b8ef070ffcd818f7be7979e67">Platform_mop3_lamb_reboot</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:ga6b236d4e17fdebc29f4571da836eef0f" id="r_ga6b236d4e17fdebc29f4571da836eef0f"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga6b236d4e17fdebc29f4571da836eef0f">Platform_mop3_reset_reason</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gad2351eb61c4ecc2ab3308704433aaff2" id="r_gad2351eb61c4ecc2ab3308704433aaff2"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gad2351eb61c4ecc2ab3308704433aaff2">Platform_mop3_exit</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gaa78959911fd6399d88605e8c1ce3c7ab" id="r_gaa78959911fd6399d88605e8c1ce3c7ab"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gaa78959911fd6399d88605e8c1ce3c7ab">Platform_mop3_delay_ms</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:gad1b1d235a681ee35d99045aa7e4298f6" id="r_gad1b1d235a681ee35d99045aa7e4298f6"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#gad1b1d235a681ee35d99045aa7e4298f6">Platform_mop3_gc_idle_task</a> (<a class="el" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</td></tr>
@@ -748,6 +749,34 @@ LambPlatform&#160;</td><td class="memItemRight"><b>lambPlatform</b></td></tr>
 </div><div class="memdoc">
 
 <p>Reboot the platform (embedded) or do nothing (POSIX). </p>
+
+</div>
+</div>
+<a id="ga6b236d4e17fdebc29f4571da836eef0f" name="ga6b236d4e17fdebc29f4571da836eef0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6b236d4e17fdebc29f4571da836eef0f">&#9670;&#160;</a></span>Platform_mop3_reset_reason()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Sexpr_t Platform_mop3_reset_reason </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classLamb.html">Lamb</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lamb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>sexpr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>env_exec</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Why the chip last restarted, as the platform's own reset-reason code. A power-on, an external reset, a software reboot, a watchdog and a panic are DIFFERENT causes that all look alike from Scheme &ndash; uptime simply starts again &ndash; so an application that must distinguish "someone pressed reset" from "the firmware crashed" has to read this. Call it early: the code describes the restart that produced the CURRENT run and does not change while it runs. On ESP32 the values are the IDF's <span class="tt">esp_reset_reason_t</span>; 1 is power-on and 2 external, with software, panic, watchdog, brownout and sleep codes above those. Targets with no such register answer 0, which is the IDF's own "unknown" and is therefore never mistaken for a real cause. </p>
 
 </div>
 </div>
