@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"group__xmop3__platform.html#ga92a7918dc305736f739108d8af0518c2":[1,0,7,32],
 "group__xmop3__platform.html#ga95c1fa4ff797c9b72617359f5ecd394e":[1,0,7,14],
 "group__xmop3__platform.html#ga98eb09213fa73260c9db96457b401e63":[1,0,7,39],
 "group__xmop3__platform.html#gaa0722067cc18c61496aa7fd6487433a4":[1,0,7,25],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "index.html#autotoc_md237":[0,10,2,2,0],
 "index.html#autotoc_md238":[0,10,2,2,1],
 "index.html#autotoc_md24":[0,3,6],
-"index.html#autotoc_md240":[0,10,2,3],
-"index.html#autotoc_md242":[0,10,2,4]
+"index.html#autotoc_md240":[0,10,2,3]
 };

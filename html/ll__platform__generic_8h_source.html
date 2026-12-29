@@ -1320,46 +1320,70 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ll__platform__
 <div class="line"><a id="l02220" name="l02220"></a><span class="lineno"> 2220</span><span class="preprocessor">    throw __err__;                                                      \</span></div>
 <div class="line"><a id="l02221" name="l02221"></a><span class="lineno"> 2221</span><span class="preprocessor">  }                                                                     \</span></div>
 <div class="line"><a id="l02222" name="l02222"></a><span class="lineno"> 2222</span><span class="preprocessor">  </span><span class="comment">//</span></div>
-<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span> </div>
-<div class="line"><a id="l02224" name="l02224"></a><span class="lineno"> 2224</span><span class="preprocessor">#define ll_catch_terminal                                               \</span></div>
-<div class="line"><a id="l02225" name="l02225"></a><span class="lineno"> 2225</span><span class="preprocessor">  catch (std::bad_alloc &amp;) {                                            \</span></div>
-<div class="line"><a id="l02226" name="l02226"></a><span class="lineno"> 2226</span><span class="preprocessor">    global_printf(&quot;\r[%d] %s ll_catch_terminal: out of memory (C++ allocation failed)\n&quot;, \</span></div>
-<div class="line"><a id="l02227" name="l02227"></a><span class="lineno"> 2227</span><span class="preprocessor">                  millis(), me);                                        \</span></div>
-<div class="line"><a id="l02228" name="l02228"></a><span class="lineno"> 2228</span><span class="preprocessor">    ll_debug_catcher;                                                   \</span></div>
-<div class="line"><a id="l02229" name="l02229"></a><span class="lineno"> 2229</span><span class="preprocessor">  }                                                                     \</span></div>
-<div class="line"><a id="l02230" name="l02230"></a><span class="lineno"> 2230</span><span class="preprocessor">  catch (Sexpr_t __err__) {                                             \</span></div>
-<div class="line"><a id="l02231" name="l02231"></a><span class="lineno"> 2231</span><span class="preprocessor"></span><span class="preprocessor"> \</span></div>
-<div class="line"><a id="l02232" name="l02232"></a><span class="lineno"> 2232</span><span class="preprocessor"></span><span class="preprocessor">                      \</span></div>
-<div class="line"><a id="l02235" name="l02235"></a><span class="lineno"> 2235</span><span class="preprocessor">    if (LL_ERR_IS_USER_RAISE(__err__))                                  \</span></div>
-<div class="line"><a id="l02236" name="l02236"></a><span class="lineno"> 2236</span><span class="preprocessor">      global_printf(&quot;\r[%d] %s ll_catch_terminal: UNCAUGHT raise: %s\n&quot;,        \</span></div>
-<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span><span class="preprocessor">                    millis(), me, __err__-&gt;error_get_irritants()-&gt;str().c_str()); \</span></div>
-<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span><span class="preprocessor"></span><span class="preprocessor">      \</span></div>
-<div class="line"><a id="l02240" name="l02240"></a><span class="lineno"> 2240</span><span class="preprocessor">    else if (__err__-&gt;type() != Cell::T_ERROR)                          \</span></div>
-<div class="line"><a id="l02241" name="l02241"></a><span class="lineno"> 2241</span><span class="preprocessor">      global_printf(&quot;\r[%d] %s ll_catch_terminal: non-error type %d\n&quot;, \</span></div>
-<div class="line"><a id="l02242" name="l02242"></a><span class="lineno"> 2242</span><span class="preprocessor">                    millis(), me, __err__-&gt;type());                     \</span></div>
-<div class="line"><a id="l02243" name="l02243"></a><span class="lineno"> 2243</span><span class="preprocessor">    else                                                                \</span></div>
-<div class="line"><a id="l02244" name="l02244"></a><span class="lineno"> 2244</span><span class="preprocessor">      global_printf(&quot;\r[%d] %s ll_catch_terminal: %s\n&quot;,                \</span></div>
-<div class="line"><a id="l02245" name="l02245"></a><span class="lineno"> 2245</span><span class="preprocessor">                    millis(), me, __err__-&gt;error_get_chars());          \</span></div>
-<div class="line"><a id="l02246" name="l02246"></a><span class="lineno"> 2246</span><span class="preprocessor">    ll_debug_catcher;                                                   \</span></div>
-<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span><span class="preprocessor">  }                                                                     \</span></div>
-<div class="line"><a id="l02248" name="l02248"></a><span class="lineno"> 2248</span><span class="preprocessor">  </span><span class="comment">//</span></div>
-<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span><span class="keyword">const</span> <span class="keywordtype">char</span> *<span class="keyword">const</span> *<a class="code hl_function" href="group__xmop3__platform.html#ga3bd5511598dd30c476616cc748402235">ll_feature_names</a>(<span class="keywordtype">int</span> *count);</div>
-<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02265" name="l02265"></a><span class="lineno"> 2265</span></div>
-<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span><span class="keywordtype">bool</span> ll_term_ansi(<span class="keywordtype">void</span>);           </div>
-<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span><span class="keywordtype">void</span> ll_term_ansi_set(<span class="keywordtype">bool</span> on);    </div>
-<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span><span class="keywordtype">bool</span> ll_term_ansi_detect(<span class="keywordtype">void</span>);    </div>
-<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span><span class="preprocessor">#if LL_WINDOWS</span></div>
-<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span><span class="keywordtype">int</span>  ll_win_enable_vt(<span class="keywordtype">void</span>);       </div>
-<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span><span class="keywordtype">void</span> ll_win_yield_ms(<span class="keywordtype">unsigned</span> ms); </div>
-<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02286" name="l02286"></a><span class="lineno"> 2286</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02289" name="l02289"></a><span class="lineno"> 2289</span> </div>
-<div class="line"><a id="l02290" name="l02290"></a><span class="lineno"> 2290</span> </div>
-<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span></div>
+<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span><span class="preprocessor">#define LL_REPORT_TERMINAL(_me_, _err_)                                 \</span></div>
+<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span><span class="preprocessor">  do {                                                                  \</span></div>
+<div class="line"><a id="l02239" name="l02239"></a><span class="lineno"> 2239</span><span class="preprocessor"></span><span class="preprocessor">                                                           \</span></div>
+<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span><span class="preprocessor"></span><span class="preprocessor">                \</span></div>
+<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span><span class="preprocessor">    static unsigned long __ll_rep__ = 0, __ll_when__ = 0;               \</span></div>
+<div class="line"><a id="l02251" name="l02251"></a><span class="lineno"> 2251</span><span class="preprocessor">    {                                                                   \</span></div>
+<div class="line"><a id="l02252" name="l02252"></a><span class="lineno"> 2252</span><span class="preprocessor">      const unsigned long __now__ = (unsigned long) millis();           \</span></div>
+<div class="line"><a id="l02253" name="l02253"></a><span class="lineno"> 2253</span><span class="preprocessor">      if (__ll_rep__ &amp;&amp; __now__ - __ll_when__ &gt; 5000UL) __ll_rep__ = 0; \</span></div>
+<div class="line"><a id="l02254" name="l02254"></a><span class="lineno"> 2254</span><span class="preprocessor">      __ll_when__ = __now__;                                            \</span></div>
+<div class="line"><a id="l02255" name="l02255"></a><span class="lineno"> 2255</span><span class="preprocessor">    }                                                                   \</span></div>
+<div class="line"><a id="l02256" name="l02256"></a><span class="lineno"> 2256</span><span class="preprocessor">    ++__ll_rep__;                                                       \</span></div>
+<div class="line"><a id="l02257" name="l02257"></a><span class="lineno"> 2257</span><span class="preprocessor">    if (__ll_rep__ &gt; 1 &amp;&amp; (__ll_rep__ &amp; 63) != 0) {                     \</span></div>
+<div class="line"><a id="l02258" name="l02258"></a><span class="lineno"> 2258</span><span class="preprocessor">      </span><span class="comment">/* suppressed: same catch site, still faulting */</span><span class="preprocessor">                 \</span></div>
+<div class="line"><a id="l02259" name="l02259"></a><span class="lineno"> 2259</span><span class="preprocessor">    }                                                                   \</span></div>
+<div class="line"><a id="l02260" name="l02260"></a><span class="lineno"> 2260</span><span class="preprocessor">    else if (__ll_rep__ &gt; 1)                                            \</span></div>
+<div class="line"><a id="l02261" name="l02261"></a><span class="lineno"> 2261</span><span class="preprocessor">      global_printf(&quot;\r[%lu] %s ll_catch_terminal: still faulting, %lu times here\n&quot;, \</span></div>
+<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span><span class="preprocessor">                    (unsigned long) millis(), (_me_), __ll_rep__);      \</span></div>
+<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span><span class="preprocessor">    else if ((_err_) &amp;&amp; LL_ERR_IS_USER_RAISE(_err_))                    \</span></div>
+<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span><span class="preprocessor">      global_printf(&quot;\r[%lu] %s ll_catch_terminal: UNCAUGHT raise: %s\n&quot;, \</span></div>
+<div class="line"><a id="l02265" name="l02265"></a><span class="lineno"> 2265</span><span class="preprocessor">                    (unsigned long) millis(), (_me_),                   \</span></div>
+<div class="line"><a id="l02266" name="l02266"></a><span class="lineno"> 2266</span><span class="preprocessor">                    (_err_)-&gt;error_get_irritants()-&gt;str().c_str());     \</span></div>
+<div class="line"><a id="l02267" name="l02267"></a><span class="lineno"> 2267</span><span class="preprocessor"></span><span class="preprocessor">              \</span></div>
+<div class="line"><a id="l02269" name="l02269"></a><span class="lineno"> 2269</span><span class="preprocessor">    else if (!(_err_) || (_err_)-&gt;type() != Cell::T_ERROR)              \</span></div>
+<div class="line"><a id="l02270" name="l02270"></a><span class="lineno"> 2270</span><span class="preprocessor">      global_printf(&quot;\r[%lu] %s ll_catch_terminal: non-error type %d\n&quot;,        \</span></div>
+<div class="line"><a id="l02271" name="l02271"></a><span class="lineno"> 2271</span><span class="preprocessor">                    (unsigned long) millis(), (_me_),                   \</span></div>
+<div class="line"><a id="l02272" name="l02272"></a><span class="lineno"> 2272</span><span class="preprocessor">                    (_err_) ? (int) (_err_)-&gt;type() : -1);              \</span></div>
+<div class="line"><a id="l02273" name="l02273"></a><span class="lineno"> 2273</span><span class="preprocessor">    else                                                                \</span></div>
+<div class="line"><a id="l02274" name="l02274"></a><span class="lineno"> 2274</span><span class="preprocessor">      global_printf(&quot;\r[%lu] %s ll_catch_terminal: %s\n&quot;,               \</span></div>
+<div class="line"><a id="l02275" name="l02275"></a><span class="lineno"> 2275</span><span class="preprocessor">                    (unsigned long) millis(), (_me_),                   \</span></div>
+<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span><span class="preprocessor">                    (_err_)-&gt;error_get_chars());                        \</span></div>
+<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span><span class="preprocessor">  } while (0)</span></div>
+<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span><span class="comment">//</span></div>
+<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span> </div>
+<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span><span class="preprocessor">#define ll_catch_terminal                                               \</span></div>
+<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span><span class="preprocessor">  catch (std::bad_alloc &amp;) {                                            \</span></div>
+<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span><span class="preprocessor">    global_printf(&quot;\r[%d] %s ll_catch_terminal: out of memory (C++ allocation failed)\n&quot;, \</span></div>
+<div class="line"><a id="l02283" name="l02283"></a><span class="lineno"> 2283</span><span class="preprocessor">                  millis(), me);                                        \</span></div>
+<div class="line"><a id="l02284" name="l02284"></a><span class="lineno"> 2284</span><span class="preprocessor">    ll_debug_catcher;                                                   \</span></div>
+<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span><span class="preprocessor">  }                                                                     \</span></div>
+<div class="line"><a id="l02286" name="l02286"></a><span class="lineno"> 2286</span><span class="preprocessor">  catch (Sexpr_t __err__) {                                             \</span></div>
+<div class="line"><a id="l02287" name="l02287"></a><span class="lineno"> 2287</span><span class="preprocessor"></span><span class="preprocessor"> \</span></div>
+<div class="line"><a id="l02288" name="l02288"></a><span class="lineno"> 2288</span><span class="preprocessor"></span><span class="preprocessor">            \</span></div>
+<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span><span class="preprocessor">    LL_REPORT_TERMINAL(me, __err__);                                    \</span></div>
+<div class="line"><a id="l02292" name="l02292"></a><span class="lineno"> 2292</span><span class="preprocessor">    ll_debug_catcher;                                                   \</span></div>
+<div class="line"><a id="l02293" name="l02293"></a><span class="lineno"> 2293</span><span class="preprocessor">  }                                                                     \</span></div>
+<div class="line"><a id="l02294" name="l02294"></a><span class="lineno"> 2294</span><span class="preprocessor">  </span><span class="comment">//</span></div>
+<div class="line"><a id="l02296" name="l02296"></a><span class="lineno"> 2296</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l02308" name="l02308"></a><span class="lineno"> 2308</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l02309" name="l02309"></a><span class="lineno"> 2309</span><span class="keyword">const</span> <span class="keywordtype">char</span> *<span class="keyword">const</span> *<a class="code hl_function" href="group__xmop3__platform.html#ga3bd5511598dd30c476616cc748402235">ll_feature_names</a>(<span class="keywordtype">int</span> *count);</div>
+<div class="line"><a id="l02310" name="l02310"></a><span class="lineno"> 2310</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02311" name="l02311"></a><span class="lineno"> 2311</span></div>
+<div class="line"><a id="l02322" name="l02322"></a><span class="lineno"> 2322</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l02323" name="l02323"></a><span class="lineno"> 2323</span><span class="keywordtype">bool</span> ll_term_ansi(<span class="keywordtype">void</span>);           </div>
+<div class="line"><a id="l02324" name="l02324"></a><span class="lineno"> 2324</span><span class="keywordtype">void</span> ll_term_ansi_set(<span class="keywordtype">bool</span> on);    </div>
+<div class="line"><a id="l02325" name="l02325"></a><span class="lineno"> 2325</span><span class="keywordtype">bool</span> ll_term_ansi_detect(<span class="keywordtype">void</span>);    </div>
+<div class="line"><a id="l02326" name="l02326"></a><span class="lineno"> 2326</span><span class="preprocessor">#if LL_WINDOWS</span></div>
+<div class="line"><a id="l02327" name="l02327"></a><span class="lineno"> 2327</span><span class="keywordtype">int</span>  ll_win_enable_vt(<span class="keywordtype">void</span>);       </div>
+<div class="line"><a id="l02328" name="l02328"></a><span class="lineno"> 2328</span><span class="keywordtype">void</span> ll_win_yield_ms(<span class="keywordtype">unsigned</span> ms); </div>
+<div class="line"><a id="l02331" name="l02331"></a><span class="lineno"> 2331</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02332" name="l02332"></a><span class="lineno"> 2332</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02335" name="l02335"></a><span class="lineno"> 2335</span> </div>
+<div class="line"><a id="l02336" name="l02336"></a><span class="lineno"> 2336</span> </div>
+<div class="line"><a id="l02337" name="l02337"></a><span class="lineno"> 2337</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassLLArduinoSerial_html"><div class="ttname"><a href="classLLArduinoSerial.html">LLArduinoSerial</a></div><div class="ttdef"><b>Definition</b> ll_platform_generic.h:806</div></div>
 <div class="ttc" id="aclassLL__File__System_html"><div class="ttname"><a href="classLL__File__System.html">LL_File_System</a></div><div class="ttdef"><b>Definition</b> ll_platform_generic.h:1789</div></div>
 <div class="ttc" id="aclassLL__File_html"><div class="ttname"><a href="classLL__File.html">LL_File</a></div><div class="ttdef"><b>Definition</b> ll_platform_generic.h:1532</div></div>

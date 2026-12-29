@@ -137,6 +137,7 @@ var group__xmop3__cuda =
     [ "mop3_cuda_unroll", "group__xmop3__cuda.html#gaaddf484967fa4e3705e7e60c830181f5", null ],
     [ "mop3_cuda_loop_unroll", "group__xmop3__cuda.html#gad0ff8d9b0bc6b697fa73dddff8a9325c", null ],
     [ "mop3_cuda_fma", "group__xmop3__cuda.html#ga63e8773041c77ac131e08957e3236b0d", null ],
+    [ "mop3_cuda_selp", "group__xmop3__cuda.html#gab3e6d964a09162440a5fa2a3dd220ba8", null ],
     [ "mop3_cuda_bounds_checks", "group__xmop3__cuda.html#gaf48de9949a9fdf341e905e06475723ed", null ],
     [ "mop3_cuda_matmul_min", "group__xmop3__cuda.html#gad7711aabaf7ad0b8b7bd9bf5989ec55e", null ],
     [ "mop3_cuda_matmul_mode", "group__xmop3__cuda.html#gacf58009a4c664d9ffb45538b1fd78de9", null ],

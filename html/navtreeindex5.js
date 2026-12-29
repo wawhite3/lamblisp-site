@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"index.html#quick-start-browser":[0,0,6],
 "index.html#quick-start-package":[0,0,2],
 "index.html#quick-start-windows":[0,0,4],
 "index.html#recursion-limit":[0,7,15,1],
