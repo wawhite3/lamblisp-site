@@ -798,6 +798,7 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>mop3_cuda_device_count</b> (<a cla
 <p>kind: 0 element-wise, 1 indexed, 2 reduce, 3 block. args: list of (kind elem dim ...). load? #f -&gt; (ptx-string . deps), no device needed; #t -&gt; (kernel . deps). deps: list of (symbol . object), the globals the PTX was built from; a variable of the procedure that made the kernel's procedure is ((symbol . environment) . object). </p>
 <p>&lt; the demand drain</p>
 <p>(kind elem [d0 [d1 [d2]]]): kind 0 scalar, 1 array, 2 shared array, 3 constant array, 4 local array; (5 elem rank): a texture of that rank, read as elem</p>
+<p>&lt; a block kernel's slot is its threads per block, 0 = any</p>
 
 </div>
 </div>

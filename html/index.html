@@ -463,7 +463,7 @@ Using the REPL</h2>
 Deploy to ESP32</h2>
 <h3 class="doxsection"><a class="anchor" id="supported-platforms"></a>
 Supported Platforms and Boards</h3>
-<p>LambLisp ships with pre-configured PlatformIO environments for all supported hardware. The table below lists every environment in <span class="tt">platformio.ini</span>.</p>
+<p>LambLisp ships with pre-configured PlatformIO environments for all supported hardware. The table below lists every target a package is built for, plus the profiling build and the two WebAssembly builds.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Environment  </th><th class="markdownTableHeadNone">Architecture  </th><th class="markdownTableHeadNone">Flash / PSRAM  </th><th class="markdownTableHeadNone">Notes  </th></tr>
@@ -472,7 +472,11 @@ Supported Platforms and Boards</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">esp32s3-n8r2</span>  </td><td class="markdownTableBodyNone">ESP32-S3  </td><td class="markdownTableBodyNone">8 MB / 2 MB  </td><td class="markdownTableBodyNone">Higher flash, less PSRAM  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">esp32-s3-eye-n8r8</span>  </td><td class="markdownTableBodyNone">ESP32-S3  </td><td class="markdownTableBodyNone">8 MB / 8 MB  </td><td class="markdownTableBodyNone">ESP32-S3-EYE: OV2640 camera and on-board display — see <a class="el" href="#camera" title="Camera and On-Board Display (esp32-s3-eye-n8r8)">Camera</a>. Native USB only  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Freenove-4WD-Car-Kit-ESP32</span>  </td><td class="markdownTableBodyNone">ESP32 (classic)  </td><td class="markdownTableBodyNone">4 MB / 8 MB  </td><td class="markdownTableBodyNone">Robotics demo platform  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Freenove-ESP32-WROVER</span>  </td><td class="markdownTableBodyNone">ESP32 (classic)  </td><td class="markdownTableBodyNone">4 MB / 8 MB (4 MB usable)  </td><td class="markdownTableBodyNone">Freenove ESP32-WROVER-CAM: OV2640 camera on a WROVER-E module. The classic ESP32 can address 4 MB of its PSRAM  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">esp32-c5-wroom-1-n8r8</span>  </td><td class="markdownTableBodyNone">ESP32-C5 (RISC-V)  </td><td class="markdownTableBodyNone">8 MB / 8 MB  </td><td class="markdownTableBodyNone">Single-core RISC-V at 240 MHz; Wi-Fi 6 on 2.4 and 5 GHz  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -490,7 +494,7 @@ Supported Platforms and Boards</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">linux_x86_64_cuda</span>  </td><td class="markdownTableBodyNone">Linux x86-64  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">POSIX build with CUDA support  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">linux_x86_64_profile</span>  </td><td class="markdownTableBodyNone">Linux x86-64  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">gprof profiling build (<span class="tt">-O1 -pg</span>)  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">linux_x86_64_profile</span>  </td><td class="markdownTableBodyNone">Linux x86-64  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">gprof profiling build (<span class="tt">-O1 -pg</span>), in the full development tree  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">linux_aarch64</span>  </td><td class="markdownTableBodyNone">Linux AArch64  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">Cross-compile for Jetson / ARM servers  </td></tr>
 <tr class="markdownTableRowEven">
@@ -1754,8 +1758,8 @@ Scalability</h2>
 Group A — Reach</h3>
 <h4 class="doxsection"><a class="anchor" id="arch-multiplatform"></a>
 Multi-Platform Support</h4>
-<p>LambLisp is a multi-platform library. Application Scheme code written for one target runs on all three without modification. The same <span class="tt">.scm</span> source file, the same garbage collector, and the same <span class="tt">LL=&gt;</span> REPL are present whether the host is an ESP32-S3 at 240 MHz with 2 MB of PSRAM, a Jetson Orin Nano at 1.5 GHz with 8 GB of RAM, or an x86-64 Linux workstation. Platform selection is a build-time flag in <span class="tt">platformio.ini</span>; no source changes are needed to move between targets.</p>
-<p><b>What is portable</b> — identical on all three targets:</p>
+<p>LambLisp is a multi-platform library. Application Scheme code written for one target runs on every other without modification. The same <span class="tt">.scm</span> source file, the same garbage collector, and the same <span class="tt">LL=&gt;</span> REPL are present whether the host is an ESP32-S3 at 240 MHz with 2 MB of PSRAM, a Jetson Orin Nano at 1.5 GHz with 8 GB of RAM, or an x86-64 Linux workstation. Platform selection is a build-time flag in <span class="tt">platformio.ini</span>; no source changes are needed to move between targets.</p>
+<p><b>What is portable</b> — identical on every target, apart from what a build leaves out (the Windows build has no sockets, so no LLIP server):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Category  </th><th class="markdownTableHeadNone">Examples  </th></tr>
@@ -1768,7 +1772,7 @@ Multi-Platform Support</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Exception system  </td><td class="markdownTableBodyNone"><span class="tt">with-exception-handler</span>, <span class="tt">raise</span>, <span class="tt">guard</span>, <span class="tt">error</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Compilation  </td><td class="markdownTableBodyNone"><span class="tt">procedure-&gt;bytecode</span>, <span class="tt">ncg-compile</span> (all three NCG backends)  </td></tr>
+<td class="markdownTableBodyNone">Compilation  </td><td class="markdownTableBodyNone"><span class="tt">procedure-&gt;bytecode</span>, <span class="tt">ncg-compile</span> (every NCG backend; the Windows and WebAssembly builds have none)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">GC  </td><td class="markdownTableBodyNone">Yuasa incremental tricolor, same parameters  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -1844,7 +1848,7 @@ Execution Tiers: AST → Bytecode → Native Code</h4>
 <li><b>Bytecode</b> (<span class="tt">procedure-&gt;bytecode</span>, <span class="tt">compile-environment!</span>): compiles a procedure or an entire environment to a compact bytecode representation. The bytecode executor is a tight dispatch loop that eliminates the overhead of tree-walking the AST on every call. Measured speedup on the trampoline VM: 1.7–3.3×.</li>
 <li><b>Native Code Generator</b> (<span class="tt">ncg-compile</span>, <span class="tt">ncg-compile-environment!</span>): compiles bytecode further to native machine instructions for x86-64, AArch64, and Xtensa LX6/LX7 (ESP32/ESP32-S3). The NCG eliminates the dispatch loop and produces code that runs directly on the CPU with no interpreter overhead. On ESP32 LX6 at 240 MHz (2026-05-20), measured speedup over bytecode: tak 7×, ackermann 6×, tree 7×, fib-rec 10×, qsort 5×; over interpreter: tak 324×, sieve 341×, fib-memo 742×, qsort 219×. NCG→NCG recursive calls bypass argument-list allocation entirely, which explains the large gains on recursion-heavy benchmarks. Several inline fast paths accelerate the most common operations: <span class="tt">vector-ref</span>/<span class="tt">vector-set!</span> skip the shim for <span class="tt">T_SVEC_HEAP</span> + <span class="tt">T_INT32</span> index; NCG→NCG call dispatch bypasses the three-level shim chain; <span class="tt">cons</span> grabs from the free list without calling <span class="tt">gc_pass</span>; 9 primops (<span class="tt">not</span>, <span class="tt">eq?</span>, <span class="tt">zero?</span>, <span class="tt">positive?</span>, <span class="tt">negative?</span>, <span class="tt">set-car!</span>, <span class="tt">set-cdr!</span>, <span class="tt">integer?</span>, <span class="tt">boolean?</span>) and composed accessors (<span class="tt">caar</span>, <span class="tt">cadr</span>, <span class="tt">caddr</span>, <span class="tt">cddr</span>, etc.) are expanded inline by the bytecode compiler to single-opcode instructions.</li>
 </ul>
-<p>The three levels are complementary. Interactive development stays at the AST level; time-critical routines can be promoted to bytecode or native code with a single function call. NCG is available and recommended on all three targets (ESP32, Jetson, Linux).</p>
+<p>The three levels are complementary. Interactive development stays at the AST level; time-critical routines can be promoted to bytecode or native code with a single function call. NCG is available and recommended on every target except the Windows and WebAssembly builds.</p>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 C++ Extension</h4>
 <p>LambLisp has a clean, simple interface to C++ code. All the LambLisp native functions have the same signature. As part of the control application, additional native features can be added and will run at full C++ speed. These C++ additions may be useful in several circumstances:</p><ul>
@@ -1863,8 +1867,8 @@ C++ Extension</h4>
 <div class="line">  <span class="keywordflow">return</span> val;                               <span class="comment">//return whatever value the pin was set to</span></div>
 <div class="line">}</div>
 <div class="ttc" id="aclassCell_html_a8396d39e7614055c341d02e3e364713f"><div class="ttname"><a href="classCell.html#a8396d39e7614055c341d02e3e364713f">Cell::mustbe_int32</a></div><div class="ttdeci">LL_int32 mustbe_int32()</div><div class="ttdoc">Return the value of this T_INT32 cell as int32.</div><div class="ttdef"><b>Definition</b> LambLisp.h:718</div></div>
-<div class="ttc" id="aclassLamb_html_a7609ad5f12bf88724d68d022ed975ccd"><div class="ttname"><a href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">Lamb::car</a></div><div class="ttdeci">Sexpr_t car(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the first element (car) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2208</div></div>
-<div class="ttc" id="aclassLamb_html_aa54395aa31abeabc54f2202ef858afc2"><div class="ttname"><a href="classLamb.html#aa54395aa31abeabc54f2202ef858afc2">Lamb::cadr</a></div><div class="ttdeci">Sexpr_t cadr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(l)); returns the second element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1496</div></div>
+<div class="ttc" id="aclassLamb_html_a7609ad5f12bf88724d68d022ed975ccd"><div class="ttname"><a href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">Lamb::car</a></div><div class="ttdeci">Sexpr_t car(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the first element (car) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2210</div></div>
+<div class="ttc" id="aclassLamb_html_aa54395aa31abeabc54f2202ef858afc2"><div class="ttname"><a href="classLamb.html#aa54395aa31abeabc54f2202ef858afc2">Lamb::cadr</a></div><div class="ttdeci">Sexpr_t cadr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(l)); returns the second element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1498</div></div>
 <div class="ttc" id="agroup__xmop3__gpio_html_ga93baf61237ec4075d48226b0337ee7a3"><div class="ttname"><a href="group__xmop3__gpio.html#ga93baf61237ec4075d48226b0337ee7a3">mop3_cio_digitalWrite</a></div><div class="ttdeci">Sexpr_t mop3_cio_digitalWrite(Lamb &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div><div class="ttdef"><b>Definition</b> ll_xmop3_CommonIO.cpp:96</div></div>
 </div><!-- fragment --><p>To use this C++ function from within LambLisp to set pin 38 HIGH and then LOW: </p><div class="fragment"><div class="line">(digitalWrite 38 #t)</div>
 <div class="line">(digitalWrite 38 #f)</div>
@@ -2115,8 +2119,8 @@ Stateless Procedures</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">//Bind the symbol to the function in the top-level interaction environment.</span></div>
 <div class="line">lamb.<a class="code hl_function" href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">dict_bind_bang</a>(lamb.r5_interaction_environment(), sym, proc, env_exec);</div>
-<div class="ttc" id="aclassLamb_html_a429c9c926b2e292696b50184ac34d433"><div class="ttname"><a href="classLamb.html#a429c9c926b2e292696b50184ac34d433">Lamb::mk_symbol</a></div><div class="ttdeci">Sexpr_t mk_symbol(Charst_t str, Sexpr_t env_exec)</div><div class="ttdoc">Intern str in the oblist and return the symbol S-expression. Two calls with identical strings always ...</div><div class="ttdef"><b>Definition</b> LambLisp.h:1910</div></div>
-<div class="ttc" id="aclassLamb_html_a42c54af1afa0102a7c2f65d4eb37ea0e"><div class="ttname"><a href="classLamb.html#a42c54af1afa0102a7c2f65d4eb37ea0e">Lamb::mk_Mop3_procst_t</a></div><div class="ttdeci">Sexpr_t mk_Mop3_procst_t(Mop3st_t f, Sexpr_t env_exec)</div><div class="ttdoc">car=0 (no argv variant)</div><div class="ttdef"><b>Definition</b> LambLisp.h:1981</div></div>
+<div class="ttc" id="aclassLamb_html_a429c9c926b2e292696b50184ac34d433"><div class="ttname"><a href="classLamb.html#a429c9c926b2e292696b50184ac34d433">Lamb::mk_symbol</a></div><div class="ttdeci">Sexpr_t mk_symbol(Charst_t str, Sexpr_t env_exec)</div><div class="ttdoc">Intern str in the oblist and return the symbol S-expression. Two calls with identical strings always ...</div><div class="ttdef"><b>Definition</b> LambLisp.h:1912</div></div>
+<div class="ttc" id="aclassLamb_html_a42c54af1afa0102a7c2f65d4eb37ea0e"><div class="ttname"><a href="classLamb.html#a42c54af1afa0102a7c2f65d4eb37ea0e">Lamb::mk_Mop3_procst_t</a></div><div class="ttdeci">Sexpr_t mk_Mop3_procst_t(Mop3st_t f, Sexpr_t env_exec)</div><div class="ttdoc">car=0 (no argv variant)</div><div class="ttdef"><b>Definition</b> LambLisp.h:1983</div></div>
 <div class="ttc" id="aclassLamb_html_acb296d231e3d05b1edc117a1e67f4638"><div class="ttname"><a href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">Lamb::dict_bind_bang</a></div><div class="ttdeci">void dict_bind_bang(Sexpr_t dict, Sexpr_t key, Sexpr_t value, Sexpr_t env_exec)</div><div class="ttdoc">Modify the target dictionary; value is re-assigned to key wherever first found in chain,...</div></div>
 </div><!-- fragment --><p>As a concrete example, the ESP32-S3 devkit has an onboard LED accessible via the C++ <span class="tt">neopixel</span> function. Its native signature is: </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> neopixel(<span class="keywordtype">int</span> pin, <span class="keywordtype">int</span> red, <span class="keywordtype">int</span> green, <span class="keywordtype">int</span> blue);</div>
 </div><!-- fragment --><p> The <em>mop3</em> wrapper and binding look like this: </p><div class="fragment"><div class="line">Sexpr_t <a class="code hl_function" href="group__xmop3__ws2812.html#ga663e813b73833d32519dd88418a6336c">mop3_neopixelWrite</a>(<a class="code hl_class" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div>
@@ -2139,8 +2143,8 @@ Stateless Procedures</h3>
 <div class="line">    lamb-&gt;<a class="code hl_function" href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">dict_bind_bang</a>(env_target, sym, proc, env_exec);</div>
 <div class="line">});                                                        <span class="comment">// the root is released here</span></div>
 <div class="ttc" id="aclassCell_html_a4f8a1870344410371e5c60692cc11f62"><div class="ttname"><a href="classCell.html#a4f8a1870344410371e5c60692cc11f62">Cell::as_int32</a></div><div class="ttdeci">LL_int32 as_int32() const</div><div class="ttdoc">T_INT32 cell value.</div><div class="ttdef"><b>Definition</b> LambLisp.h:542</div></div>
-<div class="ttc" id="aclassLamb_html_a6eaaa630f6951dc2d48e80bd27537b6d"><div class="ttname"><a href="classLamb.html#a6eaaa630f6951dc2d48e80bd27537b6d">Lamb::cadddr</a></div><div class="ttdeci">Sexpr_t cadddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(cdr(l)))); returns the fourth element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1588</div></div>
-<div class="ttc" id="aclassLamb_html_aec535a6acd9cc83402c55728e722cd69"><div class="ttname"><a href="classLamb.html#aec535a6acd9cc83402c55728e722cd69">Lamb::caddr</a></div><div class="ttdeci">Sexpr_t caddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(l))); returns the third element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1586</div></div>
+<div class="ttc" id="aclassLamb_html_a6eaaa630f6951dc2d48e80bd27537b6d"><div class="ttname"><a href="classLamb.html#a6eaaa630f6951dc2d48e80bd27537b6d">Lamb::cadddr</a></div><div class="ttdeci">Sexpr_t cadddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(cdr(l)))); returns the fourth element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1590</div></div>
+<div class="ttc" id="aclassLamb_html_aec535a6acd9cc83402c55728e722cd69"><div class="ttname"><a href="classLamb.html#aec535a6acd9cc83402c55728e722cd69">Lamb::caddr</a></div><div class="ttdeci">Sexpr_t caddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(l))); returns the third element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1588</div></div>
 <div class="ttc" id="agroup__xmop3__ws2812_html_ga663e813b73833d32519dd88418a6336c"><div class="ttname"><a href="group__xmop3__ws2812.html#ga663e813b73833d32519dd88418a6336c">mop3_neopixelWrite</a></div><div class="ttdeci">Sexpr_t mop3_neopixelWrite(Lamb &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div><div class="ttdoc">Write a single NeoPixel directly: (neopixelWrite pin r g b).</div><div class="ttdef"><b>Definition</b> ll_xmop3_WS2812.cpp:15</div></div>
 </div><!-- fragment --><p> Then from <em>Lisp</em>: </p><div class="fragment"><div class="line">(neopixel 38 128 0 0)  ; pin 38, half red, no green, no blue</div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Garbage collection can happen whenever a new cell is created. A value held only in a C++ local is not visible to the collector. Root it inside a gc-frame, which releases every root at its end with no pops to write; see <a class="el" href="#gc-best-practices" title="GC Best Practices">GC Best Practices</a>.</dd></dl>
@@ -2225,8 +2229,8 @@ Stateful Objects</h3>
 <div class="line">  ll_catch();</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassCell_html_ac2435b80f40de3079c1fd660ce45702e"><div class="ttname"><a href="classCell.html#ac2435b80f40de3079c1fd660ce45702e">Cell::coerce_float64</a></div><div class="ttdeci">LL_float64 coerce_float64()</div><div class="ttdef"><b>Definition</b> LambLisp.h:749</div></div>
-<div class="ttc" id="aclassLamb_html_a47f31138f815e4fee9714bebb5c20644"><div class="ttname"><a href="classLamb.html#a47f31138f815e4fee9714bebb5c20644">Lamb::mk_float64</a></div><div class="ttdeci">Sexpr_t mk_float64(LL_float64 d, Sexpr_t env_exec)</div><div class="ttdoc">T_FLOAT64 cell.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1797</div></div>
-<div class="ttc" id="aclassLamb_html_a7fad54c73c60a567785d61c820246ec3"><div class="ttname"><a href="classLamb.html#a7fad54c73c60a567785d61c820246ec3">Lamb::cddddr</a></div><div class="ttdeci">Sexpr_t cddddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: cdr(cdr(cdr(cdr(l)))).</div><div class="ttdef"><b>Definition</b> LambLisp.h:1589</div></div>
+<div class="ttc" id="aclassLamb_html_a47f31138f815e4fee9714bebb5c20644"><div class="ttname"><a href="classLamb.html#a47f31138f815e4fee9714bebb5c20644">Lamb::mk_float64</a></div><div class="ttdeci">Sexpr_t mk_float64(LL_float64 d, Sexpr_t env_exec)</div><div class="ttdoc">T_FLOAT64 cell.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1799</div></div>
+<div class="ttc" id="aclassLamb_html_a7fad54c73c60a567785d61c820246ec3"><div class="ttname"><a href="classLamb.html#a7fad54c73c60a567785d61c820246ec3">Lamb::cddddr</a></div><div class="ttdeci">Sexpr_t cddddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: cdr(cdr(cdr(cdr(l)))).</div><div class="ttdef"><b>Definition</b> LambLisp.h:1591</div></div>
 </div><!-- fragment --><p>From Scheme:</p>
 <div class="fragment"><div class="line">;;; Create a velocity PID: kp=1.5 ki=0.02 kd=0.05 out=[-100,100]</div>
 <div class="line">(define motor-pid (pid-make 1.5 0.02 0.05 -100.0 100.0))</div>
@@ -2724,7 +2728,7 @@ Who protects what</h2>
 <p><b>Accessor results.</b> A pair slot can hold a small integer or float directly instead of a pointer, so <span class="tt">car</span> and <span class="tt">cdr</span> sometimes build a fresh cell to hand the number back. That cell is rooted at the moment the accessor creates it, so you may hold it across later allocations without doing anything.</p>
 <p>Even so, <b>if you want a C value, do not make the cell at all.</b> The slot readers <span class="tt">car_mustbe_int32</span>, <span class="tt">cdr_coerce_float32</span> and their family perform the same type checks and raise the same errors, but allocate nothing:</p>
 <div class="fragment"><div class="line">LL_int32 n = lamb.<a class="code hl_function" href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">car_mustbe_int32</a>(args);   <span class="comment">// no cell is built, so there is nothing to collect</span></div>
-<div class="ttc" id="aclassLamb_html_a4351938d1fd3d4d1131ef74d5e37eec4"><div class="ttname"><a href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">Lamb::car_mustbe_int32</a></div><div class="ttdeci">LL_int32 car_mustbe_int32(Sexpr_t c)</div><div class="ttdoc">car(c)-&gt;mustbe_int32() with no box.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1513</div></div>
+<div class="ttc" id="aclassLamb_html_a4351938d1fd3d4d1131ef74d5e37eec4"><div class="ttname"><a href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">Lamb::car_mustbe_int32</a></div><div class="ttdeci">LL_int32 car_mustbe_int32(Sexpr_t c)</div><div class="ttdoc">car(c)-&gt;mustbe_int32() with no box.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1515</div></div>
 </div><!-- fragment --><p>They are also faster, and on a microcontroller that matters as much as the safety.</p>
 <p><b>Callee arguments.</b> The core allocating calls (<span class="tt">cons</span>, <span class="tt">tcons</span>, <span class="tt">eval</span>, <span class="tt">eval_list</span>, <span class="tt">apply_proc_partial</span>, <span class="tt">append2</span>, <span class="tt">mk_symbol</span>, <span class="tt">mk_procedure</span>) protect their own arguments for the duration of the call. A value you hand straight to one of them needs no root of yours for that call. If you are unsure whether some other call protects an argument, root the argument: a redundant root costs one push.</p>
 <p><b>Returned values.</b> A constructor protects its arguments, <em>not its result</em>. A cell you get back from <span class="tt">cons</span>, <span class="tt">eval</span>, <span class="tt">mk_string</span> or any other allocating call is reachable from nothing until you store it somewhere rooted. If another allocation happens before that, root it.</p>
@@ -2755,7 +2759,7 @@ Root what you hold</h2>
 <div class="line">    acc = lamb.<a class="code hl_function" href="classLamb.html#a36f015662ed557d84c2a711a43f34887">cons</a>(lamb.<a class="code hl_function" href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">car</a>(l, env_exec), acc, env_exec);</div>
 <div class="line">  });</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassLamb_html_ad0224e2101d0d8bfe06c6a0b8018cc51"><div class="ttname"><a href="classLamb.html#ad0224e2101d0d8bfe06c6a0b8018cc51">Lamb::cdr</a></div><div class="ttdeci">Sexpr_t cdr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the second element (cdr) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2238</div></div>
+<div class="ttc" id="aclassLamb_html_ad0224e2101d0d8bfe06c6a0b8018cc51"><div class="ttname"><a href="classLamb.html#ad0224e2101d0d8bfe06c6a0b8018cc51">Lamb::cdr</a></div><div class="ttdeci">Sexpr_t cdr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the second element (cdr) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2240</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 A loop that roots gets a frame per iteration</h3>
 <p>A frame bounds what it releases, not what its body pushes. A loop <em>inside</em> a frame that roots a value each time round grows the root stack with the iteration count, and the stack is finite — 65,536 entries on an ESP32 — so a long enough list exhausts it. Put the frame around the loop <em>body</em>, as above, and the depth stays flat however many iterations run:</p>
@@ -2887,6 +2891,17 @@ Language Extensions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">jetson?</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> on <span class="tt">linux_aarch64</span> (Jetson Orin Nano).  </td></tr>
 </table>
+<h2 class="doxsection"><a class="anchor" id="strings-unicode"></a>
+Strings and Unicode</h2>
+<p>Strings hold UTF-8, and the string procedures count <b>characters</b>, not bytes:</p>
+<div class="fragment"><div class="line">(string-length &quot;aλb&quot;)              ; =&gt; 3</div>
+<div class="line">(string-ref &quot;aλb&quot; 1)               ; =&gt; #\λ</div>
+<div class="line">(char-&gt;integer #\x03BB)            ; =&gt; 955</div>
+<div class="line">(string-length &quot;\x3BB;&quot;)           ; =&gt; 1, the escape is one character</div>
+<div class="line">(bytevector-length (string-&gt;utf8 &quot;λ&quot;))  ; =&gt; 2 bytes</div>
+</div><!-- fragment --><p>A string that is all ASCII is indexed directly. In a string with any non-ASCII character, <span class="tt">string-ref</span> and the other indexed operations find the k-th character by walking the UTF-8 bytes, so on long non-ASCII text a loop over <span class="tt">string-ref</span> costs more than one over a vector.</p>
+<p><b>An extension:</b> the bytevector operations also accept a string and see its UTF-8 bytes, without a copy. <span class="tt">(bytevector-length "aλ")</span> is 3 and <span class="tt">(bytevector-u8-ref "aλ" 1)</span> is 206, the first byte of <span class="tt">λ</span>. This is not R7RS; a portable program converts with <span class="tt">string-&gt;utf8</span> first.</p>
+<p>Case conversion maps each character to one character: <span class="tt">(string-upcase "straße")</span> is <span class="tt">"STRAßE"</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Dictionary (Environment) Operations</h2>
 <table class="markdownTable">
@@ -3233,9 +3248,15 @@ Native Code Generator (NCG)</h2>
 <td class="markdownTableBodyNone"><span class="tt">ncg-disasm</span>  </td><td class="markdownTableBodyNone">Logs the native code address and size of an NCG-compiled procedure.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ncg-compile-environment!</span>  </td><td class="markdownTableBodyNone">Walks an environment dictionary and NCG-compiles every bytecode binding in place; returns the count compiled.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ncg-compile-transitive!</span>  </td><td class="markdownTableBodyNone">Takes a procedure's <em>name</em> (a symbol), compiles it and every global procedure it calls to native code, and rebinds each name it promotes, the root included. A callee still interpreted is compiled to bytecode first. Returns <span class="tt">#t</span> if the named procedure ends up native.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ncg-where</span>  </td><td class="markdownTableBodyNone">Names the memory tier holding a procedure's native code, as <span class="tt">ncg-exec-pool-tiers</span> names it.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ncg-exec-pool-tiers</span>  </td><td class="markdownTableBodyNone">Lists each native-code tier on this build as <span class="tt">(name used size)</span>.  </td></tr>
 </table>
-<p>Native code does not live on the GC heap. It lives in a small, fixed pool of internal RAM that is allocated once at boot and <b>never reclaimed</b> — <span class="tt">ncg_pool_used</span> only ever increases, and a procedure's native code is abandoned rather than freed when its cell is swept. On an ESP32-S3 that pool is 32 KB, and a native procedure averages about 1,659 bytes, so a board gets roughly twenty natively-compiled procedures for the life of the boot.</p>
-<p>That is why <span class="tt">ncg-compile-environment!</span> is the wrong tool on a microcontroller: it spends the whole budget in whatever order the environment hash-walk happens to reach, which on a measured run bought <span class="tt">WS2812.setAll</span>, <span class="tt">Buzzer.click</span> and <span class="tt">Sonar.start</span> — none of them on a hot path. Compile the procedures that matter, by name, with <span class="tt">ncg-compile-transitive!</span>.</p>
+<p>Native code does not live on the GC heap, and it is <b>never reclaimed</b>: when a procedure's cell is swept its native code is abandoned rather than freed, so the space used only rises for the life of the boot. On an ESP32, native code goes first into a small pool of fast internal RAM. On an ESP32-S3 that pool is 32 KB, and a native procedure averages about 1,659 bytes, so the fast pool holds roughly twenty procedures. On an ESP32-S3 or ESP32-C5 with PSRAM, code that does not fit goes on into PSRAM, which holds megabytes but runs from behind the cache, more slowly. The classic ESP32 has no executable PSRAM: once its pool is full, a procedure stays bytecode.</p>
+<p>So on a microcontroller the order of compilation decides what runs fast. <span class="tt">ncg-compile-environment!</span> fills the fast pool in whatever order the environment hash-walk happens to reach, which on a measured run bought <span class="tt">WS2812.setAll</span>, <span class="tt">Buzzer.click</span> and <span class="tt">Sonar.start</span> — none of them on a hot path. Compile the procedures that matter first, by name, with <span class="tt">ncg-compile-transitive!</span>, and check where they landed with <span class="tt">ncg-where</span>.</p>
 <div class="image" id="fig-31">
 <object type="image/svg+xml" data="LambLisp_ExecPoolBudget.svg" style="pointer-events: none;"></object>
 <div class="caption">Figure 31: The native-code pool is a fixed budget</div></div>
@@ -8677,7 +8698,7 @@ What is bytecode / NCG compilation?</h3>
 <hr  />
 <h3 class="doxsection"><a class="anchor" id="autotoc_md229"></a>
 Does the same Scheme code run on all platforms?</h3>
-<p>Yes, with a small exception for hardware I/O calls. All language semantics — closures, tail calls, the macro system, the exception system, the GC, the REPL — behave identically on ESP32, Jetson, and Linux. Any <span class="tt">.scm</span> file that does not call hardware-specific functions (<span class="tt">digitalRead</span>, <span class="tt">Wire.begin</span>, CUDA bindings) runs without modification on all three targets.</p>
+<p>Yes, with a small exception for hardware I/O calls. All language semantics — closures, tail calls, the macro system, the exception system, the GC, the REPL — behave identically on every target. Any <span class="tt">.scm</span> file that does not call hardware-specific functions (<span class="tt">digitalRead</span>, <span class="tt">Wire.begin</span>, CUDA bindings) runs without modification on all of them.</p>
 <p>For the small amount of code that must branch on platform, use the boolean predicates <span class="tt">linux?</span>, <span class="tt">esp32?</span>, and <span class="tt">jetson?</span> defined in <span class="tt">setup.scm</span>, or inspect the <span class="tt">lamb-board</span> string directly.</p>
 <p><em>See:</em> <a class="el" href="#arch-multiplatform" title="Multi-Platform Support">Multi-Platform Support</a> · <a class="el" href="#deploy-esp32" title="Deploy to ESP32">Deploy to ESP32</a></p>
 <hr  />

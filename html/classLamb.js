@@ -34,6 +34,8 @@ var classLamb =
     [ "gc_pass_n", "classLamb.html#a965e6e20e7f63aded826348888551fc0", null ],
     [ "mem_startmark_reset", "classLamb.html#a9cad55d8facf2ddf7d02f12da69cdf51", null ],
     [ "mem_expand_to_n_blocks", "classLamb.html#a85a3a8c97f0e5c521f36836b0ad1712e", null ],
+    [ "mem_set_always_discover", "classLamb.html#a770f7e19a9ea43cf20b10c3519756f81", null ],
+    [ "mem_always_discover", "classLamb.html#a1b1a022754703116c82f51452a6a0657", null ],
     [ "mem_stat_t_gc_total_us", "classLamb.html#a98c4a5a6b5574ce216069545b1e3af89", null ],
     [ "mem_stat_nfree", "classLamb.html#ade9a3f8c181c7103891573482f2cc29e", null ],
     [ "mem_stat_budget_achieved_ns", "classLamb.html#a08ca593ca062914a45c0e84cb6895b71", null ],

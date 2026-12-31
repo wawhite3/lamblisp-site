@@ -781,40 +781,45 @@ var index =
         null
       ],
       [
-        "8.2 Dictionary (Environment) Operations",
+        "8.2 Strings and Unicode",
+        "index.html#strings-unicode",
+        null
+      ],
+      [
+        "8.3 Dictionary (Environment) Operations",
         "index.html#autotoc_md85",
         null
       ],
       [
-        "8.3 Structured Data",
+        "8.4 Structured Data",
         "index.html#structured-data",
         [
           [
-            "8.3.1 JSON",
+            "8.4.1 JSON",
             "index.html#json",
             null
           ],
           [
-            "8.3.2 CSV",
+            "8.4.2 CSV",
             "index.html#csv",
             null
           ],
           [
-            "8.3.3 Binary framing (struct)",
+            "8.4.3 Binary framing (struct)",
             "index.html#struct",
             null
           ],
           [
-            "8.3.4 Typed numeric arrays (<span class=\"tt\">array-*</span>)",
+            "8.4.4 Typed numeric arrays (<span class=\"tt\">array-*</span>)",
             "index.html#typed-vectors",
             [
               [
-                "8.3.4.1 Array math (linear algebra)",
+                "8.4.4.1 Array math (linear algebra)",
                 "index.html#ndarray",
                 null
               ],
               [
-                "8.3.4.2 16-bit float arrays",
+                "8.4.4.2 16-bit float arrays",
                 "index.html#float16-arrays",
                 null
               ]
@@ -823,596 +828,596 @@ var index =
         ]
       ],
       [
-        "8.4 Arbitrary-Precision Integers (Bignums)",
+        "8.5 Arbitrary-Precision Integers (Bignums)",
         "index.html#bignum",
         null
       ],
       [
-        "8.5 Cryptography",
+        "8.6 Cryptography",
         "index.html#crypto",
         null
       ],
       [
-        "8.6 Bytecode Virtual Machine",
+        "8.7 Bytecode Virtual Machine",
         "index.html#arch-bc",
         null
       ],
       [
-        "8.7 Native Code Generator (NCG)",
+        "8.8 Native Code Generator (NCG)",
         "index.html#arch-ncg",
         null
       ],
       [
-        "8.8 Diagnostics and Development Tools",
+        "8.9 Diagnostics and Development Tools",
         "index.html#autotoc_md86",
         null
       ],
       [
-        "8.9 Arduino / Embedded I/O",
+        "8.10 Arduino / Embedded I/O",
         "index.html#llarduino",
         [
           [
-            "8.9.1 Where these run, and what actually drives a pin",
+            "8.10.1 Where these run, and what actually drives a pin",
             "index.html#llarduino-backends",
             null
           ],
           [
-            "8.9.2 Real pins on a Jetson or Raspberry Pi (libgpiod)",
+            "8.10.2 Real pins on a Jetson or Raspberry Pi (libgpiod)",
             "index.html#llarduino-gpiod",
             null
           ]
         ]
       ],
       [
-        "8.10 I2C (Wire)",
+        "8.11 I2C (Wire)",
         "index.html#autotoc_md87",
         null
       ],
       [
-        "8.11 WiFi",
+        "8.12 WiFi",
         "index.html#autotoc_md88",
         [
           [
-            "8.11.1 WiFi Station — Advanced",
+            "8.12.1 WiFi Station — Advanced",
             "index.html#wifi-station-adv",
             null
           ],
           [
-            "8.11.2 WiFi Access Point (softAP)",
+            "8.12.2 WiFi Access Point (softAP)",
             "index.html#wifi-softap",
             null
           ]
         ]
       ],
       [
-        "8.12 UDP Datagrams",
+        "8.13 UDP Datagrams",
         "index.html#udp",
         null
       ],
       [
-        "8.13 Network Time (SNTP)",
+        "8.14 Network Time (SNTP)",
         "index.html#nettime",
         null
       ],
       [
-        "8.14 HTTP and HTTPS Client",
+        "8.15 HTTP and HTTPS Client",
         "index.html#http-client",
         null
       ],
       [
-        "8.15 Over-the-Air Updates",
+        "8.16 Over-the-Air Updates",
         "index.html#ota",
         [
           [
-            "8.15.1 The loader is a separate, trusted application",
+            "8.16.1 The loader is a separate, trusted application",
             "index.html#ota-loader",
             null
           ],
           [
-            "8.15.2 Partition layout",
+            "8.16.2 Partition layout",
             "index.html#ota-partitions",
             null
           ],
           [
-            "8.15.3 The Scheme API",
+            "8.16.3 The Scheme API",
             "index.html#ota-api",
             [
               [
-                "8.15.3.1 Recording why a unit went down",
+                "8.16.3.1 Recording why a unit went down",
                 "index.html#ota-death",
                 null
               ]
             ]
           ],
           [
-            "8.15.4 The loader wire contract (NVS)",
+            "8.16.4 The loader wire contract (NVS)",
             "index.html#autotoc_md89",
             null
           ],
           [
-            "8.15.5 Where the loader gets an image: the source ladder",
+            "8.16.5 Where the loader gets an image: the source ladder",
             "index.html#ota-ladder",
             null
           ],
           [
-            "8.15.6 The status lamp",
+            "8.16.6 The status lamp",
             "index.html#ota-led",
             null
           ],
           [
-            "8.15.7 The boot-confirm / rollback model",
+            "8.16.7 The boot-confirm / rollback model",
             "index.html#autotoc_md90",
             null
           ],
           [
-            "8.15.8 Example",
+            "8.16.8 Example",
             "index.html#autotoc_md91",
             null
           ]
         ]
       ],
       [
-        "8.16 Runtime Tuning",
+        "8.17 Runtime Tuning",
         "index.html#gc-tuning",
         [
           [
-            "8.16.1 Timing and system",
+            "8.17.1 Timing and system",
             "index.html#autotoc_md93",
             [
               [
-                "8.16.1.1 Telling a slow computation from a stopped one",
+                "8.17.1.1 Telling a slow computation from a stopped one",
                 "index.html#autotoc_md94",
                 null
               ]
             ]
           ],
           [
-            "8.16.2 Bounding native recursion depth",
+            "8.17.2 Bounding native recursion depth",
             "index.html#recursion-limit",
             null
           ],
           [
-            "8.16.3 How <span class=\"tt\">equal?</span> handles long, deep and circular data",
+            "8.17.3 How <span class=\"tt\">equal?</span> handles long, deep and circular data",
             "index.html#equal-limit",
             null
           ]
         ]
       ],
       [
-        "8.17 LLIP — LambLisp Interaction Protocol",
+        "8.18 LLIP — LambLisp Interaction Protocol",
         "index.html#llip",
         [
           [
-            "8.17.1 Wire Format",
+            "8.18.1 Wire Format",
             "index.html#autotoc_md95",
             null
           ],
           [
-            "8.17.2 Connection Lifecycle",
+            "8.18.2 Connection Lifecycle",
             "index.html#autotoc_md96",
             null
           ],
           [
-            "8.17.3 Operations",
+            "8.18.3 Operations",
             "index.html#autotoc_md97",
             null
           ],
           [
-            "8.17.4 The eval Operation",
+            "8.18.4 The eval Operation",
             "index.html#autotoc_md98",
             null
           ],
           [
-            "8.17.5 Hot-Reload Without Reboot",
+            "8.18.5 Hot-Reload Without Reboot",
             "index.html#llip-hotreload",
             null
           ],
           [
-            "8.17.6 Client API (<span class=\"tt\">llip-client.scm</span>)",
+            "8.18.6 Client API (<span class=\"tt\">llip-client.scm</span>)",
             "index.html#autotoc_md99",
             null
           ],
           [
-            "8.17.7 Server (<span class=\"tt\">llip-server.scm</span>)",
+            "8.18.7 Server (<span class=\"tt\">llip-server.scm</span>)",
             "index.html#llip-server",
             null
           ],
           [
-            "8.17.8 Transports: TCP/TLS vs Serial",
+            "8.18.8 Transports: TCP/TLS vs Serial",
             "index.html#llip-transports",
             null
           ],
           [
-            "8.17.9 Serial Transport and ARQ (<span class=\"tt\">llip-serial.scm</span>)",
+            "8.18.9 Serial Transport and ARQ (<span class=\"tt\">llip-serial.scm</span>)",
             "index.html#llip-serial",
             [
               [
-                "8.17.9.1 The pull direction",
+                "8.18.9.1 The pull direction",
                 "index.html#autotoc_md100",
                 null
               ]
             ]
           ],
           [
-            "8.17.10 Carrying Binary Payloads",
+            "8.18.10 Carrying Binary Payloads",
             "index.html#llip-binary",
             null
           ],
           [
-            "8.17.11 Device-Initiated Serving (<span class=\"tt\">llip-transport.scm</span>)",
+            "8.18.11 Device-Initiated Serving (<span class=\"tt\">llip-transport.scm</span>)",
             "index.html#llip-device-serve",
             null
           ],
           [
-            "8.17.12 Command-Line Client: <span class=\"tt\">tools/llip</span>",
+            "8.18.12 Command-Line Client: <span class=\"tt\">tools/llip</span>",
             "index.html#llip-cli",
             null
           ],
           [
-            "8.17.13 HTTP / LLM Layer (<span class=\"tt\">llip-http.scm</span>)",
+            "8.18.13 HTTP / LLM Layer (<span class=\"tt\">llip-http.scm</span>)",
             "index.html#llip-http",
             null
           ],
           [
-            "8.17.14 AI Orchestration and the Robot Stack",
+            "8.18.14 AI Orchestration and the Robot Stack",
             "index.html#llip-robot",
             null
           ],
           [
-            "8.17.15 Security",
+            "8.18.15 Security",
             "index.html#llip-security",
             null
           ],
           [
-            "8.17.16 Limits",
+            "8.18.16 Limits",
             "index.html#llip-limits",
             null
           ],
           [
-            "8.17.17 Role in the Supervisory Architecture",
+            "8.18.17 Role in the Supervisory Architecture",
             "index.html#autotoc_md101",
             null
           ],
           [
-            "8.17.18 Worked Example: Supervisory Control of the Freenove 4WD Car",
+            "8.18.18 Worked Example: Supervisory Control of the Freenove 4WD Car",
             "index.html#autotoc_md102",
             null
           ],
           [
-            "8.17.19 Digital Twin",
+            "8.18.19 Digital Twin",
             "index.html#autotoc_md103",
             null
           ],
           [
-            "8.17.20 Unified Distributed Environment",
+            "8.18.20 Unified Distributed Environment",
             "index.html#autotoc_md104",
             null
           ]
         ]
       ],
       [
-        "8.18 ROS 2",
+        "8.19 ROS 2",
         "index.html#ros2",
         [
           [
-            "8.18.1 What you need",
+            "8.19.1 What you need",
             "index.html#autotoc_md105",
             null
           ],
           [
-            "8.18.2 A talker and a listener",
+            "8.19.2 A talker and a listener",
             "index.html#autotoc_md106",
             null
           ],
           [
-            "8.18.3 Messages",
+            "8.19.3 Messages",
             "index.html#autotoc_md107",
             null
           ],
           [
-            "8.18.4 Spinning and callbacks",
+            "8.19.4 Spinning and callbacks",
             "index.html#autotoc_md108",
             null
           ],
           [
-            "8.18.5 Quality of service",
+            "8.19.5 Quality of service",
             "index.html#autotoc_md109",
             null
           ],
           [
-            "8.18.6 Services",
+            "8.19.6 Services",
             "index.html#autotoc_md110",
             null
           ],
           [
-            "8.18.7 Parameters",
+            "8.19.7 Parameters",
             "index.html#autotoc_md111",
             null
           ],
           [
-            "8.18.8 Inspecting the graph",
+            "8.19.8 Inspecting the graph",
             "index.html#autotoc_md112",
             null
           ],
           [
-            "8.18.9 Lifetime",
+            "8.19.9 Lifetime",
             "index.html#autotoc_md113",
             null
           ],
           [
-            "8.18.10 A board's data on ROS: the LLIP bridge",
+            "8.19.10 A board's data on ROS: the LLIP bridge",
             "index.html#autotoc_md114",
             null
           ]
         ]
       ],
       [
-        "8.19 LCD1602 Display",
+        "8.20 LCD1602 Display",
         "index.html#autotoc_md115",
         null
       ],
       [
-        "8.20 Ultrasonic Sonar (HC-SR04)",
+        "8.21 Ultrasonic Sonar (HC-SR04)",
         "index.html#ultrasonic-sonar-hc-sr04",
         null
       ],
       [
-        "8.21 PCA9685 PWM Controller",
+        "8.22 PCA9685 PWM Controller",
         "index.html#autotoc_md116",
         null
       ],
       [
-        "8.22 WS2812 Addressable LED Strip (NeoPixel)",
+        "8.23 WS2812 Addressable LED Strip (NeoPixel)",
         "index.html#autotoc_md117",
         null
       ],
       [
-        "8.23 SPI Bus",
+        "8.24 SPI Bus",
         "index.html#spi",
         null
       ],
       [
-        "8.24 OneWire (1-Wire Bus)",
+        "8.25 OneWire (1-Wire Bus)",
         "index.html#onewire",
         null
       ],
       [
-        "8.25 Freenove 4WD Car Kit — Peripheral Summary",
+        "8.26 Freenove 4WD Car Kit — Peripheral Summary",
         "index.html#fwd-peripherals",
         null
       ],
       [
-        "8.26 Camera and On-Board Display (esp32-s3-eye-n8r8)",
+        "8.27 Camera and On-Board Display (esp32-s3-eye-n8r8)",
         "index.html#camera",
         [
           [
-            "8.26.1 Camera / LCD primitives (C++)",
+            "8.27.1 Camera / LCD primitives (C++)",
             "index.html#autotoc_md118",
             null
           ],
           [
-            "8.26.2 eye-cam.scm live-preview layer",
+            "8.27.2 eye-cam.scm live-preview layer",
             "index.html#autotoc_md119",
             null
           ]
         ]
       ],
       [
-        "8.27 SD Card",
+        "8.28 SD Card",
         "index.html#sd-card",
         null
       ],
       [
-        "8.28 LVGL Graphics (esp32s3-aitrip-480x480)",
+        "8.29 LVGL Graphics (esp32s3-aitrip-480x480)",
         "index.html#lvgl",
         [
           [
-            "8.28.1 Core",
+            "8.29.1 Core",
             "index.html#autotoc_md120",
             null
           ],
           [
-            "8.28.2 Widget primitives",
+            "8.29.2 Widget primitives",
             "index.html#autotoc_md121",
             null
           ],
           [
-            "8.28.3 Image surface",
+            "8.29.3 Image surface",
             "index.html#autotoc_md122",
             null
           ],
           [
-            "8.28.4 Readback probes",
+            "8.29.4 Readback probes",
             "index.html#autotoc_md123",
             null
           ]
         ]
       ],
       [
-        "8.29 Vision Inference (TensorRT, Jetson)",
+        "8.30 Vision Inference (TensorRT, Jetson)",
         "index.html#tensorrt",
         null
       ],
       [
-        "8.30 Bundled Scheme Libraries",
+        "8.31 Bundled Scheme Libraries",
         "index.html#scheme-libraries",
         [
           [
-            "8.30.1 Servos and Motors (<span class=\"tt\">PCA9685.scm</span>)",
+            "8.31.1 Servos and Motors (<span class=\"tt\">PCA9685.scm</span>)",
             "index.html#autotoc_md124",
             null
           ],
           [
-            "8.30.2 Addressable LEDs (<span class=\"tt\">WS2812.scm</span>)",
+            "8.31.2 Addressable LEDs (<span class=\"tt\">WS2812.scm</span>)",
             "index.html#autotoc_md125",
             null
           ],
           [
-            "8.30.3 LED Ring Service (<span class=\"tt\">Leds.scm</span>)",
+            "8.31.3 LED Ring Service (<span class=\"tt\">Leds.scm</span>)",
             "index.html#autotoc_md126",
             null
           ],
           [
-            "8.30.4 Buzzer (<span class=\"tt\">Buzzer.scm</span>)",
+            "8.31.4 Buzzer (<span class=\"tt\">Buzzer.scm</span>)",
             "index.html#autotoc_md127",
             null
           ],
           [
-            "8.30.5 Timers (<span class=\"tt\">Timers.scm</span>)",
+            "8.31.5 Timers (<span class=\"tt\">Timers.scm</span>)",
             "index.html#autotoc_md128",
             null
           ],
           [
-            "8.30.6 I2C GPIO Expander (<span class=\"tt\">PCF8574.scm</span>)",
+            "8.31.6 I2C GPIO Expander (<span class=\"tt\">PCF8574.scm</span>)",
             "index.html#autotoc_md129",
             null
           ],
           [
-            "8.30.7 Light Sensor (<span class=\"tt\">LightSensor.scm</span>)",
+            "8.31.7 Light Sensor (<span class=\"tt\">LightSensor.scm</span>)",
             "index.html#autotoc_md130",
             null
           ],
           [
-            "8.30.8 I2C Bus Utilities (<span class=\"tt\">I2C.scm</span>)",
+            "8.31.8 I2C Bus Utilities (<span class=\"tt\">I2C.scm</span>)",
             "index.html#autotoc_md131",
             null
           ],
           [
-            "8.30.9 Sonar Convenience Wrappers (<span class=\"tt\">Sonar.scm</span>)",
+            "8.31.9 Sonar Convenience Wrappers (<span class=\"tt\">Sonar.scm</span>)",
             "index.html#autotoc_md132",
             null
           ]
         ]
       ],
       [
-        "8.31 Behaviors: Cooperative Scheduling",
+        "8.32 Behaviors: Cooperative Scheduling",
         "index.html#behaviors",
         [
           [
-            "8.31.1 Task Constructors",
+            "8.32.1 Task Constructors",
             "index.html#autotoc_md133",
             null
           ],
           [
-            "8.31.2 The Queue",
+            "8.32.2 The Queue",
             "index.html#autotoc_md134",
             null
           ]
         ]
       ],
       [
-        "8.32 ESP32 System",
+        "8.33 ESP32 System",
         "index.html#autotoc_md135",
         null
       ],
       [
-        "8.33 LambLisp Modbus Interface",
+        "8.34 LambLisp Modbus Interface",
         "index.html#modbus",
         [
           [
-            "8.33.1 1. Overview",
+            "8.34.1 1. Overview",
             "index.html#modbus-overview",
             null
           ],
           [
-            "8.33.2 2. LambLisp as Modbus Controller",
+            "8.34.2 2. LambLisp as Modbus Controller",
             "index.html#modbus-controller",
             [
               [
-                "8.33.2.1 2.1 Connecting",
+                "8.34.2.1 2.1 Connecting",
                 "index.html#modbus-controller-connect",
                 null
               ],
               [
-                "8.33.2.2 2.2 The Non-Blocking Request/Poll Model",
+                "8.34.2.2 2.2 The Non-Blocking Request/Poll Model",
                 "index.html#modbus-poll-model",
                 null
               ],
               [
-                "8.33.2.3 2.3 Function Codes",
+                "8.34.2.3 2.3 Function Codes",
                 "index.html#modbus-function-codes",
                 null
               ],
               [
-                "8.33.2.4 2.4 Float32 Helpers",
+                "8.34.2.4 2.4 Float32 Helpers",
                 "index.html#modbus-float32",
                 null
               ],
               [
-                "8.33.2.5 2.5 Error Handling",
+                "8.34.2.5 2.5 Error Handling",
                 "index.html#modbus-errors",
                 null
               ]
             ]
           ],
           [
-            "8.33.3 3. LambLisp as Modbus Peripheral",
+            "8.34.3 3. LambLisp as Modbus Peripheral",
             "index.html#modbus-peripheral",
             [
               [
-                "8.33.3.1 3.1 Opening a Peripheral",
+                "8.34.3.1 3.1 Opening a Peripheral",
                 "index.html#modbus-peripheral-open",
                 null
               ],
               [
-                "8.33.3.2 3.2 The Four Register Tables",
+                "8.34.3.2 3.2 The Four Register Tables",
                 "index.html#modbus-register-tables",
                 null
               ],
               [
-                "8.33.3.3 3.3 Register Accessors",
+                "8.34.3.3 3.3 Register Accessors",
                 "index.html#modbus-register-accessors",
                 null
               ],
               [
-                "8.33.3.4 3.4 The Serve Loop",
+                "8.34.3.4 3.4 The Serve Loop",
                 "index.html#modbus-serve-loop",
                 null
               ],
               [
-                "8.33.3.5 3.5 Write Callbacks",
+                "8.34.3.5 3.5 Write Callbacks",
                 "index.html#modbus-write-callbacks",
                 null
               ]
             ]
           ],
           [
-            "8.33.4 4. Platform Notes",
+            "8.34.4 4. Platform Notes",
             "index.html#modbus-platform",
             [
               [
-                "8.33.4.1 4.1 Linux (x86_64 and aarch64)",
+                "8.34.4.1 4.1 Linux (x86_64 and aarch64)",
                 "index.html#modbus-linux",
                 null
               ],
               [
-                "8.33.4.2 4.2 ESP32-S3",
+                "8.34.4.2 4.2 ESP32-S3",
                 "index.html#modbus-esp32",
                 null
               ],
               [
-                "8.33.4.3 4.3 Build Flag Summary",
+                "8.34.4.3 4.3 Build Flag Summary",
                 "index.html#modbus-build-flags",
                 null
               ]
             ]
           ],
           [
-            "8.33.5 5. Quick Reference",
+            "8.34.5 5. Quick Reference",
             "index.html#modbus-quickref",
             [
               [
-                "8.33.5.1 Controller Functions",
+                "8.34.5.1 Controller Functions",
                 "index.html#autotoc_md136",
                 null
               ],
               [
-                "8.33.5.2 Controller Function Codes (symbols for <span class=\"tt\">modbus-request</span>)",
+                "8.34.5.2 Controller Function Codes (symbols for <span class=\"tt\">modbus-request</span>)",
                 "index.html#autotoc_md137",
                 null
               ],
               [
-                "8.33.5.3 Peripheral Functions",
+                "8.34.5.3 Peripheral Functions",
                 "index.html#autotoc_md138",
                 null
               ]
@@ -1421,113 +1426,113 @@ var index =
         ]
       ],
       [
-        "8.34 LambLisp PROFIBUS and PROFINET Interface",
+        "8.35 LambLisp PROFIBUS and PROFINET Interface",
         "index.html#fieldbus",
         [
           [
-            "8.34.1 1. What You Get",
+            "8.35.1 1. What You Get",
             "index.html#fieldbus-what-you-get",
             null
           ],
           [
-            "8.34.2 2. PROFIBUS DP as a Master",
+            "8.35.2 2. PROFIBUS DP as a Master",
             "index.html#profibus-master",
             [
               [
-                "8.34.2.1 2.1 Opening the Bus",
+                "8.35.2.1 2.1 Opening the Bus",
                 "index.html#profibus-open",
                 null
               ],
               [
-                "8.34.2.2 2.2 Declaring Slaves",
+                "8.35.2.2 2.2 Declaring Slaves",
                 "index.html#profibus-add-slave",
                 null
               ],
               [
-                "8.34.2.3 2.3 The Service Loop",
+                "8.35.2.3 2.3 The Service Loop",
                 "index.html#profibus-loop",
                 null
               ],
               [
-                "8.34.2.4 2.4 Events, Not Exceptions",
+                "8.35.2.4 2.4 Events, Not Exceptions",
                 "index.html#profibus-events",
                 null
               ],
               [
-                "8.34.2.5 2.5 Diagnostics and Global Control",
+                "8.35.2.5 2.5 Diagnostics and Global Control",
                 "index.html#profibus-diag",
                 null
               ]
             ]
           ],
           [
-            "8.34.3 3. PROFIBUS DP as a Slave",
+            "8.35.3 3. PROFIBUS DP as a Slave",
             "index.html#profibus-slave",
             [
               [
-                "8.34.3.1 The baud ceiling, and why it exists",
+                "8.35.3.1 The baud ceiling, and why it exists",
                 "index.html#profibus-baud-ceiling",
                 null
               ]
             ]
           ],
           [
-            "8.34.4 4. RS-485 Wiring",
+            "8.35.4 4. RS-485 Wiring",
             "index.html#profibus-wiring",
             null
           ],
           [
-            "8.34.5 5. PROFINET",
+            "8.35.5 5. PROFINET",
             "index.html#profinet",
             [
               [
-                "8.34.5.1 5.1 Building the daemon",
+                "8.35.5.1 5.1 Building the daemon",
                 "index.html#profinet-two-processes",
                 null
               ],
               [
-                "8.34.5.2 5.2 The API",
+                "8.35.5.2 5.2 The API",
                 "index.html#profinet-api",
                 null
               ],
               [
-                "8.34.5.3 5.3 Device model",
+                "8.35.5.3 5.3 Device model",
                 "index.html#profinet-device-model",
                 null
               ]
             ]
           ],
           [
-            "8.34.6 6. Certification and Naming",
+            "8.35.6 6. Certification and Naming",
             "index.html#fieldbus-certification",
             null
           ],
           [
-            "8.34.7 7. Build Flags",
+            "8.35.7 7. Build Flags",
             "index.html#fieldbus-build-flags",
             null
           ],
           [
-            "8.34.8 8. Quick Reference",
+            "8.35.8 8. Quick Reference",
             "index.html#fieldbus-quickref",
             [
               [
-                "8.34.8.1 PROFIBUS DP master",
+                "8.35.8.1 PROFIBUS DP master",
                 "index.html#autotoc_md139",
                 null
               ],
               [
-                "8.34.8.2 PROFIBUS DP slave",
+                "8.35.8.2 PROFIBUS DP slave",
                 "index.html#autotoc_md140",
                 null
               ],
               [
-                "8.34.8.3 PROFINET IO-Device",
+                "8.35.8.3 PROFINET IO-Device",
                 "index.html#autotoc_md141",
                 null
               ],
               [
-                "8.34.8.4 Error tags",
+                "8.35.8.4 Error tags",
                 "index.html#autotoc_md142",
                 null
               ]
@@ -1536,62 +1541,62 @@ var index =
         ]
       ],
       [
-        "8.35 LambLisp BACnet/IP Interface",
+        "8.36 LambLisp BACnet/IP Interface",
         "index.html#bacnet",
         [
           [
-            "8.35.1 1. Overview and conformance",
+            "8.36.1 1. Overview and conformance",
             "index.html#bacnet-overview",
             null
           ],
           [
-            "8.35.2 2. Sessions and discovery",
+            "8.36.2 2. Sessions and discovery",
             "index.html#bacnet-discovery",
             null
           ],
           [
-            "8.35.3 3. Reading and writing properties",
+            "8.36.3 3. Reading and writing properties",
             "index.html#bacnet-properties",
             null
           ],
           [
-            "8.35.4 4. Answering as a Device object",
+            "8.36.4 4. Answering as a Device object",
             "index.html#bacnet-device",
             null
           ],
           [
-            "8.35.5 5. Requirements and limits",
+            "8.36.5 5. Requirements and limits",
             "index.html#bacnet-limits",
             null
           ]
         ]
       ],
       [
-        "8.36 Bundled Demos",
+        "8.37 Bundled Demos",
         "index.html#demos",
         [
           [
-            "8.36.1 Supervisory Control (<span class=\"tt\">demo-supervisor.scm</span>)",
+            "8.37.1 Supervisory Control (<span class=\"tt\">demo-supervisor.scm</span>)",
             "index.html#autotoc_md143",
             null
           ],
           [
-            "8.36.2 Eval Sandbox (<span class=\"tt\">demo-sandbox.scm</span>)",
+            "8.37.2 Eval Sandbox (<span class=\"tt\">demo-sandbox.scm</span>)",
             "index.html#autotoc_md144",
             null
           ],
           [
-            "8.36.3 Telemetry &amp; Floor Mapping (<span class=\"tt\">demo-telemetry.scm</span>)",
+            "8.37.3 Telemetry &amp; Floor Mapping (<span class=\"tt\">demo-telemetry.scm</span>)",
             "index.html#autotoc_md145",
             null
           ],
           [
-            "8.36.4 Musical Notes (<span class=\"tt\">Music.scm</span>)",
+            "8.37.4 Musical Notes (<span class=\"tt\">Music.scm</span>)",
             "index.html#autotoc_md146",
             null
           ],
           [
-            "8.36.5 Personality (<span class=\"tt\">Personality.scm</span>)",
+            "8.37.5 Personality (<span class=\"tt\">Personality.scm</span>)",
             "index.html#autotoc_md147",
             null
           ]
