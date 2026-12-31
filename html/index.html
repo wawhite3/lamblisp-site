@@ -3234,7 +3234,15 @@ Bytecode Virtual Machine</h2>
 <td class="markdownTableBodyNone"><span class="tt">bytecode-disasm</span>  </td><td class="markdownTableBodyNone">Returns a list describing the bytecode instruction sequence of a compiled procedure; intended for debugging.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">compile-environment!</span>  </td><td class="markdownTableBodyNone">Walks an environment dictionary and compiles every <span class="tt">lambda</span>/<span class="tt">nlambda</span> binding to bytecode in place.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">procedure-&gt;bytecode!</span>  </td><td class="markdownTableBodyNone">Takes a <em>name</em>, compiles the procedure bound to it to bytecode and rebinds the name. Returns <span class="tt">#t</span> if the binding holds bytecode afterwards.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">procedure-&gt;native-transitive!</span>  </td><td class="markdownTableBodyNone">Takes a <em>name</em>, compiles that procedure and every global it calls to bytecode and then to native code, and rebinds each name. Returns <span class="tt">#t</span> if the binding is native afterwards.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">compile-at-load!</span>  </td><td class="markdownTableBodyNone">Takes a <em>name</em> and compiles it now to the best tier the build has: native where there is a native compiler, otherwise bytecode. Use it for a procedure that a closure captures while a file loads, before the startup compile pass runs.  </td></tr>
 </table>
+<p>At startup, after the library has loaded, <em>LambLisp</em> compiles every procedure in the interaction environment to bytecode. Bytecode lives on the ordinary heap, so this costs nothing scarce. Nothing is compiled to native code unless you ask: which procedures deserve it is a fact about your application (see <a class="el" href="#arch-ncg" title="Native Code Generator (NCG)">NCG</a>). Procedures you define after startup stay interpreted until you compile them.</p>
+<p>The three <span class="tt">!</span> forms above are macros from the startup library, so they work on a local binding as well as a global one. The same library defines <span class="tt">compile-environment</span> <em>without</em> the <span class="tt">!</span>: an older Scheme-level pass over an environment. Use the <span class="tt">!</span> form, which is the C++ one.</p>
 <h2 class="doxsection"><a class="anchor" id="arch-ncg"></a>
 Native Code Generator (NCG)</h2>
 <table class="markdownTable">
@@ -3254,13 +3262,18 @@ Native Code Generator (NCG)</h2>
 <td class="markdownTableBodyNone"><span class="tt">ncg-where</span>  </td><td class="markdownTableBodyNone">Names the memory tier holding a procedure's native code, as <span class="tt">ncg-exec-pool-tiers</span> names it.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">ncg-exec-pool-tiers</span>  </td><td class="markdownTableBodyNone">Lists each native-code tier on this build as <span class="tt">(name used size)</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">compile-low-latency!</span>  </td><td class="markdownTableBodyNone">Compiles one bytecode procedure into the small fast pool described below. Returns <span class="tt">#t</span> if it landed there; if the pool is full or absent the code goes to the ordinary tier and the answer is <span class="tt">#f</span>.  </td></tr>
 </table>
-<p>Native code does not live on the GC heap, and it is <b>never reclaimed</b>: when a procedure's cell is swept its native code is abandoned rather than freed, so the space used only rises for the life of the boot. On an ESP32, native code goes first into a small pool of fast internal RAM. On an ESP32-S3 that pool is 32 KB, and a native procedure averages about 1,659 bytes, so the fast pool holds roughly twenty procedures. On an ESP32-S3 or ESP32-C5 with PSRAM, code that does not fit goes on into PSRAM, which holds megabytes but runs from behind the cache, more slowly. The classic ESP32 has no executable PSRAM: once its pool is full, a procedure stays bytecode.</p>
-<p>So on a microcontroller the order of compilation decides what runs fast. <span class="tt">ncg-compile-environment!</span> fills the fast pool in whatever order the environment hash-walk happens to reach, which on a measured run bought <span class="tt">WS2812.setAll</span>, <span class="tt">Buzzer.click</span> and <span class="tt">Sonar.start</span> — none of them on a hot path. Compile the procedures that matter first, by name, with <span class="tt">ncg-compile-transitive!</span>, and check where they landed with <span class="tt">ncg-where</span>.</p>
-<div class="image" id="fig-31">
-<object type="image/svg+xml" data="LambLisp_ExecPoolBudget.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 31: The native-code pool is a fixed budget</div></div>
- <h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<p>Native code does not live on the GC heap. Where it does live depends on the part:</p>
+<ul>
+<li><b>ESP32-S3 and ESP32-C5 with PSRAM:</b> ordinary native code goes into PSRAM, on demand. There are megabytes of it, so compiling every procedure is affordable, but it runs from behind the cache.</li>
+<li><b>Classic ESP32:</b> ordinary native code goes into internal SRAM, which is fast but shared with everything else on the part. A whole-environment pass stops before internal RAM runs out, and the procedures it does not reach stay bytecode.</li>
+<li><b>A small fast pool of internal RAM</b> (32 KB on an ESP32) is entered only by <span class="tt">compile-low-latency!</span>. It is claimed on first use and <b>never reclaimed</b>: code placed there stays for the life of the boot. A native procedure averages about 1,659 bytes, so the pool holds roughly twenty. Give it only the procedures with a latency deadline. On the classic ESP32 the pool and the ordinary tier are the same kind of memory, so pinning buys nothing there.</li>
+</ul>
+<p>Ordinary native code is freed when its procedure is discarded. <span class="tt">(ncg-exec-pool-tiers)</span> reports each tier's use, and <span class="tt">(ncg-where proc)</span> says which tier holds a procedure.</p>
+<p>The plain forms (<span class="tt">ncg-compile</span>, <span class="tt">compile-low-latency!</span>, <span class="tt">procedure-&gt;bytecode</span>) take a procedure and return a new one; they do not change the binding you passed. Keep the result, as in <span class="tt">(set! f (ncg-compile f))</span>, or use a form that takes a name and rebinds it: <span class="tt">ncg-compile-transitive!</span> here, or <span class="tt">procedure-&gt;bytecode!</span> and <span class="tt">procedure-&gt;native-transitive!</span> (see <a class="el" href="#arch-bc" title="Bytecode Virtual Machine">Bytecode Virtual Machine</a>). Discarding the result is silent: the call succeeds and <span class="tt">f</span> goes on running at its old tier.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Diagnostics and Development Tools</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3501,9 +3514,9 @@ WiFi Access Point (softAP)</h3>
 UDP Datagrams</h2>
 <p>TCP and TLS give you a stream; some protocols need a datagram. <span class="tt">open-udp-port</span> binds a UDP socket and presents it as an ordinary port, so <span class="tt">close-port</span> closes it and the collector reclaims it if you drop the reference.</p>
 <p>It is deliberately <b>not</b> an <span class="tt">input-port?</span>, and <span class="tt">read-u8</span> on it will not work. A datagram is not a byte stream: reading one as a stream loses the message boundary, and the boundary is usually the part that matters. Use <span class="tt">udp-recv</span>, which returns one datagram at a time.</p>
-<div class="image" id="fig-32">
+<div class="image" id="fig-31">
 <object type="image/svg+xml" data="LambLisp_DatagramVsStream.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 32: A stream keeps the bytes and loses the boundaries</div></div>
+<div class="caption">Figure 31: A stream keeps the bytes and loses the boundaries</div></div>
  <p>The empty message in that figure is the case worth dwelling on. Sent over TCP it contributes no bytes at all and disappears without trace; received over UDP it is a real datagram of length zero. That is why <span class="tt">udp-recv</span> answers <span class="tt">#f</span> for a timeout rather than an empty bytevector — the two are different events, and a receiver that cannot tell them apart will either treat silence as a message or spin forever waiting for one it already had.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -3888,9 +3901,9 @@ Wire Format</h3>
 <p>Every message — request or response — is a single S-expression in <span class="tt">write</span> format followed by a newline. The server reads one line per message using LambLisp's <span class="tt">read</span> procedure, so strings, symbols, numbers, lists, and booleans all round-trip correctly without escaping or framing overhead. There is no length prefix, no binary encoding, and no session multiplexing — one request at a time per connection.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Connection Lifecycle</h3>
-<div class="image" id="fig-33">
+<div class="image" id="fig-32">
 <object type="image/svg+xml" data="LambLisp_LLIPLifecycle.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 33: LLIP Connection Lifecycle</div></div>
+<div class="caption">Figure 32: LLIP Connection Lifecycle</div></div>
     <p>A session has three phases, and the first is fixed:</p>
 <div class="fragment"><div class="line">server -&gt; client   (hello &quot;llip/1.0&quot;)</div>
 <div class="line">client -&gt; server   (auth &quot;secret-token&quot;)</div>
@@ -3956,9 +3969,9 @@ The eval Operation</h3>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="llip-hotreload"></a>
 Hot-Reload Without Reboot</h3>
 <p>The three operations above compose into the deployment story that motivates the protocol: edit a file on the development host, <span class="tt">(write)</span> it to the device, <span class="tt">(load)</span> it, and the new definitions replace the old ones in the interaction environment. Nothing reboots, nothing is reflashed, and the control loop never stops running.</p>
-<div class="image" id="fig-34">
+<div class="image" id="fig-33">
 <object type="image/svg+xml" data="LambLisp_HotReload.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 34: Hot-Reload: Live Update Without Reboot</div></div>
+<div class="caption">Figure 33: Hot-Reload: Live Update Without Reboot</div></div>
  <p>The green band is the point of the figure. The control loop is servicing sensors and actuators for the whole exchange; the <span class="tt">write</span> and <span class="tt">load</span> round-trips complete in the slack between loop iterations, so a running machine changes behavior without a control gap. <span class="tt">load</span> returns the value of the last expression in the file, so the reply carries a result the client can check rather than a bare acknowledgement.</p>
 <p>Paths must be absolute — the server rejects any path that does not begin with <span class="tt">/</span>, or that contains <span class="tt">..</span>, before it touches the filesystem.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
@@ -4377,9 +4390,9 @@ Digital Twin</h3>
 <div class="line">                               (snap &#39;sonar))))</div>
 <div class="line">            (reverse telemetry-log)))</div>
 </div><!-- fragment --><p>The twin runs entirely in Scheme on the edge machine; the on-board code requires no changes.</p>
-<div class="image" id="fig-35">
+<div class="image" id="fig-34">
 <object type="image/svg+xml" data="LambLisp_DigitalTwin.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 35: LambLisp Digital Twin</div></div>
+<div class="caption">Figure 34: LambLisp Digital Twin</div></div>
  <h3 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Unified Distributed Environment</h3>
 <p>When a supervisory controller manages hardware on multiple nodes — an ESP32 running sensors and actuators, a Jetson running a GPU inference engine, a Linux host running vision — the application logic should not have to know which function lives where. <span class="tt">llip-make-remote</span> projects a named procedure from a remote node into the local Scheme namespace. The result is an ordinary procedure: calling it sends the arguments over LLIP and returns the result. The distribution is invisible to the rest of the program.</p>
@@ -4410,9 +4423,9 @@ Unified Distributed Environment</h3>
 <div class="line">    (robot-move! (assq &#39;direction action))         ; ESP32 actuator</div>
 <div class="line">    (perception-action-loop)))</div>
 </div><!-- fragment --><p>Moving a binding to a different node requires changing exactly one <span class="tt">llip-make-remote</span> call at setup; the loop body is unchanged. Adding a new node — say a second camera on a Raspberry Pi — is adding new bindings at setup.</p>
-<div class="image" id="fig-36">
+<div class="image" id="fig-35">
 <object type="image/svg+xml" data="LambLisp_UnifiedEnv.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 36: Unified Distributed Environment</div></div>
+<div class="caption">Figure 35: Unified Distributed Environment</div></div>
  <h2 class="doxsection"><a class="anchor" id="ros2"></a>
 ROS 2</h2>
 <p>A LambLisp program on Linux can be an ordinary ROS 2 node: it publishes and subscribes to topics, calls and offers services, serves parameters, and appears to <span class="tt">ros2 node list</span>, <span class="tt">ros2 topic echo</span>, <span class="tt">rviz</span> and every other ROS tool like any node written in Python or C++. A LambLisp <b>board</b> can put its data on ROS topics through a Linux node, over LLIP, with no ROS software on the board.</p>
@@ -4508,9 +4521,9 @@ A board's data on ROS: the LLIP bridge</h3>
 <div class="line">          (list &#39;in  &quot;/robot1/cmd_vel&quot; &quot;geometry_msgs/msg/Twist&quot;</div>
 <div class="line">                (lambda (m) (list &#39;drive! (ros-ref m &#39;linear &#39;x) (ros-ref m &#39;angular &#39;z)))))))</div>
 </div><!-- fragment --><p>An <span class="tt">out</span> entry evaluates an expression <b>on the board</b> every period and publishes the result; an <span class="tt">in</span> entry turns each message into an expression evaluated on the board. The board needs only its LLIP server. While the board is unreachable nothing is published &ndash; a stale reading is worse than none &ndash; and messages for the board are counted as dropped; the loss is reported once and the bridge reconnects by itself. <span class="tt">(ros-bridge-status br)</span> reports the state and the counts, and <span class="tt">(ros-bridge-eval br expr)</span> asks the board anything over the bridge's own connection.</p>
-<div class="image" id="fig-37">
+<div class="image" id="fig-36">
 <object type="image/svg+xml" data="LambLisp_ROSBridge.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 37: A board's data on ROS 2</div></div>
+<div class="caption">Figure 36: A board's data on ROS 2</div></div>
  <h2 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 LCD1602 Display</h2>
 <table class="markdownTable">
@@ -5177,9 +5190,9 @@ ESP32 System</h2>
 <h2 class="doxsection"><a class="anchor" id="modbus"></a>
 LambLisp Modbus Interface</h2>
 <p>LambLisp includes a full Modbus binding for both controller (master) and peripheral (slave) roles over TCP and RTU transports. This chapter covers the API for both roles, platform-specific build requirements, and worked examples for common industrial IoT scenarios.</p>
-<div class="image" id="fig-38">
+<div class="image" id="fig-37">
 <img src="modbus_arch.png" alt="" width="100%"/>
-<div class="caption">Figure 38: Typical Modbus Field Architecture</div></div>
+<div class="caption">Figure 37: Typical Modbus Field Architecture</div></div>
  <p> </p>
 <h3 class="doxsection"><a class="anchor" id="modbus-overview"></a>
 1. Overview</h3>
@@ -5222,9 +5235,9 @@ LambLisp Modbus Interface</h2>
 <h4 class="doxsection"><a class="anchor" id="modbus-poll-model"></a>
 2.2 The Non-Blocking Request/Poll Model</h4>
 <p>Modbus devices — especially RTU peripherals — can take 50–500 ms to respond. On an embedded system running a real-time loop at 10–100 Hz, blocking that entire loop to wait for a sensor response is unacceptable. The LambLisp Modbus binding therefore uses a <b>two-phase model</b>: <span class="tt">modbus-request</span> queues the request and returns immediately; <span class="tt">modbus-poll</span> checks whether the response has arrived.</p>
-<div class="image" id="fig-39">
+<div class="image" id="fig-38">
 <img src="modbus_poll_flow.png" alt="" width="100%"/>
-<div class="caption">Figure 39: Non-blocking request/poll flow</div></div>
+<div class="caption">Figure 38: Non-blocking request/poll flow</div></div>
   <div class="fragment"><div class="line">;; Phase 1: issue request — returns a token immediately, never blocks</div>
 <div class="line">(define tok (modbus-request conn &#39;read-holding 40 2))</div>
 <div class="line"> </div>
@@ -5272,9 +5285,9 @@ LambLisp Modbus Interface</h2>
 <h3 class="doxsection"><a class="anchor" id="modbus-peripheral"></a>
 3. LambLisp as Modbus Peripheral</h3>
 <p>In peripheral mode, LambLisp maintains a register bank that an external controller (SCADA system, HMI panel, or PLC) can read and write using standard Modbus function codes. The Scheme code updates the register bank from sensor readings, and optionally receives callbacks when the controller writes new setpoints or commands.</p>
-<div class="image" id="fig-40">
+<div class="image" id="fig-39">
 <img src="modbus_registers.png" alt="" width="100%"/>
-<div class="caption">Figure 40: Modbus register types</div></div>
+<div class="caption">Figure 39: Modbus register types</div></div>
  <h4 class="doxsection"><a class="anchor" id="modbus-peripheral-open"></a>
 3.1 Opening a Peripheral</h4>
 <div class="fragment"><div class="line">;; TCP peripheral: listen on port 502, present as unit ID 1</div>
@@ -5479,9 +5492,9 @@ Peripheral Functions</h4>
 <h2 class="doxsection"><a class="anchor" id="fieldbus"></a>
 LambLisp PROFIBUS and PROFINET Interface</h2>
 <p>LambLisp implements the two fieldbuses of the Siemens automation world: <b>PROFIBUS DP</b> over RS-485, and <b>PROFINET</b> over Ethernet. This chapter covers both, the API for each role, the build flags, and what you need to build locally.</p>
-<div class="image" id="fig-41">
+<div class="image" id="fig-40">
 <img src="profibus_arch.png" alt="" width="100%"/>
-<div class="caption">Figure 41: PROFIBUS DP: LambLisp as master or as slave</div></div>
+<div class="caption">Figure 40: PROFIBUS DP: LambLisp as master or as slave</div></div>
  <p> </p>
 <h3 class="doxsection"><a class="anchor" id="fieldbus-what-you-get"></a>
 1. What You Get</h3>
@@ -5501,9 +5514,9 @@ LambLisp PROFIBUS and PROFINET Interface</h2>
 <h3 class="doxsection"><a class="anchor" id="profibus-master"></a>
 2. PROFIBUS DP as a Master</h3>
 <p>A DP master polls each slave in turn, exchanging a fixed-size process image every cycle. LambLisp performs the whole handshake for you: a slave must be found, parameterised, configured, checked for diagnostics, and only then does cyclic data exchange begin.</p>
-<div class="image" id="fig-42">
+<div class="image" id="fig-41">
 <img src="profibus_states.png" alt="" width="100%"/>
-<div class="caption">Figure 42: The state machine the master drives, per slave</div></div>
+<div class="caption">Figure 41: The state machine the master drives, per slave</div></div>
  <h4 class="doxsection"><a class="anchor" id="profibus-open"></a>
 2.1 Opening the Bus</h4>
 <div class="fragment"><div class="line">(define bus (profibus-open &quot;/dev/ttyUSB0&quot; 500000))   ; POSIX: a tty path</div>
@@ -5637,9 +5650,9 @@ The baud ceiling, and why it exists</h4>
 <h3 class="doxsection"><a class="anchor" id="profinet"></a>
 5. PROFINET</h3>
 <p>PROFINET is Ethernet-based and needs a full protocol stack: DCP for discovery and commissioning, DCE/RPC for connection establishment, and cyclic real-time frames.</p>
-<div class="image" id="fig-43">
+<div class="image" id="fig-42">
 <img src="profinet_arch.png" alt="" width="100%"/>
-<div class="caption">Figure 43: PROFINET runs as two processes</div></div>
+<div class="caption">Figure 42: PROFINET runs as two processes</div></div>
  <h4 class="doxsection"><a class="anchor" id="profinet-two-processes"></a>
 5.1 Building the daemon</h4>
 <p>The PROFINET stack runs as a separate program, <span class="tt">pnd</span>, and LambLisp talks to it over a local socket. The daemon holds the cyclic deadline, so a garbage collection in your Scheme code cannot make the device miss a bus cycle.</p>
@@ -6100,9 +6113,9 @@ Worked Example: Autonomous Floor Mapping with the Freenove 4WD Car</h2>
 <td class="markdownTableBodyNone"><b>Strategy</b>  </td><td class="markdownTableBodyNone">Cloud LLIP server (Linux)  </td><td class="markdownTableBodyNone">Coverage-path planning; global map storage; mission replay  </td></tr>
 </table>
 <p>The tiers communicate exclusively over LLIP. The car runs as an LLIP server and never initiates a connection; the Jetson connects to the car and to the cloud server.</p>
-<div class="image" id="fig-44">
+<div class="image" id="fig-43">
 <object type="image/svg+xml" data="LambLisp_4WD_Architecture.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 44: Three-Tier Architecture</div></div>
+<div class="caption">Figure 43: Three-Tier Architecture</div></div>
     <p> </p>
 <h3 class="doxsection"><a class="anchor" id="fwd-overview"></a>
 1. Overview</h3>
@@ -6429,9 +6442,9 @@ Worked Example: Autonomous Floor Mapping with the Freenove 4WD Car</h2>
 <p>The cloud server is a Linux process running a LambLisp LLIP server. It provides the boustrophedon planner and the map store. Any number of Jetson supervisors can connect simultaneously; maps from different runs accumulate in a global dict keyed by run name.</p>
 <h4 class="doxsection"><a class="anchor" id="fwd-cloud-planner"></a>
 5.1 Boustrophedon Coverage Planner</h4>
-<div class="image" id="fig-45">
+<div class="image" id="fig-44">
 <object type="image/svg+xml" data="LambLisp_4WD_Boustrophedon.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 45: Boustrophedon Coverage Path</div></div>
+<div class="caption">Figure 44: Boustrophedon Coverage Path</div></div>
     <p>A boustrophedon path covers a rectangular area in parallel horizontal strips, reversing direction at the end of each strip. The planner takes the room outline and strip width and returns a list of <span class="tt">(x y)</span> waypoints.</p>
 <p>For this example the room outline is assumed to be axis-aligned; a full polygon planner would decompose non-convex rooms into monotone cells first.</p>
 <div class="fragment"><div class="line">;;; coverage.scm -- boustrophedon coverage planner (cloud side)</div>
@@ -6502,9 +6515,9 @@ Worked Example: Autonomous Floor Mapping with the Freenove 4WD Car</h2>
 <div class="line">                   (if (= (modulo (+ i 1) cols) 0) &quot;\n&quot; &quot;&quot;)))))))</div>
 </div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="fwd-cloud-bee"></a>
 5.3 Bee Strategy Server</h4>
-<div class="image" id="fig-46">
+<div class="image" id="fig-45">
 <object type="image/svg+xml" data="LambLisp_4WD_BeeStrategy.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 46: Bee Strategy Path</div></div>
+<div class="caption">Figure 45: Bee Strategy Path</div></div>
     <p>The bee strategy server exposes a single function <span class="tt">bee-next-heading</span> that the car calls after every obstacle hit. It receives the car's current heading and the full list of traversed (unblocked) cells, and returns the next heading in degrees.</p>
 <p>Heading selection uses the <b>golden angle</b> (360 / phi^2 = 137.5 degrees) as the base increment. Rotating by the golden angle on each successive call distributes headings evenly around the circle — no direction is revisited until all others have been tried. On top of that a spatial check avoids headings that point back toward already-dense areas of the bee-path, biasing the car toward unexplored territory.</p>
 <div class="fragment"><div class="line">;;; bee-strategy.scm -- heading selection for bee coverage (cloud side)</div>
@@ -7070,9 +7083,9 @@ The Numeric Tower</h3>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
 What the standard asks</h4>
 <p>R7RS asks <b>two independent questions</b> about a number. The first is which of five nested sets it belongs to; the second is whether it is exact. They are not levels of one ladder, and a value of any type can be either exact or inexact.</p>
-<div class="image" id="fig-47">
+<div class="image" id="fig-46">
 <object type="image/svg+xml" data="LambLisp_NumericTower_R7RS.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 47: The R7RS numeric tower</div></div>
+<div class="caption">Figure 46: The R7RS numeric tower</div></div>
     <p><span class="tt">number?</span> and <span class="tt">complex?</span> are the same predicate — every number is a complex number — so the outermost band carries both names. A band predicate asks about the <b>value</b>: <span class="tt">(integer? 2.0)</span> is <span class="tt">#t</span>, because 2.0 denotes an integer, even though 2.0 is inexact.</p>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
 What LambLisp provides</h4>
@@ -7092,9 +7105,9 @@ What LambLisp provides</h4>
 <td class="markdownTableBodyNone">Complex  </td><td class="markdownTableBodyNone"><span class="tt">T_COMPLEX</span>  </td><td class="markdownTableBodyNone"><span class="tt">(real . imaginary)</span>. Each part is an embedded <span class="tt">LL_int32</span> or <span class="tt">LL_float32</span>, or a reference to a boxed <span class="tt">T_INT64</span>/<span class="tt">T_FLOAT64</span>/<span class="tt">T_BIGNUM</span>/<span class="tt">T_RATIONAL</span> — any non-complex number  </td><td class="markdownTableBodyNone">exact iff <b>both</b> parts are  </td></tr>
 </table>
 <p>The pair notation in the Storage column describes <b>storage</b>, not type: a rational and a complex number are <em>atoms</em> to your program. <span class="tt">(pair? 1/2)</span> is <span class="tt">#f</span> and <span class="tt">(car 1/2)</span> is an error — see <a class="el" href="#cell-slots" title="Cell Slots and What the Collector Traverses">Cell Slots and What the Collector Traverses</a>.</p>
-<div class="image" id="fig-48">
+<div class="image" id="fig-47">
 <object type="image/svg+xml" data="LambLisp_NumericTower_LL.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 48: The LambLisp numeric tower, and what it maps onto</div></div>
+<div class="caption">Figure 47: The LambLisp numeric tower, and what it maps onto</div></div>
     <p><b>The two axes do not contain one another, and a complex is on neither.</b> A reduced ratio tops the exact axis; a complex holds two components that are each themselves on one axis or the other, so its exactness is theirs and no arrangement of the seven cell types on a single line is correct. The width predicates <span class="tt">int32?</span>, <span class="tt">int64?</span>, <span class="tt">float32?</span> and <span class="tt">float64?</span> ask which <b>cell</b> holds a value; the R7RS predicates above ask what the <b>value</b> is. Both of these are true of the same number:</p>
 <div class="fragment"><div class="line">(integer? 2.0)   ;; =&gt; #t   -- the value is an integer</div>
 <div class="line">(int32?   2.0)   ;; =&gt; #f   -- the cell is a T_FLOAT32</div>
@@ -8255,9 +8268,9 @@ Input and Output</h3>
 <h3 class="doxsection"><a class="anchor" id="port-blocking"></a>
 How blocking works on a port</h3>
 <p><b>A port can be in three states, and only two of them are what most Scheme code expects.</b> A file either has bytes for you or is at end of file &ndash; those are the two everyone knows. <b>A socket has a third: open, connected, and with nothing in it yet.</b> That third state is not an error and it is not end of file; it means <em>the bytes have not arrived yet</em>. Every rule below follows from keeping those two kinds of "nothing" apart.</p>
-<div class="image" id="fig-49">
+<div class="image" id="fig-48">
 <object type="image/svg+xml" data="LambLisp_PortBlocking.svg" style="pointer-events: none;"></object>
-<div class="caption">Figure 49: How a port read decides what to do</div></div>
+<div class="caption">Figure 48: How a port read decides what to do</div></div>
     <h4 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
 The blocking procedures</h4>
 <p><span class="tt">read-u8</span>, <span class="tt">peek-u8</span>, <span class="tt">read-char</span>, <span class="tt">peek-char</span> and <span class="tt">read-line</span> <b>block</b>, as R7RS requires. On a socket with nothing in it yet they wait until a byte arrives or the peer closes; they never return a "nothing happened" value, because R7RS gives them only two outcomes &ndash; a datum, or the eof object &ndash; and there is no third slot to put it in.</p>
@@ -9039,25 +9052,24 @@ List of Figures</h1>
 <tr><td class="memItemLeft">Figure 28</td><td class="memItemRight"><a href="#fig-28">T_CPP_HEAP cell layout and GC lifecycle</a></td></tr>
 <tr><td class="memItemLeft">Figure 29</td><td class="memItemRight"><a href="#fig-29">Hardware Device Access Patterns</a></td></tr>
 <tr><td class="memItemLeft">Figure 30</td><td class="memItemRight"><a href="#fig-30">Rooting inside a mop3 call</a></td></tr>
-<tr><td class="memItemLeft">Figure 31</td><td class="memItemRight"><a href="#fig-31">The native-code pool is a fixed budget</a></td></tr>
-<tr><td class="memItemLeft">Figure 32</td><td class="memItemRight"><a href="#fig-32">A stream keeps the bytes and loses the boundaries</a></td></tr>
-<tr><td class="memItemLeft">Figure 33</td><td class="memItemRight"><a href="#fig-33">LLIP Connection Lifecycle</a></td></tr>
-<tr><td class="memItemLeft">Figure 34</td><td class="memItemRight"><a href="#fig-34">Hot-Reload: Live Update Without Reboot</a></td></tr>
-<tr><td class="memItemLeft">Figure 35</td><td class="memItemRight"><a href="#fig-35">LambLisp Digital Twin</a></td></tr>
-<tr><td class="memItemLeft">Figure 36</td><td class="memItemRight"><a href="#fig-36">Unified Distributed Environment</a></td></tr>
-<tr><td class="memItemLeft">Figure 37</td><td class="memItemRight"><a href="#fig-37">A board's data on ROS 2</a></td></tr>
-<tr><td class="memItemLeft">Figure 38</td><td class="memItemRight"><a href="#fig-38">Typical Modbus Field Architecture</a></td></tr>
-<tr><td class="memItemLeft">Figure 39</td><td class="memItemRight"><a href="#fig-39">Non-blocking request/poll flow</a></td></tr>
-<tr><td class="memItemLeft">Figure 40</td><td class="memItemRight"><a href="#fig-40">Modbus register types</a></td></tr>
-<tr><td class="memItemLeft">Figure 41</td><td class="memItemRight"><a href="#fig-41">PROFIBUS DP: LambLisp as master or as slave</a></td></tr>
-<tr><td class="memItemLeft">Figure 42</td><td class="memItemRight"><a href="#fig-42">The state machine the master drives, per slave</a></td></tr>
-<tr><td class="memItemLeft">Figure 43</td><td class="memItemRight"><a href="#fig-43">PROFINET runs as two processes</a></td></tr>
-<tr><td class="memItemLeft">Figure 44</td><td class="memItemRight"><a href="#fig-44">Three-Tier Architecture</a></td></tr>
-<tr><td class="memItemLeft">Figure 45</td><td class="memItemRight"><a href="#fig-45">Boustrophedon Coverage Path</a></td></tr>
-<tr><td class="memItemLeft">Figure 46</td><td class="memItemRight"><a href="#fig-46">Bee Strategy Path</a></td></tr>
-<tr><td class="memItemLeft">Figure 47</td><td class="memItemRight"><a href="#fig-47">The R7RS numeric tower</a></td></tr>
-<tr><td class="memItemLeft">Figure 48</td><td class="memItemRight"><a href="#fig-48">The LambLisp numeric tower, and what it maps onto</a></td></tr>
-<tr><td class="memItemLeft">Figure 49</td><td class="memItemRight"><a href="#fig-49">How a port read decides what to do</a></td></tr>
+<tr><td class="memItemLeft">Figure 31</td><td class="memItemRight"><a href="#fig-31">A stream keeps the bytes and loses the boundaries</a></td></tr>
+<tr><td class="memItemLeft">Figure 32</td><td class="memItemRight"><a href="#fig-32">LLIP Connection Lifecycle</a></td></tr>
+<tr><td class="memItemLeft">Figure 33</td><td class="memItemRight"><a href="#fig-33">Hot-Reload: Live Update Without Reboot</a></td></tr>
+<tr><td class="memItemLeft">Figure 34</td><td class="memItemRight"><a href="#fig-34">LambLisp Digital Twin</a></td></tr>
+<tr><td class="memItemLeft">Figure 35</td><td class="memItemRight"><a href="#fig-35">Unified Distributed Environment</a></td></tr>
+<tr><td class="memItemLeft">Figure 36</td><td class="memItemRight"><a href="#fig-36">A board's data on ROS 2</a></td></tr>
+<tr><td class="memItemLeft">Figure 37</td><td class="memItemRight"><a href="#fig-37">Typical Modbus Field Architecture</a></td></tr>
+<tr><td class="memItemLeft">Figure 38</td><td class="memItemRight"><a href="#fig-38">Non-blocking request/poll flow</a></td></tr>
+<tr><td class="memItemLeft">Figure 39</td><td class="memItemRight"><a href="#fig-39">Modbus register types</a></td></tr>
+<tr><td class="memItemLeft">Figure 40</td><td class="memItemRight"><a href="#fig-40">PROFIBUS DP: LambLisp as master or as slave</a></td></tr>
+<tr><td class="memItemLeft">Figure 41</td><td class="memItemRight"><a href="#fig-41">The state machine the master drives, per slave</a></td></tr>
+<tr><td class="memItemLeft">Figure 42</td><td class="memItemRight"><a href="#fig-42">PROFINET runs as two processes</a></td></tr>
+<tr><td class="memItemLeft">Figure 43</td><td class="memItemRight"><a href="#fig-43">Three-Tier Architecture</a></td></tr>
+<tr><td class="memItemLeft">Figure 44</td><td class="memItemRight"><a href="#fig-44">Boustrophedon Coverage Path</a></td></tr>
+<tr><td class="memItemLeft">Figure 45</td><td class="memItemRight"><a href="#fig-45">Bee Strategy Path</a></td></tr>
+<tr><td class="memItemLeft">Figure 46</td><td class="memItemRight"><a href="#fig-46">The R7RS numeric tower</a></td></tr>
+<tr><td class="memItemLeft">Figure 47</td><td class="memItemRight"><a href="#fig-47">The LambLisp numeric tower, and what it maps onto</a></td></tr>
+<tr><td class="memItemLeft">Figure 48</td><td class="memItemRight"><a href="#fig-48">How a port read decides what to do</a></td></tr>
 </table>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
