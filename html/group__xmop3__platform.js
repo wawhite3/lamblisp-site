@@ -36,6 +36,7 @@ var group__xmop3__platform =
     [ "Platform_mop3_max_cell_blocks", "group__xmop3__platform.html#gaa3c400c1ac7341024f18fe78cea652d8", null ],
     [ "Platform_mop3_always_discover", "group__xmop3__platform.html#ga4cc23ff1b3c261ba4043edf45c714cab", null ],
     [ "Platform_mop3_set_always_discover", "group__xmop3__platform.html#ga51272f052abfce5f1e798a33f0843664", null ],
+    [ "Platform_mop3_set_cell_block_size", "group__xmop3__platform.html#gafda8228d8eaf6eea2e9da0e4622e0231", null ],
     [ "Platform_mop3_set_extension_block_size", "group__xmop3__platform.html#gaa23cd1b26854cac87b3c27591aa4c9a1", null ],
     [ "Platform_mop3_expand_to_n_blocks", "group__xmop3__platform.html#ga698d140a29d3d969a215e0398d07e3d9", null ],
     [ "Platform_mop3_sysmem_inuse", "group__xmop3__platform.html#ga4bd865fb2cdf2e0bd2e1051eabedfb00", null ],

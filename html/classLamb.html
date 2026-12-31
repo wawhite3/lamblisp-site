@@ -261,6 +261,7 @@ LL_int32&#160;</td><td class="memItemRight"><b>mem_max_cell_blocks</b> ()</td></
 <tr class="memitem:a3f590a0dd833e6e5e482980fcbd5d9c2" id="r_a3f590a0dd833e6e5e482980fcbd5d9c2"><td class="memItemLeft"><a id="a3f590a0dd833e6e5e482980fcbd5d9c2" name="a3f590a0dd833e6e5e482980fcbd5d9c2"></a>
 void&#160;</td><td class="memItemRight"><b>mem_set_max_cell_blocks</b> (LL_int32 n)</td></tr>
 <tr class="memitem:a770f7e19a9ea43cf20b10c3519756f81" id="r_a770f7e19a9ea43cf20b10c3519756f81"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a770f7e19a9ea43cf20b10c3519756f81">mem_set_always_discover</a> (LL_int32 on)</td></tr>
+<tr class="memitem:a7e064b06dc217b07f72326b1d43ec4bc" id="r_a7e064b06dc217b07f72326b1d43ec4bc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e064b06dc217b07f72326b1d43ec4bc">mem_set_cell_block_size</a> (LL_int32 cells)</td></tr>
 <tr class="memitem:a1b1a022754703116c82f51452a6a0657" id="r_a1b1a022754703116c82f51452a6a0657"><td class="memItemLeft">LL_int32&#160;</td><td class="memItemRight"><a class="el" href="#a1b1a022754703116c82f51452a6a0657">mem_always_discover</a> ()</td></tr>
 <tr class="memitem:a178280e34de8b13250c126e5ffec6b3f" id="r_a178280e34de8b13250c126e5ffec6b3f"><td class="memItemLeft"><a id="a178280e34de8b13250c126e5ffec6b3f" name="a178280e34de8b13250c126e5ffec6b3f"></a>
 LL_int32&#160;</td><td class="memItemRight"><b>mem_gc_budget_ns</b> ()</td></tr>
@@ -591,6 +592,9 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>bignum_normalize</b> (Sexpr_t x, S
 Sexpr_t&#160;</td><td class="memItemRight"><b>bignum_add</b> (Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:aabe19172899ff61d57b6d5f25cd150de" id="r_aabe19172899ff61d57b6d5f25cd150de"><td class="memItemLeft"><a id="aabe19172899ff61d57b6d5f25cd150de" name="aabe19172899ff61d57b6d5f25cd150de"></a>
 Sexpr_t&#160;</td><td class="memItemRight"><b>bignum_sub</b> (Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:a76448d38d8b84fec4c8a6eccac1675bc" id="r_a76448d38d8b84fec4c8a6eccac1675bc"><td class="memItemLeft">Sexpr_t&#160;</td><td class="memItemRight"><a class="el" href="#a76448d38d8b84fec4c8a6eccac1675bc">bignum_add_into</a> (Sexpr_t dst, Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</td></tr>
+<tr class="memitem:af9915de33c7322c47a4b2a6b21c3c454" id="r_af9915de33c7322c47a4b2a6b21c3c454"><td class="memItemLeft"><a id="af9915de33c7322c47a4b2a6b21c3c454" name="af9915de33c7322c47a4b2a6b21c3c454"></a>
+Sexpr_t&#160;</td><td class="memItemRight"><b>bignum_sub_into</b> (Sexpr_t dst, Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:a3722b6a61deffc771731e227857155b7" id="r_a3722b6a61deffc771731e227857155b7"><td class="memItemLeft"><a id="a3722b6a61deffc771731e227857155b7" name="a3722b6a61deffc771731e227857155b7"></a>
 Sexpr_t&#160;</td><td class="memItemRight"><b>bignum_mul</b> (Sexpr_t a, Sexpr_t b, Sexpr_t env_exec)</td></tr>
 <tr class="memitem:a125d72c9af09e88e9a3837524f6b4d51" id="r_a125d72c9af09e88e9a3837524f6b4d51"><td class="memItemLeft"><a id="a125d72c9af09e88e9a3837524f6b4d51" name="a125d72c9af09e88e9a3837524f6b4d51"></a>
@@ -1384,6 +1388,25 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>to_bignum</b> (Sexpr_t x, Sexpr_t 
           <td class="memname">void Lamb::mem_set_always_discover </td>
           <td>(</td>
           <td class="paramtype">LL_int32</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>[P394] </p>
+
+</div>
+</div>
+<a id="a7e064b06dc217b07f72326b1d43ec4bc" name="a7e064b06dc217b07f72326b1d43ec4bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e064b06dc217b07f72326b1d43ec4bc">&#9670;&#160;</a></span>mem_set_cell_block_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Lamb::mem_set_cell_block_size </td>
+          <td>(</td>
+          <td class="paramtype">LL_int32</td>          <td class="paramname"><span class="paramname"><em>cells</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -4902,6 +4925,39 @@ Sexpr_t&#160;</td><td class="memItemRight"><b>to_bignum</b> (Sexpr_t x, Sexpr_t 
 </div><div class="memdoc">
 
 <p>Parse a <span class="tt">#</span>-prefixed constant name (e.g., <span class="tt">"t"</span>, <span class="tt">"f"</span>, <span class="tt">"true"</span>, <span class="tt">"false"</span>) and return the corresponding singleton; returns <span class="tt">OBJ_UNDEF</span> if unrecognized. </p>
+
+</div>
+</div>
+<a id="a76448d38d8b84fec4c8a6eccac1675bc" name="a76448d38d8b84fec4c8a6eccac1675bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76448d38d8b84fec4c8a6eccac1675bc">&#9670;&#160;</a></span>bignum_add_into()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Sexpr_t Lamb::bignum_add_into </td>
+          <td>(</td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sexpr_t</td>          <td class="paramname"><span class="paramname"><em>env_exec</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>[P395] in place into <span class="tt">dst</span> when it holds the result; caller must own <span class="tt">dst</span> </p>
 
 </div>
 </div>

@@ -726,7 +726,7 @@ The Scheme a GPU kernel can use</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Arrays  </td><td class="markdownTableBodyNone">The same four types, and five more in indexed and block kernels. A <span class="tt">uint8</span>, <span class="tt">int16</span> or <span class="tt">uint16</span> element is read as an <span class="tt">int32</span>, and a store keeps the low 8 or 16 bits. A <span class="tt">float16</span> or <span class="tt">bfloat16</span> element is read as a <span class="tt">float32</span>, and a store rounds to the nearest, ties to even; storing <span class="tt">bfloat16</span> needs an <span class="tt">sm_80</span> or later GPU.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Arithmetic  </td><td class="markdownTableBodyNone"><span class="tt">+</span> <span class="tt">-</span> <span class="tt">*</span> <span class="tt">/</span> <span class="tt">abs</span> <span class="tt">min</span> <span class="tt">max</span> <span class="tt">quotient</span> <span class="tt">remainder</span> <span class="tt">modulo</span> (integers only); two-argument <span class="tt">bitwise-and</span> <span class="tt">bitwise-or</span> <span class="tt">bitwise-xor</span> <span class="tt">&amp;</span> <span class="tt">\|</span> <span class="tt">^</span>, and <span class="tt">bitwise-not</span> <span class="tt">~</span>; the shifts <span class="tt">&lt;&lt;</span> and <span class="tt">&gt;&gt;</span> (as on the host: the width is the wider operand's and the count is taken modulo it) and <span class="tt">arithmetic-shift</span> (the width is the value's)  </td></tr>
+<td class="markdownTableBodyNone">Arithmetic  </td><td class="markdownTableBodyNone"><span class="tt">+</span> <span class="tt">-</span> <span class="tt">*</span> <span class="tt">/</span> <span class="tt">abs</span> <span class="tt">min</span> <span class="tt">max</span> <span class="tt">quotient</span> <span class="tt">remainder</span> <span class="tt">modulo</span> (integers only); two-argument <span class="tt">bitwise-and</span> <span class="tt">bitwise-ior</span> <span class="tt">bitwise-xor</span> <span class="tt">&amp;</span> <span class="tt">\|</span> <span class="tt">^</span>, and <span class="tt">bitwise-not</span> <span class="tt">~</span>; the shifts <span class="tt">&lt;&lt;</span> and <span class="tt">&gt;&gt;</span> (as on the host: the width is the wider operand's and the count is taken modulo it) and <span class="tt">arithmetic-shift</span> (the width is the value's)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Comparison  </td><td class="markdownTableBodyNone"><span class="tt">=</span> <span class="tt">&lt;</span> <span class="tt">&lt;=</span> <span class="tt">&gt;</span> <span class="tt">&gt;=</span> with exactly two arguments, <span class="tt">zero?</span> <span class="tt">positive?</span> <span class="tt">negative?</span> <span class="tt">not</span>  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -1867,8 +1867,8 @@ C++ Extension</h4>
 <div class="line">  <span class="keywordflow">return</span> val;                               <span class="comment">//return whatever value the pin was set to</span></div>
 <div class="line">}</div>
 <div class="ttc" id="aclassCell_html_a8396d39e7614055c341d02e3e364713f"><div class="ttname"><a href="classCell.html#a8396d39e7614055c341d02e3e364713f">Cell::mustbe_int32</a></div><div class="ttdeci">LL_int32 mustbe_int32()</div><div class="ttdoc">Return the value of this T_INT32 cell as int32.</div><div class="ttdef"><b>Definition</b> LambLisp.h:718</div></div>
-<div class="ttc" id="aclassLamb_html_a7609ad5f12bf88724d68d022ed975ccd"><div class="ttname"><a href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">Lamb::car</a></div><div class="ttdeci">Sexpr_t car(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the first element (car) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2210</div></div>
-<div class="ttc" id="aclassLamb_html_aa54395aa31abeabc54f2202ef858afc2"><div class="ttname"><a href="classLamb.html#aa54395aa31abeabc54f2202ef858afc2">Lamb::cadr</a></div><div class="ttdeci">Sexpr_t cadr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(l)); returns the second element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1498</div></div>
+<div class="ttc" id="aclassLamb_html_a7609ad5f12bf88724d68d022ed975ccd"><div class="ttname"><a href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">Lamb::car</a></div><div class="ttdeci">Sexpr_t car(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the first element (car) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2214</div></div>
+<div class="ttc" id="aclassLamb_html_aa54395aa31abeabc54f2202ef858afc2"><div class="ttname"><a href="classLamb.html#aa54395aa31abeabc54f2202ef858afc2">Lamb::cadr</a></div><div class="ttdeci">Sexpr_t cadr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(l)); returns the second element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1499</div></div>
 <div class="ttc" id="agroup__xmop3__gpio_html_ga93baf61237ec4075d48226b0337ee7a3"><div class="ttname"><a href="group__xmop3__gpio.html#ga93baf61237ec4075d48226b0337ee7a3">mop3_cio_digitalWrite</a></div><div class="ttdeci">Sexpr_t mop3_cio_digitalWrite(Lamb &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div><div class="ttdef"><b>Definition</b> ll_xmop3_CommonIO.cpp:96</div></div>
 </div><!-- fragment --><p>To use this C++ function from within LambLisp to set pin 38 HIGH and then LOW: </p><div class="fragment"><div class="line">(digitalWrite 38 #t)</div>
 <div class="line">(digitalWrite 38 #f)</div>
@@ -2119,8 +2119,8 @@ Stateless Procedures</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">//Bind the symbol to the function in the top-level interaction environment.</span></div>
 <div class="line">lamb.<a class="code hl_function" href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">dict_bind_bang</a>(lamb.r5_interaction_environment(), sym, proc, env_exec);</div>
-<div class="ttc" id="aclassLamb_html_a429c9c926b2e292696b50184ac34d433"><div class="ttname"><a href="classLamb.html#a429c9c926b2e292696b50184ac34d433">Lamb::mk_symbol</a></div><div class="ttdeci">Sexpr_t mk_symbol(Charst_t str, Sexpr_t env_exec)</div><div class="ttdoc">Intern str in the oblist and return the symbol S-expression. Two calls with identical strings always ...</div><div class="ttdef"><b>Definition</b> LambLisp.h:1912</div></div>
-<div class="ttc" id="aclassLamb_html_a42c54af1afa0102a7c2f65d4eb37ea0e"><div class="ttname"><a href="classLamb.html#a42c54af1afa0102a7c2f65d4eb37ea0e">Lamb::mk_Mop3_procst_t</a></div><div class="ttdeci">Sexpr_t mk_Mop3_procst_t(Mop3st_t f, Sexpr_t env_exec)</div><div class="ttdoc">car=0 (no argv variant)</div><div class="ttdef"><b>Definition</b> LambLisp.h:1983</div></div>
+<div class="ttc" id="aclassLamb_html_a429c9c926b2e292696b50184ac34d433"><div class="ttname"><a href="classLamb.html#a429c9c926b2e292696b50184ac34d433">Lamb::mk_symbol</a></div><div class="ttdeci">Sexpr_t mk_symbol(Charst_t str, Sexpr_t env_exec)</div><div class="ttdoc">Intern str in the oblist and return the symbol S-expression. Two calls with identical strings always ...</div><div class="ttdef"><b>Definition</b> LambLisp.h:1916</div></div>
+<div class="ttc" id="aclassLamb_html_a42c54af1afa0102a7c2f65d4eb37ea0e"><div class="ttname"><a href="classLamb.html#a42c54af1afa0102a7c2f65d4eb37ea0e">Lamb::mk_Mop3_procst_t</a></div><div class="ttdeci">Sexpr_t mk_Mop3_procst_t(Mop3st_t f, Sexpr_t env_exec)</div><div class="ttdoc">car=0 (no argv variant)</div><div class="ttdef"><b>Definition</b> LambLisp.h:1987</div></div>
 <div class="ttc" id="aclassLamb_html_acb296d231e3d05b1edc117a1e67f4638"><div class="ttname"><a href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">Lamb::dict_bind_bang</a></div><div class="ttdeci">void dict_bind_bang(Sexpr_t dict, Sexpr_t key, Sexpr_t value, Sexpr_t env_exec)</div><div class="ttdoc">Modify the target dictionary; value is re-assigned to key wherever first found in chain,...</div></div>
 </div><!-- fragment --><p>As a concrete example, the ESP32-S3 devkit has an onboard LED accessible via the C++ <span class="tt">neopixel</span> function. Its native signature is: </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> neopixel(<span class="keywordtype">int</span> pin, <span class="keywordtype">int</span> red, <span class="keywordtype">int</span> green, <span class="keywordtype">int</span> blue);</div>
 </div><!-- fragment --><p> The <em>mop3</em> wrapper and binding look like this: </p><div class="fragment"><div class="line">Sexpr_t <a class="code hl_function" href="group__xmop3__ws2812.html#ga663e813b73833d32519dd88418a6336c">mop3_neopixelWrite</a>(<a class="code hl_class" href="classLamb.html">Lamb</a> &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div>
@@ -2143,8 +2143,8 @@ Stateless Procedures</h3>
 <div class="line">    lamb-&gt;<a class="code hl_function" href="classLamb.html#acb296d231e3d05b1edc117a1e67f4638">dict_bind_bang</a>(env_target, sym, proc, env_exec);</div>
 <div class="line">});                                                        <span class="comment">// the root is released here</span></div>
 <div class="ttc" id="aclassCell_html_a4f8a1870344410371e5c60692cc11f62"><div class="ttname"><a href="classCell.html#a4f8a1870344410371e5c60692cc11f62">Cell::as_int32</a></div><div class="ttdeci">LL_int32 as_int32() const</div><div class="ttdoc">T_INT32 cell value.</div><div class="ttdef"><b>Definition</b> LambLisp.h:542</div></div>
-<div class="ttc" id="aclassLamb_html_a6eaaa630f6951dc2d48e80bd27537b6d"><div class="ttname"><a href="classLamb.html#a6eaaa630f6951dc2d48e80bd27537b6d">Lamb::cadddr</a></div><div class="ttdeci">Sexpr_t cadddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(cdr(l)))); returns the fourth element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1590</div></div>
-<div class="ttc" id="aclassLamb_html_aec535a6acd9cc83402c55728e722cd69"><div class="ttname"><a href="classLamb.html#aec535a6acd9cc83402c55728e722cd69">Lamb::caddr</a></div><div class="ttdeci">Sexpr_t caddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(l))); returns the third element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1588</div></div>
+<div class="ttc" id="aclassLamb_html_a6eaaa630f6951dc2d48e80bd27537b6d"><div class="ttname"><a href="classLamb.html#a6eaaa630f6951dc2d48e80bd27537b6d">Lamb::cadddr</a></div><div class="ttdeci">Sexpr_t cadddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(cdr(l)))); returns the fourth element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1591</div></div>
+<div class="ttc" id="aclassLamb_html_aec535a6acd9cc83402c55728e722cd69"><div class="ttname"><a href="classLamb.html#aec535a6acd9cc83402c55728e722cd69">Lamb::caddr</a></div><div class="ttdeci">Sexpr_t caddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: car(cdr(cdr(l))); returns the third element of a list.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1589</div></div>
 <div class="ttc" id="agroup__xmop3__ws2812_html_ga663e813b73833d32519dd88418a6336c"><div class="ttname"><a href="group__xmop3__ws2812.html#ga663e813b73833d32519dd88418a6336c">mop3_neopixelWrite</a></div><div class="ttdeci">Sexpr_t mop3_neopixelWrite(Lamb &amp;lamb, Sexpr_t sexpr, Sexpr_t env_exec)</div><div class="ttdoc">Write a single NeoPixel directly: (neopixelWrite pin r g b).</div><div class="ttdef"><b>Definition</b> ll_xmop3_WS2812.cpp:15</div></div>
 </div><!-- fragment --><p> Then from <em>Lisp</em>: </p><div class="fragment"><div class="line">(neopixel 38 128 0 0)  ; pin 38, half red, no green, no blue</div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Garbage collection can happen whenever a new cell is created. A value held only in a C++ local is not visible to the collector. Root it inside a gc-frame, which releases every root at its end with no pops to write; see <a class="el" href="#gc-best-practices" title="GC Best Practices">GC Best Practices</a>.</dd></dl>
@@ -2229,8 +2229,8 @@ Stateful Objects</h3>
 <div class="line">  ll_catch();</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassCell_html_ac2435b80f40de3079c1fd660ce45702e"><div class="ttname"><a href="classCell.html#ac2435b80f40de3079c1fd660ce45702e">Cell::coerce_float64</a></div><div class="ttdeci">LL_float64 coerce_float64()</div><div class="ttdef"><b>Definition</b> LambLisp.h:749</div></div>
-<div class="ttc" id="aclassLamb_html_a47f31138f815e4fee9714bebb5c20644"><div class="ttname"><a href="classLamb.html#a47f31138f815e4fee9714bebb5c20644">Lamb::mk_float64</a></div><div class="ttdeci">Sexpr_t mk_float64(LL_float64 d, Sexpr_t env_exec)</div><div class="ttdoc">T_FLOAT64 cell.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1799</div></div>
-<div class="ttc" id="aclassLamb_html_a7fad54c73c60a567785d61c820246ec3"><div class="ttname"><a href="classLamb.html#a7fad54c73c60a567785d61c820246ec3">Lamb::cddddr</a></div><div class="ttdeci">Sexpr_t cddddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: cdr(cdr(cdr(cdr(l)))).</div><div class="ttdef"><b>Definition</b> LambLisp.h:1591</div></div>
+<div class="ttc" id="aclassLamb_html_a47f31138f815e4fee9714bebb5c20644"><div class="ttname"><a href="classLamb.html#a47f31138f815e4fee9714bebb5c20644">Lamb::mk_float64</a></div><div class="ttdeci">Sexpr_t mk_float64(LL_float64 d, Sexpr_t env_exec)</div><div class="ttdoc">T_FLOAT64 cell.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1800</div></div>
+<div class="ttc" id="aclassLamb_html_a7fad54c73c60a567785d61c820246ec3"><div class="ttname"><a href="classLamb.html#a7fad54c73c60a567785d61c820246ec3">Lamb::cddddr</a></div><div class="ttdeci">Sexpr_t cddddr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Composition: cdr(cdr(cdr(cdr(l)))).</div><div class="ttdef"><b>Definition</b> LambLisp.h:1592</div></div>
 </div><!-- fragment --><p>From Scheme:</p>
 <div class="fragment"><div class="line">;;; Create a velocity PID: kp=1.5 ki=0.02 kd=0.05 out=[-100,100]</div>
 <div class="line">(define motor-pid (pid-make 1.5 0.02 0.05 -100.0 100.0))</div>
@@ -2728,7 +2728,7 @@ Who protects what</h2>
 <p><b>Accessor results.</b> A pair slot can hold a small integer or float directly instead of a pointer, so <span class="tt">car</span> and <span class="tt">cdr</span> sometimes build a fresh cell to hand the number back. That cell is rooted at the moment the accessor creates it, so you may hold it across later allocations without doing anything.</p>
 <p>Even so, <b>if you want a C value, do not make the cell at all.</b> The slot readers <span class="tt">car_mustbe_int32</span>, <span class="tt">cdr_coerce_float32</span> and their family perform the same type checks and raise the same errors, but allocate nothing:</p>
 <div class="fragment"><div class="line">LL_int32 n = lamb.<a class="code hl_function" href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">car_mustbe_int32</a>(args);   <span class="comment">// no cell is built, so there is nothing to collect</span></div>
-<div class="ttc" id="aclassLamb_html_a4351938d1fd3d4d1131ef74d5e37eec4"><div class="ttname"><a href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">Lamb::car_mustbe_int32</a></div><div class="ttdeci">LL_int32 car_mustbe_int32(Sexpr_t c)</div><div class="ttdoc">car(c)-&gt;mustbe_int32() with no box.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1515</div></div>
+<div class="ttc" id="aclassLamb_html_a4351938d1fd3d4d1131ef74d5e37eec4"><div class="ttname"><a href="classLamb.html#a4351938d1fd3d4d1131ef74d5e37eec4">Lamb::car_mustbe_int32</a></div><div class="ttdeci">LL_int32 car_mustbe_int32(Sexpr_t c)</div><div class="ttdoc">car(c)-&gt;mustbe_int32() with no box.</div><div class="ttdef"><b>Definition</b> LambLisp.h:1516</div></div>
 </div><!-- fragment --><p>They are also faster, and on a microcontroller that matters as much as the safety.</p>
 <p><b>Callee arguments.</b> The core allocating calls (<span class="tt">cons</span>, <span class="tt">tcons</span>, <span class="tt">eval</span>, <span class="tt">eval_list</span>, <span class="tt">apply_proc_partial</span>, <span class="tt">append2</span>, <span class="tt">mk_symbol</span>, <span class="tt">mk_procedure</span>) protect their own arguments for the duration of the call. A value you hand straight to one of them needs no root of yours for that call. If you are unsure whether some other call protects an argument, root the argument: a redundant root costs one push.</p>
 <p><b>Returned values.</b> A constructor protects its arguments, <em>not its result</em>. A cell you get back from <span class="tt">cons</span>, <span class="tt">eval</span>, <span class="tt">mk_string</span> or any other allocating call is reachable from nothing until you store it somewhere rooted. If another allocation happens before that, root it.</p>
@@ -2759,7 +2759,7 @@ Root what you hold</h2>
 <div class="line">    acc = lamb.<a class="code hl_function" href="classLamb.html#a36f015662ed557d84c2a711a43f34887">cons</a>(lamb.<a class="code hl_function" href="classLamb.html#a7609ad5f12bf88724d68d022ed975ccd">car</a>(l, env_exec), acc, env_exec);</div>
 <div class="line">  });</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassLamb_html_ad0224e2101d0d8bfe06c6a0b8018cc51"><div class="ttname"><a href="classLamb.html#ad0224e2101d0d8bfe06c6a0b8018cc51">Lamb::cdr</a></div><div class="ttdeci">Sexpr_t cdr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the second element (cdr) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2240</div></div>
+<div class="ttc" id="aclassLamb_html_ad0224e2101d0d8bfe06c6a0b8018cc51"><div class="ttname"><a href="classLamb.html#ad0224e2101d0d8bfe06c6a0b8018cc51">Lamb::cdr</a></div><div class="ttdeci">Sexpr_t cdr(Sexpr_t l, Sexpr_t env_exec)</div><div class="ttdoc">Return the second element (cdr) of a pair cell; throws if l is not a pair type.</div><div class="ttdef"><b>Definition</b> LambLisp.h:2244</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 A loop that roots gets a frame per iteration</h3>
 <p>A frame bounds what it releases, not what its body pushes. A loop <em>inside</em> a frame that roots a value each time round grows the root stack with the iteration count, and the stack is finite — 65,536 entries on an ESP32 — so a long enough list exhausts it. Put the frame around the loop <em>body</em>, as above, and the depth stays flat however many iterations run:</p>
@@ -2891,6 +2891,78 @@ Language Extensions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">jetson?</span>  </td><td class="markdownTableBodyNone"><span class="tt">#t</span> on <span class="tt">linux_aarch64</span> (Jetson Orin Nano).  </td></tr>
 </table>
+<h2 class="doxsection"><a class="anchor" id="srfi"></a>
+SRFI Support</h2>
+<p>SRFIs (Scheme Requests for Implementation, srfi.schemers.org) are the community's specifications for libraries beyond the R7RS-small standard. Where LambLisp provides a facility a SRFI also specifies, it uses the SRFI's name and behaviour, so code written against the SRFI runs unchanged.</p>
+<p><b>Built in.</b> These are available at startup with no <span class="tt">load</span> or <span class="tt">import</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">SRFI  </th><th class="markdownTableHeadNone">Title  </th><th class="markdownTableHeadNone">In LambLisp  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">List library  </td><td class="markdownTableBodyNone">complete: <span class="tt">fold</span>, <span class="tt">reduce</span>, <span class="tt">filter</span>, <span class="tt">partition</span>, <span class="tt">delete-duplicates</span>, <span class="tt">take</span>/<span class="tt">drop</span>, <span class="tt">any</span>/<span class="tt">every</span>, the <span class="tt">lset-</span> operations and the rest  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone"><span class="tt">and-let*</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">Basic string ports  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone"><span class="tt">receive</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">Record types  </td><td class="markdownTableBodyNone">complete (<span class="tt">define-record-type</span>, also part of R7RS)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">11  </td><td class="markdownTableBodyNone"><span class="tt">let-values</span>, <span class="tt">let*-values</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">16  </td><td class="markdownTableBodyNone"><span class="tt">case-lambda</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">23  </td><td class="markdownTableBodyNone"><span class="tt">error</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">26  </td><td class="markdownTableBodyNone"><span class="tt">cut</span> and <span class="tt">cute</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">28, 48  </td><td class="markdownTableBodyNone"><span class="tt">format</span>  </td><td class="markdownTableBodyNone">the SRFI 28 directives <span class="tt">~a</span> <span class="tt">~s</span> <span class="tt">~%</span> <span class="tt">~~</span>, and from SRFI 48 <span class="tt">~w</span> <span class="tt">~d</span> <span class="tt">~b</span> <span class="tt">~o</span> <span class="tt">~x</span> <span class="tt">~c</span> <span class="tt">~&amp;</span>; the first argument may be <span class="tt">#f</span> (return a string), <span class="tt">#t</span> (current output) or a port  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">34  </td><td class="markdownTableBodyNone">Exception handling  </td><td class="markdownTableBodyNone">complete (<span class="tt">with-exception-handler</span>, <span class="tt">guard</span>, <span class="tt">raise</span>; also part of R7RS)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">39  </td><td class="markdownTableBodyNone">Parameter objects  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">45  </td><td class="markdownTableBodyNone">Lazy evaluation  </td><td class="markdownTableBodyNone">complete (<span class="tt">delay</span>, <span class="tt">delay-force</span>, <span class="tt">make-promise</span>, <span class="tt">force</span>; also part of R7RS)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">87  </td><td class="markdownTableBodyNone"><span class="tt">=&gt;</span> in <span class="tt">case</span> clauses  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">98  </td><td class="markdownTableBodyNone">Environment variables  </td><td class="markdownTableBodyNone"><span class="tt">get-environment-variable</span>, <span class="tt">get-environment-variables</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">111  </td><td class="markdownTableBodyNone">Boxes  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">132  </td><td class="markdownTableBodyNone">Sorting  </td><td class="markdownTableBodyNone">complete: <span class="tt">list-sort</span>, <span class="tt">list-stable-sort</span>, <span class="tt">vector-sort</span> and <span class="tt">vector-sort!</span> with optional start and end, <span class="tt">list-merge</span>, <span class="tt">vector-merge</span>, <span class="tt">list-sorted?</span>, <span class="tt">vector-sorted?</span>, <span class="tt">vector-find-median</span>, <span class="tt">vector-select!</span> and the rest  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">145  </td><td class="markdownTableBodyNone"><span class="tt">assume</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
+</table>
+<p><b>Built in, in part.</b> Only the names listed are provided; the rest of the SRFI is not.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">SRFI  </th><th class="markdownTableHeadNone">Title  </th><th class="markdownTableHeadNone">In LambLisp  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">13, 152  </td><td class="markdownTableBodyNone">String libraries  </td><td class="markdownTableBodyNone"><span class="tt">string-contains</span> (returns a character index; optional start and end for both strings) and <span class="tt">string-split</span> (a delimiter string of any length, with the grammar, limit and range arguments of SRFI 152)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">141  </td><td class="markdownTableBodyNone">Integer division  </td><td class="markdownTableBodyNone"><span class="tt">floor/</span>, <span class="tt">floor-quotient</span>, <span class="tt">floor-remainder</span>, <span class="tt">truncate/</span>, <span class="tt">truncate-quotient</span>, <span class="tt">truncate-remainder</span> (the R7RS set)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">143  </td><td class="markdownTableBodyNone">Fixnums  </td><td class="markdownTableBodyNone"><span class="tt">fx-greatest</span>, <span class="tt">fx-least</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">151  </td><td class="markdownTableBodyNone">Bitwise operations  </td><td class="markdownTableBodyNone"><span class="tt">bitwise-not</span>, <span class="tt">bitwise-and</span>, <span class="tt">bitwise-ior</span>, <span class="tt">bitwise-xor</span>, <span class="tt">arithmetic-shift</span>, <span class="tt">bit-count</span>, <span class="tt">integer-length</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">170  </td><td class="markdownTableBodyNone">POSIX  </td><td class="markdownTableBodyNone"><span class="tt">directory-files</span>, <span class="tt">create-directory</span>, <span class="tt">rename-file</span>  </td></tr>
+</table>
+<p><b>Libraries you load.</b> These ship in the package's <span class="tt">scm/</span> directory and are not loaded at startup.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">SRFI  </th><th class="markdownTableHeadNone">Title  </th><th class="markdownTableHeadNone">How to use it  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">125  </td><td class="markdownTableBodyNone">Intermediate hash tables (with 126 and the R6RS <span class="tt">hashtables</span> library)  </td><td class="markdownTableBodyNone"><span class="tt">(load "srfi125.scm")</span> then <span class="tt">(import (srfi 125))</span>; also <span class="tt">(srfi 126)</span> or <span class="tt">(r6rs hashtables)</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">128  </td><td class="markdownTableBodyNone">Comparators  </td><td class="markdownTableBodyNone"><span class="tt">(load "srfi128.scm")</span> then <span class="tt">(import (srfi 128))</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">64  </td><td class="markdownTableBodyNone">Test suites (a subset)  </td><td class="markdownTableBodyNone"><span class="tt">(load "ll_tests/srfi64.scm")</span>; the file states what is left out  </td></tr>
+</table>
+<p><span class="tt">srfi125.scm</span> and <span class="tt">srfi128.scm</span> load the reference implementations from <span class="tt">scm/vendor/srfi/</span>, so those files must be on the same file system as the loader: on a board, copy them to its file system along with the loader.</p>
+<p><span class="tt">(features)</span> does not list SRFIs, so <span class="tt">cond-expand</span> cannot test for one; test for a name instead.</p>
 <h2 class="doxsection"><a class="anchor" id="strings-unicode"></a>
 Strings and Unicode</h2>
 <p>Strings hold UTF-8, and the string procedures count <b>characters</b>, not bytes:</p>
@@ -7154,7 +7226,7 @@ Fixed-width bit operators</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">&gt;&gt;</span>  </td><td class="markdownTableBodyNone"><span class="tt">&gt;&gt;</span>, copying the sign bit  </td><td class="markdownTableBodyNone"><span class="tt">(&gt;&gt; -8 1)</span> → <span class="tt">-4</span>  </td></tr>
 </table>
-<p><span class="tt">bitwise-and</span>, <span class="tt">bitwise-or</span>, <span class="tt">bitwise-xor</span>, <span class="tt">bitwise-not</span> and <span class="tt">arithmetic-shift</span> are unchanged: they follow R7RS and SRFI 151 and return the values those standards define, whatever the width of the operands.</p>
+<p><span class="tt">bitwise-and</span>, <span class="tt">bitwise-ior</span>, <span class="tt">bitwise-xor</span>, <span class="tt">bitwise-not</span> and <span class="tt">arithmetic-shift</span> are unchanged: they follow R7RS and SRFI 151 and return the values those standards define, whatever the width of the operands.</p>
 <p>There is no zero-filling right shift, because LambLisp has no unsigned types. Mask the result instead:</p>
 <div class="fragment"><div class="line">(&amp; (&gt;&gt; x 4) #x0FFFFFFF)   ;; the top 4 bits are zero, as in a logical shift</div>
 </div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="autotoc_md163"></a>
@@ -8771,7 +8843,7 @@ The inlined operations</h4>
 <div class="line">car   cdr   cons   pair?   null?   vector-ref   vector-set!</div>
 <div class="line">not   eq?   eqv?   equal?   zero?   positive?   negative?</div>
 <div class="line">integer?   boolean?   set-car!   set-cdr!</div>
-<div class="line">bitwise-and   bitwise-or   bitwise-xor</div>
+<div class="line">bitwise-and   bitwise-ior   bitwise-xor</div>
 </div><!-- fragment --><p>…together with <b>every composed accessor <span class="tt">c[ad]{2,4}r</span></b> &ndash; <span class="tt">caar</span> through <span class="tt">cddddr</span>, 28 names &ndash; which the compiler derives from the name rather than from a list.</p>
 <p><b><span class="tt">quotient</span> is the exception, and it behaves the other way:</b> it is not emitted as an instruction in general position, and where the compiler can use an instruction for it, it first checks that the global binding is still the builtin. A redefinition of <span class="tt">quotient</span> is therefore honoured by compiled code.</p>
 <p><b>The list does not vary by target.</b> Inlining is decided by the bytecode compiler, which is the same on every architecture; the native backends consume its instructions and never match a procedure name. So an ESP32-S3, an ESP32-C5, a Cortex-M and a desktop host all inline exactly these. What <em>does</em> vary by target is whether an instruction becomes native code or a call into a shim &ndash; a speed difference, not a semantic one.</p>
