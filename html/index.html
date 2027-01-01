@@ -1058,17 +1058,19 @@ Default Settings</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent  </td><td class="markdownTableBodyNone">the size of the first cell block; absent, 32,768 cells  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4096  </td><td class="markdownTableBodyNone">cells added each time the pool grows  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">always_discover</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">every boot sizes the pool afresh as block 0 plus at most 16 expansion blocks, each a sixteenth of the memory block 0 leaves  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4096  </td><td class="markdownTableBodyNone">cells added each time the pool grows, used only when <span class="tt">always_discover</span> is 0  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>  </td><td class="markdownTableBodyNone">absent  </td><td class="markdownTableBodyNone">the pool may grow to the build's limit of 320 blocks  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">gc_persist</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">the VM may record the largest cell demand it measures (<span class="tt">gc_amax</span>) in <span class="tt">Settings-Lamb.scm</span>, and size the pool from it at later boots  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">gc_budget_ns</span>  </td><td class="markdownTableBodyNone">25000  </td><td class="markdownTableBodyNone">collector time per step, in nanoseconds  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">gc_persist</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">the VM may record the largest cell demand it measures (<span class="tt">gc_amax</span>) in <span class="tt">Settings-Lamb.scm</span>, and size the pool from it at later boots  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gc_budget_ns</span>  </td><td class="markdownTableBodyNone">25000  </td><td class="markdownTableBodyNone">collector time per step, in nanoseconds  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">wifi</span>  </td><td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">the radio stays down at boot; set 1, with <span class="tt">wifi_ssid</span> and <span class="tt">wifi_pass</span>, to join a network  </td></tr>
 </table>
-<p>The first four belong in <span class="tt">Settings-Lamb.scm</span>, the last two in <span class="tt">Settings.scm</span>. Because <span class="tt">Settings-Lamb.scm</span> is read before the heap is built, its values cannot be changed from a running program; the collector settings in <span class="tt">Settings.scm</span> can, through the procedures in <a class="el" href="#memory-procedures" title="Memory and GC procedures">Memory and GC procedures</a>. Keep credentials in <span class="tt">Settings-local.scm</span> rather than <span class="tt">Settings.scm</span>, so they never travel with a copy of the application.</p>
+<p>The first five belong in <span class="tt">Settings-Lamb.scm</span>, the last two in <span class="tt">Settings.scm</span>. Because <span class="tt">Settings-Lamb.scm</span> is read before the heap is built, its values cannot be changed from a running program; the collector settings in <span class="tt">Settings.scm</span> can, through the procedures in <a class="el" href="#memory-procedures" title="Memory and GC procedures">Memory and GC procedures</a>. Keep credentials in <span class="tt">Settings-local.scm</span> rather than <span class="tt">Settings.scm</span>, so they never travel with a copy of the application.</p>
 <p><b>The VM writes <span class="tt">Settings-Lamb.scm</span> itself</b> when it learns how large a pool your program needs, and later boots start from that size. What it records, when, what happens at boot, and how to run the adaptation before you deploy are all in <a class="el" href="#memory-best-practices" title="Memory Management Best Practices">Memory Management Best Practices</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="whats-in-the-package"></a>
 What's in the package?</h2>
@@ -2363,18 +2365,20 @@ How memory is organised</h2>
 <li><b>Payloads.</b> Strings, vectors, bytevectors, bignum digits and compiled bytecode are a cell plus a block of bytes, the payload. Payloads come from the platform's heap.</li>
 </ul>
 <p><b>There is one heap, and it is not divided.</b> The cell pool takes its blocks from the same heap the payloads use. Nothing is carved off for payloads, and nothing is held back for the system, so there is no payload size to set: <b>the payload heap is whatever the cell pool leaves.</b> On an ESP32 with PSRAM, that heap is the PSRAM.</p>
-<p>The pool is built from <b>block 0</b> plus any number of equal <b>expansion blocks</b>:</p>
+<p>The pool is built from <b>block 0</b> plus equal <b>expansion blocks</b>. By default every boot sizes them from the part: block 0 is 32,768 cells, and the memory left after it is divided into 16 expansion blocks (each rounded up to a multiple of 1,024 cells). The pool grows one block at a time, only when the program needs it, so it never grows more than 16 times on any part, and the blocks it never takes are never allocated and stay available for payloads. The boot log states the geometry: <span class="tt">always-discover: block 0 &lt;n&gt; cells, 16 expansion blocks of &lt;m&gt; cells</span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Setting, in <span class="tt">Settings-Lamb.scm</span>  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent: 32,768 cells  </td><td class="markdownTableBodyNone">cells in block 0. A value is rounded up to a multiple of 1,024 and is used as given  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent: 32,768 cells  </td><td class="markdownTableBodyNone">cells in block 0. A value is rounded up to a multiple of 1,024; a value below 32,768 is raised to 32,768  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4,096 cells  </td><td class="markdownTableBodyNone">cells added each time the pool grows. A value below 1,024 is refused and 4,096 is used  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">always_discover</span>  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">1: size the expansion blocks from the part at every boot, as above. 0: use <span class="tt">extension_block_size</span>, and size the pool from the remembered <span class="tt">gc_amax</span> (see <a class="el" href="#memory-persistence" title="What is remembered, and what happens at boot">What is remembered</a>)  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">4,096 cells  </td><td class="markdownTableBodyNone">cells added each time the pool grows, when <span class="tt">always_discover</span> is 0 (or when the part is too small to give a 1,024-cell sixteenth). A value below 1,024 is refused and 4,096 is used  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>  </td><td class="markdownTableBodyNone">absent: 320  </td><td class="markdownTableBodyNone">the most blocks the pool may ever hold, block 0 included. 1 means one fixed block and no growth  </td></tr>
 </table>
-<p>These three are the only memory adjustments there are. All three are read before the heap exists, so a change takes effect at the next boot.</p>
+<p>These four are the only memory adjustments there are. All four are read before the heap exists, so a change takes effect at the next boot.</p>
 <p>On an ESP32, <b>internal RAM is a separate resource</b> and is not part of that heap. Native code, DMA buffers, the task stack and a few hot VM structures live there, and it is usually the scarcer of the two. See <a class="el" href="#esp32-memory-tuning" title="ESP32: internal RAM, stack and DMA">ESP32: internal RAM, stack and DMA</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="arch-adaptive"></a>
 How the collector and the pool adapt</h2>
@@ -2417,6 +2421,7 @@ What is remembered, and what happens at boot</h2>
 <p><b>What happens at boot:</b></p>
 <ol type="1">
 <li>The VM reads <span class="tt">Settings-Lamb.scm</span>. A missing file means "all defaults".</li>
+<li>With <span class="tt">always_discover</span> at 1, the default, the remembered <span class="tt">gc_amax</span> is recorded but does not size the pool: every boot starts from block 0 and grows by at most 16 expansion blocks, as described in <a class="el" href="#memory-layout" title="How memory is organised">How memory is organised</a>. Steps 3 and 4 apply only with <span class="tt">always_discover</span> at 0.</li>
 <li>If the file holds a <span class="tt">gc_amax</span> and no <span class="tt">cell_block_size</span>, the VM computes the pool Yuasa's analysis needs for that A<sub>max</sub>, in whole expansion blocks. If that is smaller than 32,768 cells, block 0 is made that size (never less than one expansion block), leaving the rest for payloads: the boot log says <span class="tt">pool right-sized from the persisted amax</span>. If it is larger, block 0 is built at its default and expansion blocks are added until the pool reaches it.</li>
 <li>If the file holds a <span class="tt">cell_block_size</span>, that value is used as given and <span class="tt">gc_amax</span> does not resize the pool. An explicit setting is never overridden by a remembered one.</li>
 <li>If the remembered A<sub>max</sub> could not fit even in the largest pool this part and these settings allow, the boot log says <span class="tt">REFUSED</span> and names the limit: the block cap, or the part's memory.</li>
@@ -2469,10 +2474,10 @@ If payload-urgent appears</h2>
 <p><b>When no size works.</b> If <span class="tt">misses</span> is still above 0 at the smallest pool that holds the live data, this part does not have the memory the workload needs: reduce the size of the problem, or choose a part with more memory. No collector setting returns a dead payload sooner than the sweep reaches its cell.</p>
 <h2 class="doxsection"><a class="anchor" id="cell-urgent"></a>
 When the collector falls behind</h2>
-<p><span class="tt">gc fell behind</span> means an allocation found no free cell: the incremental collector did not stay ahead of the program, so the allocation completed the cycle itself and grew the pool if that was not enough. It is how the VM adapts to a program larger than its pool, so during an adaptation run it is expected. After a reboot from the remembered <span class="tt">gc_amax</span> it should not recur.</p>
+<p><span class="tt">gc fell behind</span> means an allocation found no free cell: the incremental collector did not stay ahead of the program, so the allocation completed the cycle itself and grew the pool if that was not enough. It is how the VM adapts to a program larger than its pool, so during an adaptation run it is expected. With <span class="tt">always_discover</span> at 1 every boot adapts, so it can appear while the pool is still growing; once the pool has stopped growing it should not recur.</p>
 <p>If it does recur, the pool cannot reach the size the program needs:</p>
 <ul>
-<li><b>The block cap.</b> A <span class="tt">max_cell_blocks</span> you set, or the build's limit of 320 blocks, stopped the growth. Raise <span class="tt">max_cell_blocks</span>, or <span class="tt">extension_block_size</span> so each block is larger.</li>
+<li><b>The block cap.</b> A <span class="tt">max_cell_blocks</span> you set, or the build's limit of 320 blocks, stopped the growth. Raise <span class="tt">max_cell_blocks</span>; with <span class="tt">always_discover</span> at 0, raising <span class="tt">extension_block_size</span> makes each block larger.</li>
 <li><b>The part's memory.</b> The heap had nothing left to give. Payloads and cells share one heap, so a program that needs both a large pool and large payloads may not fit &ndash; see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a>.</li>
 <li><b>Or let the collector work harder.</b> Raising <span class="tt">gc_budget_ns</span> buys the same headroom by collecting more per quantum instead of by adding memory, at the cost of longer quanta.</li>
 </ul>
@@ -2483,7 +2488,7 @@ Sizing the cell pool by hand</h2>
 <ul>
 <li><b>a fixed, repeatable geometry</b> &ndash; for a measurement, or a hard-real-time application that must never grow its pool at run time: set <span class="tt">cell_block_size</span> to the pool you want and <span class="tt">max_cell_blocks</span> to 1;</li>
 <li><b>a smaller pool for a payload-heavy program</b> &ndash; see <a class="el" href="#payload-urgent" title="If payload-urgent appears">If payload-urgent appears</a> and the next section;</li>
-<li><b>a coarser or finer growth step</b> &ndash; <span class="tt">extension_block_size</span>. A smaller block costs less per growth step and takes more steps.</li>
+<li><b>a coarser or finer growth step</b> &ndash; set <span class="tt">always_discover</span> to 0 and choose <span class="tt">extension_block_size</span>. A smaller block costs less per growth step and takes more steps.</li>
 </ul>
 <p>Set the cap in <span class="tt">Settings-Lamb.scm</span>, not later. <span class="tt">Platform.max-cell-blocks!</span> exists, but by the time a running program calls it startup has already grown the pool, and a cap cannot shrink a pool that is already larger.</p>
 <p>If block 0 cannot be allocated at the size asked for, the VM takes the largest block that fits. <span class="tt">(Platform.cell-block-size)</span> therefore reports the size the heap was actually built with, and <span class="tt">(Platform.n-cell-blocks)</span> how many blocks it now has.</p>
@@ -2499,7 +2504,7 @@ One heap, undivided</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">the first cell block  </td><td class="markdownTableBodyNone"><span class="tt">cell_block_size</span>  </td><td class="markdownTableBodyNone">absent, 32,768 cells  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">how far the pool may grow  </td><td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>, <span class="tt">extension_block_size</span>  </td><td class="markdownTableBodyNone">the ceiling, and the step  </td></tr>
+<td class="markdownTableBodyNone">how far the pool may grow  </td><td class="markdownTableBodyNone"><span class="tt">max_cell_blocks</span>; the step is a sixteenth of the part, or <span class="tt">extension_block_size</span> when <span class="tt">always_discover</span> is 0  </td><td class="markdownTableBodyNone">the ceiling, and the step  </td></tr>
 </table>
 <p><b>So the only thing you adjust is the cell population, and the payload heap is what is left.</b> A smaller cell pool leaves more memory for payloads and a larger one leaves less; there is no separate payload setting to raise, and none is needed.</p>
 <p>The competition between payloads and new cell blocks is temporary rather than permanent: growth stops once the pool can hold the live set, and the rest of the heap is then payload's for the life of the boot. Changing the cell-population keys requires a reboot.</p>
@@ -2655,8 +2660,8 @@ ESP32: internal RAM, stack and DMA</h2>
 <h2 class="doxsection"><a class="anchor" id="memory-checklist"></a>
 Checklist</h2>
 <ol type="1">
-<li>Leave <span class="tt">cell_block_size</span>, <span class="tt">extension_block_size</span> and <span class="tt">max_cell_blocks</span> unset unless you have a reason from this chapter to set them.</li>
-<li>Do one adaptation run under the heaviest real workload; reboot and confirm the second run shows no growth and no cell-urgent.</li>
+<li>Leave <span class="tt">cell_block_size</span>, <span class="tt">always_discover</span>, <span class="tt">extension_block_size</span> and <span class="tt">max_cell_blocks</span> unset unless you have a reason from this chapter to set them.</li>
+<li>Run the heaviest real workload and confirm the pool stops growing and cell-urgent stops once it has. Every boot repeats that growth, at most 16 steps; to boot straight at the learned size instead, set <span class="tt">always_discover</span> to 0 after this run.</li>
 <li>Ship the <span class="tt">Settings-Lamb.scm</span> it produced; keep <span class="tt">gc_persist</span> at 1 in a product.</li>
 <li><span class="tt">misses</span> in <span class="tt">(Platform.payload-heap)</span> is 0 under load. If not, make the cell pool smaller.</li>
 <li><span class="tt">(Platform.gc-budget-achieved-ns)</span> is inside your latency budget.</li>
@@ -8927,7 +8932,7 @@ Can I use LambLisp without an RTOS?</h3>
 What is the memory footprint?</h3>
 <p>On an ESP32-S3 with PSRAM:</p>
 <ul>
-<li><b><a class="el" href="classCell.html">Cell</a> pool</b> &ndash; 32,768 cells (384 KB) at the first boot, growing in steps of 4,096 cells while the program needs more, and remembered for later boots. It lives in PSRAM.</li>
+<li><b><a class="el" href="classCell.html">Cell</a> pool</b> &ndash; 32,768 cells (384 KB) at boot, growing while the program needs more by at most 16 steps, each a sixteenth of the remaining PSRAM. It lives in PSRAM.</li>
 <li><b>Payloads</b> &ndash; strings, vectors, bytevectors, bignum digits and bytecode share the same PSRAM heap; they get whatever the cell pool does not use.</li>
 <li><b>C++ stack</b> &ndash; the application runs on a 48 KB task stack in internal RAM; deep Scheme recursion raises a catchable error before the stack is exhausted.</li>
 <li><b>Flash filesystem</b> &ndash; <span class="tt">.scm</span> source files, <span class="tt">setup.scm</span> and the settings files, on LittleFS or SPIFFS.</li>
