@@ -2903,35 +2903,39 @@ SRFI Support</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone"><span class="tt">and-let*</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">Homogeneous numeric vectors  </td><td class="markdownTableBodyNone">complete for <span class="tt">s8</span> <span class="tt">u8</span> <span class="tt">s16</span> <span class="tt">u16</span> <span class="tt">s32</span> <span class="tt">u32</span> <span class="tt">s64</span> <span class="tt">u64</span> <span class="tt">f32</span> <span class="tt">f64</span>: <span class="tt">make-s32vector</span>, <span class="tt">s32vector</span>, <span class="tt">s32vector?</span>, <span class="tt">s32vector-ref</span>, <span class="tt">s32vector-set!</span>, <span class="tt">s32vector-length</span>, <span class="tt">s32vector-&gt;list</span>, <span class="tt">list-&gt;s32vector</span> and the same for each type. Every integer store is range-checked: storing 256 into a <span class="tt">u8vector</span> raises. A <span class="tt">u8vector</span> is not a bytevector: <span class="tt">(u8vector? (bytevector 1))</span> is <span class="tt">#f</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">Basic string ports  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone"><span class="tt">receive</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">Record types  </td><td class="markdownTableBodyNone">complete (<span class="tt">define-record-type</span>, also part of R7RS)  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">11  </td><td class="markdownTableBodyNone"><span class="tt">let-values</span>, <span class="tt">let*-values</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">16  </td><td class="markdownTableBodyNone"><span class="tt">case-lambda</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">23  </td><td class="markdownTableBodyNone"><span class="tt">error</span>  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">26  </td><td class="markdownTableBodyNone"><span class="tt">cut</span> and <span class="tt">cute</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">28, 48  </td><td class="markdownTableBodyNone"><span class="tt">format</span>  </td><td class="markdownTableBodyNone">the SRFI 28 directives <span class="tt">~a</span> <span class="tt">~s</span> <span class="tt">~%</span> <span class="tt">~~</span>, and from SRFI 48 <span class="tt">~w</span> <span class="tt">~d</span> <span class="tt">~b</span> <span class="tt">~o</span> <span class="tt">~x</span> <span class="tt">~c</span> <span class="tt">~&amp;</span>; the first argument may be <span class="tt">#f</span> (return a string), <span class="tt">#t</span> (current output) or a port  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">34  </td><td class="markdownTableBodyNone">Exception handling  </td><td class="markdownTableBodyNone">complete (<span class="tt">with-exception-handler</span>, <span class="tt">guard</span>, <span class="tt">raise</span>; also part of R7RS)  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">39  </td><td class="markdownTableBodyNone">Parameter objects  </td><td class="markdownTableBodyNone">complete (also part of R7RS)  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">45  </td><td class="markdownTableBodyNone">Lazy evaluation  </td><td class="markdownTableBodyNone">complete (<span class="tt">delay</span>, <span class="tt">delay-force</span>, <span class="tt">make-promise</span>, <span class="tt">force</span>; also part of R7RS)  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">87  </td><td class="markdownTableBodyNone"><span class="tt">=&gt;</span> in <span class="tt">case</span> clauses  </td><td class="markdownTableBodyNone">complete  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">98  </td><td class="markdownTableBodyNone">Environment variables  </td><td class="markdownTableBodyNone"><span class="tt">get-environment-variable</span>, <span class="tt">get-environment-variables</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">111  </td><td class="markdownTableBodyNone">Boxes  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<td class="markdownTableBodyNone">98  </td><td class="markdownTableBodyNone">Environment variables  </td><td class="markdownTableBodyNone"><span class="tt">get-environment-variable</span>, <span class="tt">get-environment-variables</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">111  </td><td class="markdownTableBodyNone">Boxes  </td><td class="markdownTableBodyNone">complete  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">132  </td><td class="markdownTableBodyNone">Sorting  </td><td class="markdownTableBodyNone">complete: <span class="tt">list-sort</span>, <span class="tt">list-stable-sort</span>, <span class="tt">vector-sort</span> and <span class="tt">vector-sort!</span> with optional start and end, <span class="tt">list-merge</span>, <span class="tt">vector-merge</span>, <span class="tt">list-sorted?</span>, <span class="tt">vector-sorted?</span>, <span class="tt">vector-find-median</span>, <span class="tt">vector-select!</span> and the rest  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">143  </td><td class="markdownTableBodyNone">Fixnums  </td><td class="markdownTableBodyNone">complete; a fixnum is a 32-bit integer (<span class="tt">fx-width</span> is 32, <span class="tt">fx-greatest</span> 2147483647). The <span class="tt">fx</span> operations do not trap overflow: <span class="tt">(fx+ fx-greatest 1)</span> returns 2147483648. The C-style operators <span class="tt">&amp;</span> <span class="tt">\|</span> <span class="tt">^</span> <span class="tt">~</span> <span class="tt">&lt;&lt;</span> <span class="tt">&gt;&gt;</span> remain alongside <span class="tt">fxand</span> <span class="tt">fxior</span> <span class="tt">fxxor</span> <span class="tt">fxnot</span> and the <span class="tt">fxarithmetic-shift</span> family  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">145  </td><td class="markdownTableBodyNone"><span class="tt">assume</span>  </td><td class="markdownTableBodyNone">complete  </td></tr>
 </table>
@@ -2942,9 +2946,9 @@ SRFI Support</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">13, 152  </td><td class="markdownTableBodyNone">String libraries  </td><td class="markdownTableBodyNone"><span class="tt">string-contains</span> (returns a character index; optional start and end for both strings) and <span class="tt">string-split</span> (a delimiter string of any length, with the grammar, limit and range arguments of SRFI 152)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">141  </td><td class="markdownTableBodyNone">Integer division  </td><td class="markdownTableBodyNone"><span class="tt">floor/</span>, <span class="tt">floor-quotient</span>, <span class="tt">floor-remainder</span>, <span class="tt">truncate/</span>, <span class="tt">truncate-quotient</span>, <span class="tt">truncate-remainder</span> (the R7RS set)  </td></tr>
+<td class="markdownTableBodyNone">160  </td><td class="markdownTableBodyNone">Homogeneous numeric vector library  </td><td class="markdownTableBodyNone"><span class="tt">-copy</span>, <span class="tt">-copy!</span>, <span class="tt">-fill!</span>, <span class="tt">-append</span>, <span class="tt">-&gt;vector</span> and <span class="tt">vector-&gt;</span> for each SRFI 4 type, and <span class="tt">c64vector</span> (complex numbers). Not yet: <span class="tt">-map</span>, <span class="tt">-for-each</span>, <span class="tt">-fold</span>, <span class="tt">-count</span>, <span class="tt">-index</span> and the rest; no <span class="tt">c128vector</span>. LambLisp's two 16-bit float types follow the same pattern: <span class="tt">f16vector</span> (IEEE half precision) and <span class="tt">bf16vector</span> (bfloat16), each with <span class="tt">make-</span>, <span class="tt">?</span>, <span class="tt">-ref</span>, <span class="tt">-set!</span>, <span class="tt">-length</span>, the list conversions, <span class="tt">-copy</span>, <span class="tt">-copy!</span>, <span class="tt">-fill!</span> and <span class="tt">-append</span>; no SRFI defines either type  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">143  </td><td class="markdownTableBodyNone">Fixnums  </td><td class="markdownTableBodyNone"><span class="tt">fx-greatest</span>, <span class="tt">fx-least</span>  </td></tr>
+<td class="markdownTableBodyNone">141  </td><td class="markdownTableBodyNone">Integer division  </td><td class="markdownTableBodyNone"><span class="tt">floor/</span>, <span class="tt">floor-quotient</span>, <span class="tt">floor-remainder</span>, <span class="tt">truncate/</span>, <span class="tt">truncate-quotient</span>, <span class="tt">truncate-remainder</span> (the R7RS set)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">151  </td><td class="markdownTableBodyNone">Bitwise operations  </td><td class="markdownTableBodyNone"><span class="tt">bitwise-not</span>, <span class="tt">bitwise-and</span>, <span class="tt">bitwise-ior</span>, <span class="tt">bitwise-xor</span>, <span class="tt">arithmetic-shift</span>, <span class="tt">bit-count</span>, <span class="tt">integer-length</span>  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -3086,8 +3090,8 @@ Binary framing (struct)</h3>
 Typed numeric arrays (<span class="tt">array-*</span>)</h3>
 <p>Typed arrays hold homogeneous, unboxed numeric data. The elements are stored as raw machine numbers, contiguously, in C row-major order. A vector is just the rank-1 case: the same <span class="tt">array-*</span> operations work on vectors and on higher-rank arrays. The element types are <span class="tt">int32</span>, <span class="tt">int64</span>, <span class="tt">float32</span>, <span class="tt">float64</span>, <span class="tt">uint8</span>, <span class="tt">int16</span> and <span class="tt">uint16</span>, and, where the application links them, the 16-bit floats <span class="tt">float16</span> and <span class="tt">bfloat16</span> (see <a class="el" href="#float16-arrays" title="16-bit float arrays">16-bit float arrays</a>). There are also two aliases that follow the host: <span class="tt">int</span> is the native integer (<span class="tt">int64</span> on 64-bit hosts, <span class="tt">int32</span> on ESP32) and <span class="tt">real</span> is always <span class="tt">float32</span>. This set of operations replaces the older <span class="tt">tvec</span>, <span class="tt">intvector</span>, <span class="tt">realvector</span>, and <span class="tt">ndarray</span> systems.</p>
 <p>These are distinct from R7RS <span class="tt">vector</span> (which holds arbitrary Scheme values) and from R7RS <span class="tt">bytevector</span> (which holds <span class="tt">u8</span> bytes).</p>
-<p>There are two kinds of constructor. <span class="tt">make-&lt;T&gt;-vector</span> takes a single length <span class="tt">N</span> and builds a rank-1 array; passing a shape list to it is an error. <span class="tt">make-&lt;T&gt;-array</span> takes a shape (a list of dimensions, or the dimensions as separate arguments) and builds an N-dimensional array. Both take an optional <span class="tt">fill</span> argument, which defaults to zero.</p>
-<div class="fragment"><div class="line">(define v (make-float32-vector 4 1.5))        ;; length-4 float32 vector, filled 1.5</div>
+<p>There are two kinds of constructor. <span class="tt">make-@vector</span> (SRFI 4) takes a single length <span class="tt">N</span> and builds a rank-1 array; passing a shape list to it is an error. <span class="tt">make-&lt;T&gt;-array</span> takes a shape (a list of dimensions, or the dimensions as separate arguments) and builds an N-dimensional array. Both take an optional <span class="tt">fill</span> argument, which defaults to zero.</p>
+<div class="fragment"><div class="line">(define v (make-f32vector 4 1.5))              ;; length-4 float32 vector, filled 1.5</div>
 <div class="line">(array-ref v 2)                                ;; =&gt; 1.5</div>
 <div class="line">(define m (make-float32-array (list 2 3)))     ;; 2x3 float32 matrix, zero-filled</div>
 <div class="line">(array-set! m 1 2 12.0)</div>
@@ -3097,20 +3101,26 @@ Typed numeric arrays (<span class="tt">array-*</span>)</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(make-int32-vector N [fill])</span> … <span class="tt">make-float64-vector</span>  </td><td class="markdownTableBodyNone">Rank-1 array of the given element type and length <span class="tt">N</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(make-@vector N [fill])</span>  </td><td class="markdownTableBodyNone">Rank-1 array (SRFI 4) of element type <span class="tt">@</span>: <span class="tt">u8</span> <span class="tt">s8</span> <span class="tt">u16</span> <span class="tt">s16</span> <span class="tt">u32</span> <span class="tt">s32</span> <span class="tt">u64</span> <span class="tt">s64</span> (integers of that width; storing a value outside the range raises an error; a <span class="tt">u64</span> element above the <span class="tt">int64</span> range reads as a bignum), <span class="tt">f32</span> <span class="tt">f64</span> (floats). <span class="tt">@vector?</span> is <span class="tt">#t</span> only for a rank-1 array of that element type; a <span class="tt">u8vector</span> is not a bytevector.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">(@vector x ...)</span>, <span class="tt">(list-&gt;@vector l)</span>, <span class="tt">(vector-&gt;@vector v [start end])</span>  </td><td class="markdownTableBodyNone">Build one from elements.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(@vector-&gt;list v [start end])</span>, <span class="tt">(@vector-&gt;vector v [start end])</span>, <span class="tt">(@vector-copy v [start end])</span>, <span class="tt">(@vector-copy! to at from [start end])</span>, <span class="tt">(@vector-fill! v x [start end])</span>, <span class="tt">(@vector-append v ...)</span>  </td><td class="markdownTableBodyNone">SRFI 160 conversions and copies.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">c64vector</span>  </td><td class="markdownTableBodyNone">The same procedures over an ordinary vector of numbers, each stored inexact.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(make-int-vector N [fill])</span>  </td><td class="markdownTableBodyNone">Rank-1 native-integer array (<span class="tt">int64</span> on 64-bit hosts, <span class="tt">int32</span> on ESP32).  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(make-real-vector N [fill])</span>  </td><td class="markdownTableBodyNone">Rank-1 <span class="tt">float32</span> array.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(make-uint8-vector N [fill])</span> / <span class="tt">(make-uint8-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of one-byte elements. An element is an integer from 0 to 255; storing any other value raises an error.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(make-int16-vector N [fill])</span> / <span class="tt">(make-int16-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of two-byte signed integers. An element is an integer from -32768 to 32767; storing any other value raises an error.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(make-u8vector N [fill])</span> / <span class="tt">(make-uint8-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of one-byte elements. An element is an integer from 0 to 255; storing any other value raises an error.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(make-uint16-vector N [fill])</span> / <span class="tt">(make-uint16-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of two-byte unsigned integers. An element is an integer from 0 to 65535; storing any other value raises an error.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(make-s16vector N [fill])</span> / <span class="tt">(make-int16-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of two-byte signed integers. An element is an integer from -32768 to 32767; storing any other value raises an error.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(make-u16vector N [fill])</span> / <span class="tt">(make-uint16-array shape [fill])</span>  </td><td class="markdownTableBodyNone">Arrays of two-byte unsigned integers. An element is an integer from 0 to 65535; storing any other value raises an error.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(make-int32-array shape [fill])</span> … <span class="tt">make-float64-array</span>  </td><td class="markdownTableBodyNone">N-D array; <span class="tt">shape</span> is a list of dims or spread dims.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(make-int-array shape [fill])</span> / <span class="tt">(make-real-array shape [fill])</span>  </td><td class="markdownTableBodyNone">N-D native-integer / <span class="tt">float32</span> array.  </td></tr>
 </table>
 <p><b>Operations</b> (work on any rank)</p>
@@ -3122,7 +3132,7 @@ Typed numeric arrays (<span class="tt">array-*</span>)</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(array-set! a i j … v)</span>  </td><td class="markdownTableBodyNone">Writes one element.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">array-type</span>  </td><td class="markdownTableBodyNone">Element-type tag (compare against <span class="tt">array-type-int32</span> / <span class="tt">-int64</span> / <span class="tt">-float32</span> / <span class="tt">-float64</span> / <span class="tt">-uint8</span> / <span class="tt">-int16</span> / <span class="tt">-uint16</span> / <span class="tt">-float16</span> / <span class="tt">-bfloat16</span>).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">array-type</span>  </td><td class="markdownTableBodyNone">Element-type tag (compare against <span class="tt">array-type-int32</span> / <span class="tt">-int64</span> / <span class="tt">-float32</span> / <span class="tt">-float64</span> / <span class="tt">-uint8</span> / <span class="tt">-int8</span> / <span class="tt">-int16</span> / <span class="tt">-uint16</span> / <span class="tt">-uint32</span> / <span class="tt">-uint64</span> / <span class="tt">-float16</span> / <span class="tt">-bfloat16</span>).  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">array-rank</span>  </td><td class="markdownTableBodyNone">Number of dimensions.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -3180,19 +3190,19 @@ Typed numeric arrays (<span class="tt">array-*</span>)</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(float32-vector-ref v k)</span> / <span class="tt">(float32-vector-set! v k x)</span>  </td><td class="markdownTableBodyNone">Element <span class="tt">k</span> as a <span class="tt">float32</span>. Also <span class="tt">float64-</span>, <span class="tt">int32-</span>, <span class="tt">int64-</span>, <span class="tt">int16-</span>, <span class="tt">uint16-</span> and <span class="tt">uint8-</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(f32vector-ref v k)</span> / <span class="tt">(f32vector-set! v k x)</span>  </td><td class="markdownTableBodyNone">Element <span class="tt">k</span> as a <span class="tt">float32</span>. Also <span class="tt">f64</span>, <span class="tt">s8</span>, <span class="tt">u8</span>, <span class="tt">s16</span>, <span class="tt">u16</span>, <span class="tt">s32</span>, <span class="tt">u32</span>, <span class="tt">s64</span>, <span class="tt">u64</span>, and <span class="tt">f16vector-ref</span> / <span class="tt">bf16vector-ref</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(float32-vector-length v)</span>  </td><td class="markdownTableBodyNone">The number of whole elements of that type in the data: its byte length divided by the element width.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(f32vector-length v)</span>  </td><td class="markdownTableBodyNone">The number of whole elements of that type in the data: its byte length divided by the element width.  </td></tr>
 </table>
-<p>A value stored by an integer operator is truncated to an integer and wraps to the element width; <span class="tt">(int16-vector-set! v 0 40000)</span> stores -25536. Storing a non-number raises an error.</p>
-<div class="fragment"><div class="line">(define v (make-float32-vector 1000 0.5))</div>
+<p>A value stored by an integer operator is truncated to an integer and must lie in the element type's range; <span class="tt">(s16vector-set! v 0 40000)</span> raises an error, as does storing a non-number.</p>
+<div class="fragment"><div class="line">(define v (make-f32vector 1000 0.5))</div>
 <div class="line">(define (vsum v n)</div>
 <div class="line">  (let loop ((i 0) (s 0.0))</div>
-<div class="line">    (if (&lt; i n) (loop (+ i 1) (+ s (float32-vector-ref v i))) s)))</div>
-<div class="line">(vsum v (float32-vector-length v))              ;; =&gt; 500.0</div>
+<div class="line">    (if (&lt; i n) (loop (+ i 1) (+ s (f32vector-ref v i))) s)))</div>
+<div class="line">(vsum v (f32vector-length v))                  ;; =&gt; 500.0</div>
 <div class="line">(define b (make-bytevector 4 0))</div>
-<div class="line">(int16-vector-set! b 1 -2)</div>
-<div class="line">(uint16-vector-ref b 1)                         ;; =&gt; 65534</div>
+<div class="line">(s16vector-set! b 1 -2)</div>
+<div class="line">(u16vector-ref b 1)                            ;; =&gt; 65534</div>
 </div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="ndarray"></a>
 Array math (linear algebra)</h4>
 <p>Linear-algebra and element-wise operations over typed arrays of any rank (a rank-1 array is a vector). Each operation dispatches on the array's element type, and reports an error if the shapes or element types do not match. The layout is row-major (C order), meaning the last index varies fastest in memory, so loops run fastest when the last index is the innermost one. The built-in operations already do this; for example, the CPU path of <span class="tt">array-matmul!</span> uses i-k-j loop order. See <a class="el" href="#cuda-integration" title="CUDA Integration">CUDA Integration</a> for moving an array's backing store (<span class="tt">array-data</span>) to and from GPU device memory.</p>
@@ -3234,9 +3244,9 @@ Array math (linear algebra)</h4>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">(make-float16-vector N [fill])</span> / <span class="tt">(make-float16-array shape [fill])</span>  </td><td class="markdownTableBodyNone"><span class="tt">float16</span> arrays.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(make-f16vector N [fill])</span> / <span class="tt">(make-float16-array shape [fill])</span>  </td><td class="markdownTableBodyNone"><span class="tt">float16</span> arrays.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(make-bfloat16-vector N [fill])</span> / <span class="tt">(make-bfloat16-array shape [fill])</span>  </td><td class="markdownTableBodyNone"><span class="tt">bfloat16</span> arrays.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(make-bf16vector N [fill])</span> / <span class="tt">(make-bfloat16-array shape [fill])</span>  </td><td class="markdownTableBodyNone"><span class="tt">bfloat16</span> arrays.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(array-convert! out in)</span>  </td><td class="markdownTableBodyNone">Stores every element of <span class="tt">in</span> into <span class="tt">out</span> as <span class="tt">out</span>'s element type. Any two element types; one shape. Converting to an integer type truncates toward zero, and raises an error for a value the type cannot hold. On a CUDA build it runs on the GPU when that is faster.  </td></tr>
 </table>
@@ -3247,7 +3257,7 @@ Array math (linear algebra)</h4>
 <div class="line">(array-ref h 0 0)                              ;; =&gt; 0.09997559, the nearest float16 to 0.1</div>
 <div class="line">(define p (make-float32-array (list 64 64)))</div>
 <div class="line">(array-matmul! p h h)</div>
-</div><!-- fragment --><p>A Linux application has these types. A microcontroller application does not, because its FPU already works in <span class="tt">float32</span>. To link them in, build with <span class="tt">-DLL_FLOAT16=1</span>, or edit the <span class="tt">LL_FLOAT16</span> lines in <span class="tt">src/main.cpp</span>; on an ESP32 they add about 7 KB of flash. Without them <span class="tt">make-float16-vector</span> and the other procedures of this section are not defined, and <span class="tt">array-type-float16</span> is -1.</p>
+</div><!-- fragment --><p>A Linux application has these types. A microcontroller application does not, because its FPU already works in <span class="tt">float32</span>. To link them in, build with <span class="tt">-DLL_FLOAT16=1</span>, or edit the <span class="tt">LL_FLOAT16</span> lines in <span class="tt">src/main.cpp</span>; on an ESP32 they add about 7 KB of flash. Without them <span class="tt">make-f16vector</span> and the other procedures of this section are not defined, and <span class="tt">array-type-float16</span> is -1.</p>
 <h2 class="doxsection"><a class="anchor" id="bignum"></a>
 Arbitrary-Precision Integers (Bignums)</h2>
 <p>LambLisp integers are exact and have no fixed size limit. They start as machine words and grow to arbitrary precision as needed, so the same code works for a small loop counter and for a 2048-bit cryptographic key. The <a class="el" href="#crypto" title="Cryptography">cryptography</a> library is built on these integers.</p>
