@@ -1,8 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"index.html#autotoc_md237":[0,10,2,2,0],
-"index.html#autotoc_md238":[0,10,2,2,1],
-"index.html#autotoc_md24":[0,3,6],
 "index.html#autotoc_md240":[0,10,2,3],
 "index.html#autotoc_md242":[0,10,2,4],
 "index.html#autotoc_md244":[0,10,2,5],
@@ -249,5 +246,8 @@ var NAVTREEINDEX4 =
 "index.html#profibus-open":[0,7,35,1,0],
 "index.html#profibus-slave":[0,7,35,2],
 "index.html#profibus-wiring":[0,7,35,3],
-"index.html#profinet":[0,7,35,4]
+"index.html#profinet":[0,7,35,4],
+"index.html#profinet-api":[0,7,35,4,1],
+"index.html#profinet-device-model":[0,7,35,4,2],
+"index.html#profinet-two-processes":[0,7,35,4,0]
 };

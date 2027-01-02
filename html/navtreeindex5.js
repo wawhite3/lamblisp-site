@@ -1,8 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"index.html#profinet-api":[0,7,35,4,1],
-"index.html#profinet-device-model":[0,7,35,4,2],
-"index.html#profinet-two-processes":[0,7,35,4,0],
 "index.html#quick-start":[0,0,3],
 "index.html#quick-start-browser":[0,0,6],
 "index.html#quick-start-package":[0,0,2],
