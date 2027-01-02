@@ -1,7 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"index.html#profibus-wiring":[0,7,35,3],
-"index.html#profinet":[0,7,35,4],
 "index.html#profinet-api":[0,7,35,4,1],
 "index.html#profinet-device-model":[0,7,35,4,2],
 "index.html#profinet-two-processes":[0,7,35,4,0],
